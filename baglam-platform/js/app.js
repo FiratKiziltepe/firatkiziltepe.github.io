@@ -60,7 +60,8 @@
   /* ---------- Durum ---------- */
   const ANAHTAR = 'baglam-prototip-v1';
   const YONTEM_ANAHTAR = 'baglam-ilgi-yontemi';
-  const ZENGIN_ANAHTAR = 'baglam-zengin-ilgi-v1';
+  const ZENGIN_ANAHTAR = 'baglam-zengin-ilgi-v2';
+  const ALT_GORUNUM_ANAHTAR = 'baglam-alt-gorunum';
   const HERO_ANAHTAR = 'baglam-hero-surum';
   const ORNEK_MOD_ANAHTAR = 'baglam-ornek-mod';
   const GOREV_MOD_ANAHTAR = 'baglam-gorev-mod';
@@ -153,7 +154,8 @@
     keyGorunur: {},
     modelYukleniyor: false,
     modelBilgi: null,
-    yontem: (() => { try { return localStorage.getItem(YONTEM_ANAHTAR) === 'zengin' ? 'zengin' : 'standart'; } catch (e) { return 'standart'; } })(),
+    yontem: (() => { try { return localStorage.getItem(YONTEM_ANAHTAR) === 'standart' ? 'standart' : 'zengin'; } catch (e) { return 'zengin'; } })(),
+    altGorunum: (() => { try { const v = localStorage.getItem(ALT_GORUNUM_ANAHTAR); return (v === 'sade' || v === 'satir' || v === 'kart') ? v : 'kart'; } catch (e) { return 'kart'; } })(),
     hero: (() => {
       try {
         const q = new URLSearchParams(location.search).get('v');
@@ -184,7 +186,6 @@
       ...o,
       soru: zenginMi() ? ZENGIN_OZEL_SORU : OZEL_SORU,
       yer: zenginMi() ? `Örn. ${o.ad} ile ilgili sevdiğin örnekler, takımlar veya araçlar` : 'İstersen birkaç kelimeyle anlat',
-      etkinlikler: k.ozelEtkinlikler || [],
       ozel: true,
     }))];
   };
@@ -202,18 +203,16 @@
     }
     if (!SZ.secilen.length) {
       SZ.secilen = ['spor', 'muzik', 'oyun'];
-      SZ.altSec = { 'spor.voleybol': true, 'spor.bisiklet': true, 'muzik.alternatif': true, 'muzik.filmmuzikleri': true, 'oyun.aksiyon': true };
+      SZ.altSec = { 'spor.voleybol': true, 'spor.bisiklet': true, 'muzik.rock': true, 'muzik.filmmuzikleri': true, 'oyun.aksiyon': true };
       SZ.ozel = {};
-      SZ.puan = { 'spor.voleybol': 5, 'spor.bisiklet': 4, 'muzik.alternatif': 5, 'muzik.filmmuzikleri': 4, 'oyun.aksiyon': 5 };
+      SZ.puan = { 'spor.voleybol': 5, 'spor.bisiklet': 4, 'muzik.rock': 5, 'muzik.filmmuzikleri': 4, 'oyun.aksiyon': 5 };
       SZ.etkinlik = {
-        'spor.voleybol': ['Voleybol oynamak', 'Maç izlemek'],
-        'spor.bisiklet': ['Bisiklet sürmek', 'Yeni rotalar keşfetmek'],
-        'muzik.alternatif': ['Alternatif müzik dinlemek', 'Konserlere gitmek'],
-        'muzik.filmmuzikleri': ['Film müzikleri dinlemek', 'Çalışırken müzik dinlemek'],
-        'oyun.aksiyon': ['Görevleri tamamlamak'],
+        spor: ['Spor yapmak', 'Maç izlemek', 'Takım ya da sporcu takip etmek'],
+        muzik: ['Müzik dinlemek', 'Konserlere gitmek'],
+        oyun: ['Oyun oynamak', 'Strateji geliştirmek'],
       };
       SZ.ozelEtkinlik = {};
-      SZ.detay = { 'spor.voleybol': 'Filenin Sultanları, Sultanlar Ligi', 'spor.bisiklet': 'Sahil rotası, yol bisikleti', 'muzik.alternatif': 'Duman, Arctic Monkeys', 'muzik.filmmuzikleri': 'Hans Zimmer, Interstellar', 'oyun.aksiyon': 'GTA' };
+      SZ.detay = { 'spor.voleybol': 'Filenin Sultanları, Sultanlar Ligi', 'spor.bisiklet': 'Sahil rotası, yol bisikleti', 'muzik.rock': 'Duman, Arctic Monkeys', 'muzik.filmmuzikleri': 'Hans Zimmer, Interstellar', 'oyun.aksiyon': 'The Legend of Zelda, GTA' };
     }
     S.baglamSec = {};
     if (!Object.keys(S.ilerleme || {}).length) {
@@ -258,7 +257,8 @@
   const altDetayMetni = id => {
     const p = P(), d = (p.detay[id] || '').trim();
     if (!zenginMi()) return d;
-    const etk = (p.etkinlik && p.etkinlik[id]) || [];
+    const temaId = id.split('.')[0];
+    const etk = (p.etkinlik && p.etkinlik[temaId]) || [];
     return [etk.join(', '), d].filter(Boolean).join(' · ');
   };
   const paket = (k, a, p, neden) => ({ ilgi: k, alt: a, p, neden, c: D.baglam[a.id] || D.baglam[k.id] || D.baglam.spor, duzey: D.baglam[a.id] ? 'alt' : 'kategori', detay: altDetayMetni(a.id) });
@@ -337,8 +337,8 @@
   function sIlgi() {
     const p = P(), liste = ilgiListesi(), z = zenginMi();
     return `<div class="kur">${kurUst(1)}<main class="wrap kur-govde">
-      <h1>Nelerle ilgileniyorsun?</h1><p>Sana yakın gelen alanları seç. Örnekler ve görevler bu alanlardan kurulacak.</p>
-      <div class="ilgi-izgara${z ? ' ilgi-izgara-12' : ''}">${liste.map(k => { const on = p.secilen.includes(k.id); return `<button class="ik${on ? ' on' : ''}" data-act="ilgiSec" data-id="${k.id}" aria-pressed="${on}"><span class="ik-tik">${ic('check')}</span>${obj(k.obj)}<b>${k.ad}</b><small>${k.alt}</small></button>`; }).join('')}</div>
+      <h1>Nelerle ilgileniyorsun?</h1><p>Sana yakın gelen temaları seç. Örnekler ve görevler seçtiğin alanlardan kurulacak.</p>
+      <div class="ilgi-izgara${z ? ' ilgi-izgara-24' : ''}">${liste.map(k => { const on = p.secilen.includes(k.id); return `<button class="ik${on ? ' on' : ''}" data-act="ilgiSec" data-id="${k.id}" aria-pressed="${on}"><span class="ik-tik">${ic('check')}</span>${obj(k.obj)}<b>${k.ad}</b><small>${k.alt}</small></button>`; }).join('')}</div>
       </main>
       <div class="kur-alt"><div class="wrap"><span id="ilgiSay">${secimMetni()}</span><div class="sag-grup"><a class="btn lg" id="ilgiDevam" href="#alt-ilgi"${p.secilen.length ? '' : ' hidden'}>Devam ${ic('sag')}</a><button class="btn lg" disabled${p.secilen.length ? ' hidden' : ''} id="ilgiPasif">Devam ${ic('sag')}</button></div></div></div></div>`;
   }
@@ -355,29 +355,51 @@
         <div class="as-detay"><label for="${fid}">${esc(a.soru)}</label><input class="girdi" id="${fid}" data-detay="${a.id}" value="${esc(S.detay[a.id] || '')}" placeholder="İstersen birkaç kelimeyle anlat" autocomplete="off"></div>
       </div>` : ''}</div>`;
   }
-  function altSatirZengin(a) {
-    const on = seciliMi(a), p = SZ.puan[a.id] || 0, fid = 'dz-' + a.id.replace(/\W/g, '-');
-    const seciliEtkinlik = (SZ.etkinlik && SZ.etkinlik[a.id]) || [];
-    const ozelEtkinlikler = (SZ.ozelEtkinlik && SZ.ozelEtkinlik[a.id]) || [];
-    const tumEtkinlikler = [...(a.etkinlikler || []), ...ozelEtkinlikler.filter(x => !(a.etkinlikler || []).includes(x))];
+  function altSatirSade(a) {
+    const on = seciliMi(a), p = SZ.puan[a.id] || 0, fid = 'dsd-' + a.id.replace(/\W/g, '-');
     const bas = a.ozel
-      ? `<div class="as-bas as-ozel as-zengin-bas"><span class="as-kutu as-daire">${ic('check')}</span><b class="as-ad">${esc(a.ad)}</b><button class="as-sil" data-act="ozelSil" data-id="${a.id}" aria-label="${esc(a.ad)} alanını kaldır" title="Kaldır">${ic('x')}</button></div>`
-      : `<button class="as-sec as-zengin-sec" data-act="altSec" data-id="${a.id}" aria-pressed="${on}"><span class="as-kutu as-daire">${ic('check')}</span><b>${a.ad}</b></button>`;
-    return `<div class="as as-zengin${on ? ' on' : ''}">${bas}
-      ${on ? `<div class="as-ic as-zengin-ic">
+      ? `<div class="sd-bas sd-ozel"><span class="sd-kutu">${ic('check')}</span><b class="as-ad">${esc(a.ad)}</b><button type="button" class="as-sil" data-act="ozelSil" data-id="${a.id}" aria-label="${esc(a.ad)} alanını kaldır" title="Kaldır">${ic('x')}</button></div>`
+      : `<button type="button" class="sd-bas" data-act="altSec" data-id="${a.id}" aria-pressed="${on}"><span class="sd-kutu">${ic('check')}</span><b>${esc(a.ad)}</b><span class="sd-ok">${ic(on ? 'yukari' : 'asagi')}</span></button>`;
+    return `<div class="sd-kart${on ? ' on' : ''}">${bas}
+      ${on ? `<div class="sd-ic">
+        <div class="sd-puan"><span class="et" id="pl-${fid}">Ne kadar ilgini çekiyor?</span>
+          <div class="puan sd-puan-d" role="radiogroup" aria-labelledby="pl-${fid}">${[1, 2, 3, 4, 5].map(n => `<button role="radio" aria-checked="${n === p}" class="${n <= p ? 'dolu' : ''}${n === p ? ' on' : ''}" data-act="puan" data-alt="${a.id}" data-n="${n}" aria-label="${n}">${n}</button>`).join('')}</div>
+          <div class="puan-uc"><span>Biraz</span><span>Çok</span></div></div>
+        <div class="sd-detay"><label for="${fid}">${esc(a.soru)}</label><input class="girdi sd-girdi" id="${fid}" data-detay="${a.id}" value="${esc(SZ.detay[a.id] || '')}" placeholder="${esc(a.yer || 'İstersen birkaç kelimeyle anlat')}" autocomplete="off"></div>
+      </div>` : ''}</div>`;
+  }
+  function altSatirZenginKart(a) {
+    const p = SZ.puan[a.id] || 0, fid = 'dz-' + a.id.replace(/\W/g, '-');
+    const silBtn = a.ozel
+      ? `<button type="button" class="as-sil" data-act="ozelSil" data-id="${a.id}" aria-label="${esc(a.ad)} alanını kaldır" title="Kaldır">${ic('x')}</button>`
+      : `<button type="button" class="as-sil" data-act="altSec" data-id="${a.id}" aria-label="${esc(a.ad)} seçimini kaldır" title="Seçimi kaldır">${ic('x')}</button>`;
+    return `<div class="as-zengin-kart">
+      <div class="as-zengin-kart-ust">
+        <b>${esc(a.ad)}</b>
+        ${silBtn}
+      </div>
+      <div class="as-zengin-ic">
         <div class="as-puan"><span class="et" id="pl-${fid}">Ne kadar ilgini çekiyor?</span>
           <div class="puan" role="radiogroup" aria-labelledby="pl-${fid}">${[1, 2, 3, 4, 5].map(n => `<button role="radio" aria-checked="${n === p}" class="${n <= p ? 'dolu' : ''}${n === p ? ' on' : ''}" data-act="puan" data-alt="${a.id}" data-n="${n}" aria-label="${n}">${n}</button>`).join('')}</div>
           <div class="puan-uc"><span>Çok düşük</span><span>Çok yüksek</span></div></div>
-        <div class="as-etkinlik">
-          <span class="et as-soru-baslik">Bu alanda neler yapmaktan hoşlanıyorsun?</span>
-          <div class="etkinlik-etiketler" role="group" aria-label="Bu alanda neler yapmaktan hoşlanıyorsun?">
-            ${tumEtkinlikler.map(etk => {
-              const eOn = seciliEtkinlik.includes(etk);
-              return `<button type="button" class="etk-cip${eOn ? ' on' : ''}" data-act="etkinlikSec" data-alt="${a.id}" data-etk="${esc(etk)}" aria-pressed="${eOn}">${eOn ? ic('check') : ''}<span>${esc(etk)}</span></button>`;
-            }).join('')}
-          </div>
-          ${a.ozel ? `<div class="ozel-etk-ekle"><input class="girdi ozel-etk-girdi" id="oe-${fid}" data-ozel-etk-girdi="${a.id}" maxlength="48" placeholder="Kendi etkileşim biçimini yaz (isteğe bağlı)" autocomplete="off"><button type="button" class="btn ghost ozel-etk-btn" data-act="ozelEtkinlikEkle" data-alt="${a.id}">${ic('arti')}Ekle</button></div>` : ''}
+        <div class="as-detay as-zengin-detay">
+          <label class="as-soru-baslik" for="${fid}">${esc(a.soru)}</label>
+          <input class="girdi as-zengin-girdi" id="${fid}" data-detay="${a.id}" value="${esc(SZ.detay[a.id] || '')}" placeholder="${esc(a.yer || 'İstersen kendi ifadelerinle yaz')}" autocomplete="off">
+          <small class="istege-bagli">İsteğe bağlı</small>
         </div>
+      </div>
+    </div>`;
+  }
+  function altSatirZenginSatir(a) {
+    const on = seciliMi(a), p = SZ.puan[a.id] || 0, fid = 'dzs-' + a.id.replace(/\W/g, '-');
+    const bas = a.ozel
+      ? `<div class="as-bas as-ozel as-zengin-bas"><span class="as-kutu as-daire">${ic('check')}</span><b class="as-ad">${esc(a.ad)}</b><button type="button" class="as-sil" data-act="ozelSil" data-id="${a.id}" aria-label="${esc(a.ad)} alanını kaldır" title="Kaldır">${ic('x')}</button></div>`
+      : `<button type="button" class="as-sec as-zengin-sec" data-act="altSec" data-id="${a.id}" aria-pressed="${on}"><span class="as-kutu as-daire">${ic('check')}</span><b>${esc(a.ad)}</b>${on && p ? `<i class="alt-cip-puan as-satir-puan">${p}/5</i>` : ''}</button>`;
+    return `<div class="as as-zengin${on ? ' on' : ''}">${bas}
+      ${on ? `<div class="as-ic as-zengin-ic as-zengin-satir-ic">
+        <div class="as-puan"><span class="et" id="pl-${fid}">Ne kadar ilgini çekiyor?</span>
+          <div class="puan" role="radiogroup" aria-labelledby="pl-${fid}">${[1, 2, 3, 4, 5].map(n => `<button role="radio" aria-checked="${n === p}" class="${n <= p ? 'dolu' : ''}${n === p ? ' on' : ''}" data-act="puan" data-alt="${a.id}" data-n="${n}" aria-label="${n}">${n}</button>`).join('')}</div>
+          <div class="puan-uc"><span>Çok düşük</span><span>Çok yüksek</span></div></div>
         <div class="as-detay as-zengin-detay">
           <label class="as-soru-baslik" for="${fid}">${esc(a.soru)}</label>
           <input class="girdi as-zengin-girdi" id="${fid}" data-detay="${a.id}" value="${esc(SZ.detay[a.id] || '')}" placeholder="${esc(a.yer || 'İstersen kendi ifadelerinle yaz')}" autocomplete="off">
@@ -385,34 +407,123 @@
         </div>
       </div>` : ''}</div>`;
   }
-  const altSatir = a => zenginMi() ? altSatirZengin(a) : altSatirStandart(a);
+  function temaEtkilesim(k) {
+    const hazir = k.etkilesimler || [];
+    const seciliEtkinlik = (SZ.etkinlik && SZ.etkinlik[k.id]) || [];
+    const ozelEtkinlikler = (SZ.ozelEtkinlik && SZ.ozelEtkinlik[k.id]) || [];
+    const tumEtkinlikler = [...hazir, ...ozelEtkinlikler.filter(x => !hazir.includes(x))];
+    const fid = 'te-' + k.id.replace(/\W/g, '-');
+    return `<div class="tema-etk-bolum">
+      <div class="tema-bolum-bas">
+        <span class="tema-adim-no">2</span>
+        <div>
+          <h2>Bu alanda neler yapıyorsun?</h2>
+          <p>Sana uyanları işaretle; birden fazla seçebilirsin.</p>
+        </div>
+      </div>
+      <div class="etkinlik-etiketler" role="group" aria-label="${esc(k.ad)} — Bu alanda neler yapıyorsun?">
+        ${tumEtkinlikler.map(etk => {
+          const eOn = seciliEtkinlik.includes(etk);
+          return `<button type="button" class="etk-cip${eOn ? ' on' : ''}" data-act="etkinlikSec" data-tema="${k.id}" data-etk="${esc(etk)}" aria-pressed="${eOn}">${eOn ? ic('check') : ''}<span>${esc(etk)}</span></button>`;
+        }).join('')}
+      </div>
+      <div class="ozel-etk-ekle">
+        <input class="girdi ozel-etk-girdi" id="${fid}" data-ozel-etk-girdi="${k.id}" maxlength="48" placeholder="Başka bir şey yapıyorsan yazabilirsin (isteğe bağlı)" autocomplete="off">
+        <button type="button" class="btn ghost ozel-etk-btn" data-act="ozelEtkinlikEkle" data-tema="${k.id}">${ic('arti')}Ekle</button>
+      </div>
+    </div>`;
+  }
   function ozelEkle(k) {
     const p = P(), n = (p.ozel[k.id] || []).length;
     if (n >= 3) return '<p class="ozel-not">Bu alana ekleyebileceğin 3 alt alanın hepsini ekledin.</p>';
     const ornek = k.ozelOrnek || OZEL_ORNEK[k.id] || '';
-    return `<form class="ozel-ekle" id="ozelForm" data-k="${k.id}" novalidate><label for="ozelAd">Listede yok mu? Kendi alt alanını ekle</label>
+    return `<form class="ozel-ekle" id="ozelForm" data-k="${k.id}" novalidate><label for="ozelAd">Listede yok mu? Kendi alt kategorini ekle</label>
       <div><input class="girdi" id="ozelAd" maxlength="40" placeholder="Örneğin: ${esc(ornek)}" autocomplete="off"><button class="btn ghost" type="submit">${ic('arti')}Ekle</button></div>
-      <small id="ozelBilgi">${n ? `${n}/3 eklendi` : 'En fazla 3 alt alan ekleyebilirsin.'}</small></form>`;
+      <small id="ozelBilgi">${n ? `${n}/3 eklendi` : 'En fazla 3 özel alt kategori ekleyebilirsin.'}</small></form>`;
   }
   function sAlt() {
     const p = P(), z = zenginMi();
     const sec = p.secilen.map(ilgi).filter(Boolean);
+    if (!sec.length) {
+      return `<div class="kur">${kurUst(2)}<main class="wrap kur-govde"><h1>Önce ilgi temalarını seç</h1><p>Devam etmek için en az bir ana tema seçmelisin.</p><p style="margin-top:20px"><a class="btn lg" href="#ilgi">${ic('sol')}Tema seçimine dön</a></p></main></div>`;
+    }
     const aktifKey = z ? 'zenginAktif' : 'aktif';
     const aktif = sec.find(k => k.id === UI[aktifKey]) || sec[0]; UI[aktifKey] = aktif.id;
-    const durum = k => { const s = seciliAltlar(k); return { n: s.length, eksik: s.filter(a => !p.puan[a.id]).length }; };
+    const durum = k => { const s = seciliAltlar(k); return { n: s.length, eksik: s.filter(a => !p.puan[a.id]).length, etk: z ? ((SZ.etkinlik && SZ.etkinlik[k.id]) || []).length : 0 }; };
     const tamamMi = k => { const d = durum(k); return d.n > 0 && d.eksik === 0; };
     const topN = sec.reduce((t, k) => t + durum(k).n, 0), bekleyen = sec.reduce((t, k) => t + durum(k).eksik, 0);
     const bos = sec.filter(k => !durum(k).n).length;
     const siradaki = sec.find(k => k !== aktif && !tamamMi(k));
-    const ozet = !topN ? 'Her ilgi alanından en az bir alt alan seç'
-      : [`${topN} alt alan seçildi`, bekleyen ? `${bekleyen} puan bekliyor` : '', bos ? `${bos} alanda seçim yok` : ''].filter(Boolean).join(' · ');
-    return `<div class="kur">${kurUst(2)}<main class="wrap kur-govde"><div class="alt-duzen">
-      <aside class="alt-yan">${sec.map(k => { const d = durum(k); const yanAd = z && k.kisaAd ? k.kisaAd : k.ad; return `<button class="ay${k === aktif ? ' on' : ''}" data-act="altAktif" data-id="${k.id}">${obj(k.obj)}<span><b>${yanAd}</b><small>${d.n ? `${d.n} alt alan seçildi` : 'Henüz seçim yok'}</small></span>${tamamMi(k) ? ic('check') : ''}</button>`; }).join('')}
-        <a class="geri alt-geri" href="#ilgi">${ic('sol')}Alanları değiştir</a></aside>
+    const ozet = !topN ? 'Her temadan en az bir alt kategori seç'
+      : [`${topN} alt kategori seçildi`, bekleyen ? `${bekleyen} puan bekliyor` : '', bos ? `${bos} temada seçim yok` : ''].filter(Boolean).join(' · ');
+    const secilenAltlar = seciliAltlar(aktif);
+    const sadeMod = z && UI.altGorunum === 'sade';
+    const satirMod = z && UI.altGorunum === 'satir';
+    const kurBaslik = sadeMod
+      ? `<header class="wrap kur-ust">${logo()}</header>
+         <div class="wrap sd-adim-bar" aria-label="Adımlar">
+           <a class="sd-adim bitti" href="#ilgi"><span class="sd-adim-ikon">${ic('check')}</span><span><small>TAMAMLANDI</small><b>1. İlgi alanları</b></span></a>
+           <div class="sd-adim aktif" aria-current="step"><span class="sd-adim-ikon">2</span><span><small>AKTİF ADIM</small><b>2. Alt alanlar ve detaylar</b></span></div>
+         </div>`
+      : kurUst(2);
+    const panelIcerik = z
+      ? (sadeMod
+        ? `<p class="sd-sayac">Bu alanda <b>${secilenAltlar.length}</b> · Toplam <b>${topN}</b> alt alan seçildi.</p>
+          <div class="sd-liste">
+            ${altlarOf(aktif).map(altSatirSade).join('')}
+          </div>
+          ${ozelEkle(aktif)}`
+        : satirMod
+          ? `<div class="tema-alt-bolum">
+              <div class="tema-bolum-bas">
+                <span class="tema-adim-no">1</span>
+                <div>
+                  <h2>Alt kategoriler</h2>
+                  <p>İlgilendiğin alt kategorileri seç; seçtiğin her satırın altında puanlama ve ayrıntı alanı açılır.</p>
+                </div>
+              </div>
+              <div class="alt-satir-liste">
+                ${altlarOf(aktif).map(altSatirZenginSatir).join('')}
+              </div>
+              ${ozelEkle(aktif)}
+            </div>
+            ${temaEtkilesim(aktif)}`
+          : `<div class="tema-alt-bolum">
+              <div class="tema-bolum-bas">
+                <span class="tema-adim-no">1</span>
+                <div>
+                  <h2>Alt kategoriler</h2>
+                  <p>İlgilendiğin alt kategorileri seç; seçtiğin her biri için 1–5 arası ilgi yoğunluğunu belirle.</p>
+                </div>
+              </div>
+              <div class="alt-cip-izgara" role="group" aria-label="${esc(aktif.ad)} alt kategorileri">
+                ${altlarOf(aktif).map(a => {
+                  const on = seciliMi(a);
+                  const puanTxt = on && SZ.puan[a.id] ? `<i class="alt-cip-puan">${SZ.puan[a.id]}/5</i>` : '';
+                  return a.ozel
+                    ? `<span class="alt-cip on alt-cip-ozel">${ic('check')}<span><b>${esc(a.ad)}</b></span>${puanTxt}<button type="button" class="alt-cip-sil" data-act="ozelSil" data-id="${a.id}" aria-label="${esc(a.ad)} kaldır">${ic('x')}</button></span>`
+                    : `<button type="button" class="alt-cip${on ? ' on' : ''}" data-act="altSec" data-id="${a.id}" aria-pressed="${on}"><span class="alt-cip-tik">${ic('check')}</span><span><b>${esc(a.ad)}</b></span>${puanTxt}</button>`;
+                }).join('')}
+              </div>
+              ${ozelEkle(aktif)}
+            </div>
+            ${secilenAltlar.length ? `<div class="secili-alt-liste">
+              <div class="secili-alt-bas">Seçtiğin alt kategorileri puanla (${secilenAltlar.length})</div>
+              ${secilenAltlar.map(altSatirZenginKart).join('')}
+            </div>` : '<p class="secili-alt-bos">Yukarıdan en az bir alt kategori seçtiğinde puanlama ve ayrıntı alanları burada açılır.</p>'}
+            ${temaEtkilesim(aktif)}`)
+      : `${altlarOf(aktif).map(altSatirStandart).join('')}${ozelEkle(aktif)}`;
+    return `<div class="kur">${kurBaslik}<main class="wrap kur-govde${sadeMod ? ' sd-govde' : ''}"><div class="alt-duzen">
+      <aside class="alt-yan">${sec.map(k => {
+        const d = durum(k);
+        const yanAd = z && k.kisaAd ? k.kisaAd : k.ad;
+        const yanAlt = d.n ? `${d.n} alt alan seçildi${z && !sadeMod && d.etk ? ` · ${d.etk} etkinlik` : ''}` : 'Henüz seçim yok';
+        return `<button class="ay${k === aktif ? ' on' : ''}" data-act="altAktif" data-id="${k.id}">${obj(k.obj)}<span><b>${yanAd}</b><small>${yanAlt}</small></span>${tamamMi(k) ? ic('check') : ''}</button>`;
+      }).join('')}
+        <a class="geri alt-geri" href="#ilgi">${ic('sol')}${sadeMod ? 'Alanları değiştir' : 'Temaları değiştir'}</a></aside>
       <section class="alt-panel">
-        <div class="alt-panel-bas">${obj(aktif.obj)}<div><h1>${aktif.ad}</h1><p>İlgilendiğin alt alanları seç. Seçtiğin her alanı 1 ile 5 arasında puanla.</p></div></div>
-        ${altlarOf(aktif).map(altSatir).join('')}
-        ${ozelEkle(aktif)}
+        <div class="alt-panel-bas">${obj(aktif.obj)}<div><h1>${aktif.ad}</h1><p>${sadeMod ? 'İlgilendiğin alt alanları seç. Seçtiğin her alanı 1 ile 5 arasında derecelendir ve istersen kendinden biraz bahset.' : z ? esc(aktif.alt) : 'İlgilendiğin alt alanları seç. Seçtiğin her alanı 1 ile 5 arasında puanla.'}</p></div></div>
+        ${panelIcerik}
       </section></div></main>
       <div class="kur-alt"><div class="wrap"><span>${ozet}</span><div class="sag-grup">
         ${siradaki ? `<button class="btn lg ghost" data-act="altAktif" data-id="${siradaki.id}">Sıradaki: ${siradaki.ad}</button>` : ''}
@@ -493,12 +604,15 @@
   function sProfil() {
     const p = P(), z = zenginMi();
     return kabuk('profil', `<div class="sayfa"><div class="sb"><div><h1>İlgi profilin</h1><p>Örnek uygulamalar ve mikro görevler bu puanlara göre seçiliyor.</p></div><a class="btn ghost" href="#ilgi">${ic('duzenle')}Düzenle</a></div>
-      <div class="pr-izgara">${p.secilen.map(ilgi).filter(Boolean).map(k => `<section class="kart"><div class="pr-bas">${obj(k.obj)}<h2>${k.ad}</h2></div>
+      <div class="pr-izgara">${p.secilen.map(ilgi).filter(Boolean).map(k => {
+        const temaEtk = z ? ((p.etkinlik && p.etkinlik[k.id]) || []) : [];
+        return `<section class="kart"><div class="pr-bas">${obj(k.obj)}<h2>${k.ad}</h2></div>
+        ${temaEtk.length ? `<div class="pr-etk pr-tema-etk">${temaEtk.map(e => `<i>${esc(e)}</i>`).join('')}</div>` : ''}
         <ul class="pr">${seciliAltlar(k).sort((a, b) => (p.puan[b.id] || 0) - (p.puan[a.id] || 0)).map(a => {
-          const etk = z ? ((p.etkinlik && p.etkinlik[a.id]) || []) : [];
           const det = (p.detay[a.id] || '').trim();
-          return `<li><span><b>${esc(a.ad)}</b>${etk.length ? `<span class="pr-etk">${etk.map(e => `<i>${esc(e)}</i>`).join('')}</span>` : ''}${det ? `<small>${esc(det)}</small>` : ''}</span>${noktalar(p.puan[a.id] || 0)}</li>`;
-        }).join('')}</ul></section>`).join('')}</div></div>`);
+          return `<li><span><b>${esc(a.ad)}</b>${det ? `<small>${esc(det)}</small>` : ''}</span>${noktalar(p.puan[a.id] || 0)}</li>`;
+        }).join('')}</ul></section>`;
+      }).join('')}</div></div>`);
   }
 
   function sYonetici() {
@@ -506,6 +620,7 @@
     const sTop = S.secilen.map(id => D.ilgiler.find(k => k.id === id)).filter(Boolean);
     const zTop = SZ.secilen.map(id => D.zenginIlgiler.find(k => k.id === id)).filter(Boolean);
     const topAltZ = D.zenginIlgiler.reduce((t, k) => t + k.altlar.length, 0);
+    const topEtkZ = D.zenginIlgiler.reduce((t, k) => t + (k.etkilesimler || []).length, 0);
     const topAltS = D.ilgiler.reduce((t, k) => t + k.altlar.length, 0);
     return kabuk('yonetici', `<div class="sayfa">
       <div class="sb">
@@ -554,19 +669,75 @@
             <div class="yon-k-ust">
               <span class="yon-radio">${z ? ic('check') : ''}</span>
               <div>
-                <b>Zenginleştirilmiş İlgi Toplama</b>
-                <small>${D.zenginIlgiler.length} ana kategori · ${topAltZ} hazır alt alan</small>
+                <b>Zenginleştirilmiş İlgi Toplama (24 Tema)</b>
+                <small>${D.zenginIlgiler.length} ana tema · ${topAltZ} alt kategori · ${topEtkZ} etkileşim biçimi</small>
               </div>
             </div>
-            <p>12 genişletilmiş ana kategori; her alt kategori için zorunlu 1–5 ilgi yoğunluğu, çoklu seçilebilir etkileşim etiketleri (chips) ve alt alana özgü takip sorusu.</p>
+            <p>Tez kapsamındaki 24 ana tema; alt kategori seçimi, zorunlu 1–5 ilgi yoğunluğu, özgül ilgi alanı ve tema düzeyinde çoklu seçilebilir etkileşim biçimleri.</p>
             <ul class="yon-ozellik">
-              <li>${ic('check')}<span>12 ana kategori, 3B ikonlar ve genişletilmiş ızgara düzeni</span></li>
-              <li>${ic('check')}<span>Alt kategoriye özgü etkileşim biçimi etiketleri (selectable chips)</span></li>
-              <li>${ic('check')}<span>Özgül takip sorusu, placeholder ve özel alt alanlarda özel etkileşim ekleme</span></li>
+              <li>${ic('check')}<span>24 ana tema (T01–T24), 3B ikonlar ve dengeli ızgara düzeni</span></li>
+              <li>${ic('check')}<span>Tema düzeyinde etkileşim biçimi etiketleri (alt kategori başına tekrarlanmaz)</span></li>
+              <li>${ic('check')}<span>Özgül ilgi alanı, özel alt kategori ve özel etkileşim ekleme desteği</span></li>
             </ul>
             <div class="yon-k-alt">
-              <span>Kayıtlı seçim: <b>${zTop.length} ana alan</b></span>
+              <span>Kayıtlı seçim: <b>${zTop.length} ana tema</b></span>
               <button type="button" class="btn${z ? '' : ' ghost'}" data-act="yontemSec" data-yontem="zengin">${z ? 'Seçili yöntem' : 'Bu yönteme geç'}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kart yon-secim-kart">
+        <div class="yon-bas">
+          <div>
+            <h2>Alt kategori seçme ve puanlama ekranı görünümü (2. Adım)</h2>
+            <p>Danışmanın karşılaştırmalı inceleyebilmesi için üç düzen sunulur: etkileşim eklenmeden önceki ilk kart tasarımı ve tema düzeyinde etkileşim içeren iki güncel görünüm.</p>
+          </div>
+          <span class="yon-rozet">${UI.altGorunum === 'sade' ? '1. Sade (Etkileşimsiz) aktif' : UI.altGorunum === 'satir' ? '2. Satır içi (+Etkileşim) aktif' : '3. Kompakt kart (+Etkileşim) aktif'}</span>
+        </div>
+        <div class="yon-kartlar yon-kartlar-3" role="radiogroup" aria-label="Alt kategori ekranı görünümü">
+          <div class="yon-k${UI.altGorunum === 'sade' ? ' on' : ''}" role="radio" aria-checked="${UI.altGorunum === 'sade'}" tabindex="0" data-act="altGorunumSec" data-gorunum="sade">
+            <div class="yon-k-ust">
+              <span class="yon-radio">${UI.altGorunum === 'sade' ? ic('check') : ''}</span>
+              <div>
+                <b>1. Versiyon — Sade kartlar (Etkileşimsiz · İlk tasarım)</b>
+                <small>Üst adım çubuğu, çerçeveli akordeon kartlar, yan yana 1–5 puan + detay</small>
+              </div>
+            </div>
+            <p>Etkileşim sorusu eklenmeden önceki tasarım: seçilen alt kategori yeşil çerçeveli kart olarak açılır; solda 1–5 derecelendirme, sağda tek satır açıklama yer alır.</p>
+            <div class="yon-k-alt">
+              <span>${UI.altGorunum === 'sade' ? '<b>Seçili görünüm</b>' : 'Alternatif'}</span>
+              <button type="button" class="btn${UI.altGorunum === 'sade' ? '' : ' ghost'}" data-act="altGorunumSec" data-gorunum="sade" data-git="alt-ilgi">2. Ekranı önizle ${ic('sag')}</button>
+            </div>
+          </div>
+
+          <div class="yon-k${UI.altGorunum === 'satir' ? ' on' : ''}" role="radio" aria-checked="${UI.altGorunum === 'satir'}" tabindex="0" data-act="altGorunumSec" data-gorunum="satir">
+            <div class="yon-k-ust">
+              <span class="yon-radio">${UI.altGorunum === 'satir' ? ic('check') : ''}</span>
+              <div>
+                <b>2. Versiyon — Satır içi açılır (+Tema etkileşimi)</b>
+                <small>Seçilen satırın altında puan ve detay, altta tema etkileşimleri</small>
+              </div>
+            </div>
+            <p>Alt kategoriler liste hâlinde sıralanır; işaretlenen satırın hemen altında 1–5 puanlama ve özgül ilgi açılır, bölüm sonunda tema düzeyinde etkileşimler sorulur.</p>
+            <div class="yon-k-alt">
+              <span>${UI.altGorunum === 'satir' ? '<b>Seçili görünüm</b>' : 'Alternatif'}</span>
+              <button type="button" class="btn${UI.altGorunum === 'satir' ? '' : ' ghost'}" data-act="altGorunumSec" data-gorunum="satir" data-git="alt-ilgi">2. Ekranı önizle ${ic('sag')}</button>
+            </div>
+          </div>
+
+          <div class="yon-k${UI.altGorunum === 'kart' ? ' on' : ''}" role="radio" aria-checked="${UI.altGorunum === 'kart'}" tabindex="0" data-act="altGorunumSec" data-gorunum="kart">
+            <div class="yon-k-ust">
+              <span class="yon-radio">${UI.altGorunum === 'kart' ? ic('check') : ''}</span>
+              <div>
+                <b>3. Versiyon — Kompakt ızgara (+Tema etkileşimi)</b>
+                <small>Üstte 2 sütunlu kompakt seçim, altta puan kartları ve etkileşim</small>
+              </div>
+            </div>
+            <p>Çok alt kategorili temalarda (10–15 madde) hızlı tarama sağlar; seçilen alt kategorilerin puanlama kartları tek bölümde, tema etkileşimleri altta toplanır.</p>
+            <div class="yon-k-alt">
+              <span>${UI.altGorunum === 'kart' ? '<b>Seçili görünüm</b>' : 'Alternatif'}</span>
+              <button type="button" class="btn${UI.altGorunum === 'kart' ? '' : ' ghost'}" data-act="altGorunumSec" data-gorunum="kart" data-git="alt-ilgi">2. Ekranı önizle ${ic('sag')}</button>
             </div>
           </div>
         </div>
@@ -890,12 +1061,13 @@
 
       <section class="kart">
         <div class="kart-bas">
-          <h3>Zenginleştirilmiş yöntem kategori yapısı (12 ana kategori · ${topAltZ} alt kategori)</h3>
+          <h3>Zenginleştirilmiş yöntem tema yapısı (${D.zenginIlgiler.length} ana tema · ${topAltZ} alt kategori · ${topEtkZ} etkileşim)</h3>
         </div>
         <div class="yon-kat-izgara">
-          ${D.zenginIlgiler.map((k, idx) => `<div class="yon-kat">
-            <div class="yon-kat-bas">${obj(k.obj)}<div><b>${idx + 1}. ${k.ad}</b><small>${k.arastirma ? k.arastirma + ' · ' : ''}${k.altlar.length} alt kategori</small></div></div>
+          ${D.zenginIlgiler.map(k => `<div class="yon-kat">
+            <div class="yon-kat-bas">${obj(k.obj)}<div><b>${k.kod} · ${k.ad}</b><small>${k.durum ? k.durum + ' · ' : ''}${k.arastirma ? k.arastirma + ' · ' : ''}${k.altlar.length} alt kategori</small></div></div>
             <div class="yon-alt-etiketler">${k.altlar.map(a => `<span>${esc(a.ad)}</span>`).join('')}</div>
+            ${(k.etkilesimler && k.etkilesimler.length) ? `<div class="yon-etk-grup"><small>Tema etkileşim biçimleri (${k.etkilesimler.length})</small><div class="pr-etk">${k.etkilesimler.map(e => `<i>${esc(e)}</i>`).join('')}</div></div>` : ''}
           </div>`).join('')}
         </div>
       </section>
@@ -1735,7 +1907,7 @@
       const top = siraliAltlar()[0];
       if (top) {
         const det = (P().detay[top.a.id] || '').trim();
-        const etk = zenginMi() ? ((P().etkinlik && P().etkinlik[top.a.id]) || []) : [];
+        const etk = zenginMi() ? ((P().etkinlik && P().etkinlik[top.k.id]) || []) : [];
         return {
           id: 'aktif-' + top.a.id,
           etiket: `Aktif öğrenci (${S.kul ? S.kul.ad : 'Deniz'}) — ${top.a.ad}`,
@@ -2380,6 +2552,12 @@
       try { localStorage.setItem(HERO_ANAHTAR, UI.hero); } catch (e) { /* depo yok */ }
       return { ad: 'acilis' };
     }
+    if (h === 'alt-ilgi-sade' || h === 'alt-ilgi-satir' || h === 'alt-ilgi-kart') {
+      UI.altGorunum = h === 'alt-ilgi-sade' ? 'sade' : h === 'alt-ilgi-satir' ? 'satir' : 'kart';
+      try { localStorage.setItem(ALT_GORUNUM_ANAHTAR, UI.altGorunum); } catch (e) { /* depo yok */ }
+      if (!P().secilen.length) { ornekProfil(); kaydet(); }
+      return { ad: 'alt-ilgi' };
+    }
     if (h === 'juri-slayt') return { ad: 'juri', bolum: 'juri-slayt' };
     if (h === 'juri-gorev') return { ad: 'juri', bolum: 'juri-gorev' };
     return { ad: ['giris', 'kayit', 'ilgi', 'alt-ilgi', 'panel', 'moduller', 'profil', 'yonetici', 'juri', 'canli'].includes(h) ? h : 'acilis' };
@@ -2481,6 +2659,7 @@
       });
     }
     yontemDugme();
+    altGorunumDugme();
     heroDugme();
     ornekModDugme();
     gorevModDugme();
@@ -2497,6 +2676,32 @@
     const et = $('#protoYontemEtiket');
     if (et) et.textContent = z ? 'Zenginleştirilmiş' : 'Standart (Mevcut)';
   };
+  const altGorunumDugme = () => {
+    $$('[data-act="altGorunumSec"]').forEach(b => {
+      if (b.classList.contains('proto-yontem-b')) b.classList.toggle('on', b.dataset.gorunum === UI.altGorunum);
+    });
+    const et = $('#protoAltGorunumEtiket');
+    if (et) et.textContent = UI.altGorunum === 'sade' ? '1. Sade' : UI.altGorunum === 'satir' ? '2. Satır içi' : '3. Kompakt';
+  };
+  function altGorunumDegistir(g, gitHash) {
+    if (g !== 'sade' && g !== 'satir' && g !== 'kart') return;
+    UI.altGorunum = g;
+    try { localStorage.setItem(ALT_GORUNUM_ANAHTAR, g); } catch (e) { /* depo yok */ }
+    altGorunumDugme();
+    if (gitHash) {
+      if (gitHash === 'alt-ilgi' && !P().secilen.length) ornekProfil();
+      kaydet();
+      if (location.hash === '#alt-ilgi-sade' || location.hash === '#alt-ilgi-satir' || location.hash === '#alt-ilgi-kart') {
+        location.hash = gitHash;
+      } else if (location.hash === '#' + gitHash) {
+        render(false);
+      } else {
+        location.hash = gitHash;
+      }
+    } else {
+      yenile();
+    }
+  }
   const heroDugme = () => {
     $$('[data-act="heroSec"]').forEach(b => {
       if (b.classList.contains('proto-yontem-b') || b.classList.contains('proto-hero-b')) {
@@ -2663,6 +2868,7 @@
   const eylem = {
     kaydir: el => { const h = document.getElementById(el.dataset.hedef); if (h) h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); },
     yontemSec: el => { yontemDegistir(el.dataset.yontem, el.dataset.git); },
+    altGorunumSec: el => { altGorunumDegistir(el.dataset.gorunum, el.dataset.git); },
     heroSec: el => { heroDegistir(el.dataset.hero, el.dataset.git); },
     ornekModSec: el => { ornekModDegistir(el.dataset.mod, el.dataset.git); },
     gorevModSec: el => { gorevModDegistir(el.dataset.mod, el.dataset.git); },
@@ -2839,34 +3045,32 @@
       kaydet(); yenile(); odakla(`[data-act="altSec"][data-id="${id}"]`);
     },
     etkinlikSec: el => {
-      const alt = el.dataset.alt, etk = el.dataset.etk;
-      if (!alt || !etk) return;
-      const l = SZ.etkinlik[alt] = SZ.etkinlik[alt] || [];
+      const tema = el.dataset.tema, etk = el.dataset.etk;
+      if (!tema || !etk) return;
+      const l = SZ.etkinlik[tema] = SZ.etkinlik[tema] || [];
       const i = l.indexOf(etk);
       if (i < 0) l.push(etk); else l.splice(i, 1);
-      kaydet(); yenile();
+      kaydet(); yenile(); odakla(`[data-act="etkinlikSec"][data-tema="${tema}"][data-etk="${CSS.escape(etk)}"]`);
     },
     ozelEtkinlikEkle: el => {
-      const alt = el.dataset.alt, inp = $(`[data-ozel-etk-girdi="${alt}"]`);
+      const tema = el.dataset.tema, inp = $(`[data-ozel-etk-girdi="${tema}"]`);
       if (!inp) return;
       const val = inp.value.trim().replace(/\s+/g, ' ');
       if (!val) { inp.focus(); return; }
-      const k = ilgi(alt.split('.')[0]);
-      const hazir = (k && k.ozelEtkinlikler) || [];
-      const ozelL = SZ.ozelEtkinlik[alt] = SZ.ozelEtkinlik[alt] || [];
+      const k = ilgi(tema);
+      const hazir = (k && k.etkilesimler) || [];
+      const ozelL = SZ.ozelEtkinlik[tema] = SZ.ozelEtkinlik[tema] || [];
       const tum = [...hazir, ...ozelL];
       const mevcut = tum.find(x => x.toLocaleLowerCase('tr') === val.toLocaleLowerCase('tr'));
       const hedef = mevcut || val;
       if (!mevcut) ozelL.push(val);
-      const secL = SZ.etkinlik[alt] = SZ.etkinlik[alt] || [];
+      const secL = SZ.etkinlik[tema] = SZ.etkinlik[tema] || [];
       if (!secL.includes(hedef)) secL.push(hedef);
-      kaydet(); yenile(); odakla(`[data-ozel-etk-girdi="${alt}"]`);
+      kaydet(); yenile(); odakla(`[data-ozel-etk-girdi="${tema}"]`);
     },
     ozelSil: el => {
       const p = P(), id = el.dataset.id, k = id.split('.')[0];
       p.ozel[k] = (p.ozel[k] || []).filter(o => o.id !== id); delete p.puan[id]; delete p.detay[id];
-      if (p.etkinlik) delete p.etkinlik[id];
-      if (p.ozelEtkinlik) delete p.ozelEtkinlik[id];
       Object.keys(S.baglamSec).forEach(m => { if (S.baglamSec[m] === id) delete S.baglamSec[m]; });
       kaydet(); yenile(); odakla('#ozelAd');
     },
@@ -2910,7 +3114,7 @@
   document.addEventListener('keydown', e => {
     if (e.target.dataset && e.target.dataset.ozelEtkGirdi && e.key === 'Enter') {
       e.preventDefault();
-      const btn = $(`[data-act="ozelEtkinlikEkle"][data-alt="${e.target.dataset.ozelEtkGirdi}"]`);
+      const btn = $(`[data-act="ozelEtkinlikEkle"][data-tema="${e.target.dataset.ozelEtkGirdi}"]`);
       if (btn) btn.click();
       return;
     }
@@ -3003,6 +3207,14 @@
       </div>
     </div>
     <div class="proto-yontem">
+      <div class="proto-yontem-bas"><span>Alt kategori ekranı</span><b id="protoAltGorunumEtiket"></b></div>
+      <div class="proto-yontem-sec proto-yontem-sec-3">
+        <button type="button" class="proto-yontem-b" data-act="altGorunumSec" data-gorunum="sade" data-git="alt-ilgi">1. Sade</button>
+        <button type="button" class="proto-yontem-b" data-act="altGorunumSec" data-gorunum="satir" data-git="alt-ilgi">2. Satır</button>
+        <button type="button" class="proto-yontem-b" data-act="altGorunumSec" data-gorunum="kart" data-git="alt-ilgi">3. Kart</button>
+      </div>
+    </div>
+    <div class="proto-yontem">
       <div class="proto-yontem-bas"><span>Açılış (Index)</span><b id="protoHeroEtiket"></b></div>
       <div class="proto-yontem-sec proto-yontem-sec-3">
         <button type="button" class="proto-yontem-b" data-act="heroSec" data-hero="v1" data-git="acilis">1. Yol</button>
@@ -3025,7 +3237,7 @@
       </div>
     </div>
     ${[
-    ['acilis-1', 'Açılış sayfası (1. versiyon)'], ['acilis-2', 'Açılış sayfası (2. versiyon · 3B)'], ['acilis-3', 'Açılış sayfası (3. versiyon · Adım adım)'], ['giris', 'Giriş'], ['kayit', 'Kayıt'], ['ilgi', 'İlgi alanları'], ['alt-ilgi', 'Alt alanlar ve puanlama'],
+    ['acilis-1', 'Açılış sayfası (1. versiyon)'], ['acilis-2', 'Açılış sayfası (2. versiyon · 3B)'], ['acilis-3', 'Açılış sayfası (3. versiyon · Adım adım)'], ['giris', 'Giriş'], ['kayit', 'Kayıt'], ['ilgi', 'İlgi alanları (24 tema)'], ['alt-ilgi-sade', 'Alt alanlar · 1. Sade (Etkileşimsiz)'], ['alt-ilgi-satir', 'Alt alanlar · 2. Satır içi (+Etkileşim)'], ['alt-ilgi-kart', 'Alt alanlar · 3. Kompakt kart (+Etkileşim)'],
     ['panel', 'Öğrenci ana sayfası'], ['moduller', 'Modüller'], ['modul-m2', 'Modül sayfası'], ['ders-m2-v1', 'Konu anlatım videosu'],
     ['ders-m2-ornek', 'Örnek uygulama'], ['ders-m2-gorev', 'Mikro görev'], ['ders-m4-gorev', 'Mikro görev (etkileşimli)'],
     ['ders-m2-duygu', 'Epistemik duygular'], ['ders-m2-ilgi', 'Durumsal ilgi'], ['ders-m2-son', 'Modül sonu'], ['profil', 'İlgi profili'], ['juri', 'Jüri sunumu (Kişiselleştirme)'], ['juri-slayt', 'Jüri sunumu (Slayt + Ses)'], ['juri-gorev', 'Jüri sunumu (Mikro-görev)'], ['yonetici', 'Yönetici paneli'], ['canli', 'Canlı Deney (Kontrol vs API)'],
@@ -3041,6 +3253,7 @@
   document.body.appendChild(ek);
   notDugme();
   yontemDugme();
+  altGorunumDugme();
   heroDugme();
   ornekModDugme();
   gorevModDugme();

@@ -204,10 +204,100 @@ window.Models = (() => {
       h.rotation.set(0.42, 0.15, -0.32); g.add(h);
       add(g, sph(0.16), mat(C.pembe), [0.95, 0.62, -0.2]);
     },
+    kitap(g) {
+      add(g, rbox(1.55, 0.42, 1.15, 0.08), mat(C.indigo), [0, -0.42, 0]);
+      add(g, rbox(1.44, 0.3, 1.06, 0.05), mat(C.beyaz), [0.05, -0.42, 0]);
+      add(g, rbox(1.48, 0.4, 1.1, 0.08), mat(C.teal), [-0.04, 0.02, 0.04], [0, 0.12, 0]);
+      add(g, rbox(1.38, 0.28, 1.0, 0.05), mat(C.beyaz), [0.02, 0.02, 0.04], [0, 0.12, 0]);
+      add(g, rbox(1.42, 0.38, 1.05, 0.08), mat(C.turuncu), [0.04, 0.44, -0.02], [0, -0.1, 0]);
+      add(g, rbox(1.32, 0.26, 0.96, 0.05), mat(C.beyaz), [0.09, 0.44, -0.02], [0, -0.1, 0]);
+      add(g, rbox(0.16, 0.38, 0.05, 0.02), mat(C.sari), [0.42, 0.34, 0.54]);
+    },
+    pati(g) {
+      add(g, sph(0.58), mat(C.turuncu), [0, -0.26, 0], [0, 0, 0], [1.15, 0.95, 0.55]);
+      [[-0.64, 0.28, 0.26], [-0.24, 0.56, 0.28], [0.24, 0.56, 0.28], [0.64, 0.28, 0.26]].forEach(([x, y, r]) =>
+        add(g, sph(r), mat(C.turuncu), [x, y, 0], [0, 0, 0], [0.92, 1.15, 0.55]));
+      add(g, sph(0.32), mat(C.sari), [0, -0.32, 0.16], [0, 0, 0], [1.1, 0.85, 0.45]);
+    },
+    araba(g) {
+      add(g, rbox(1.95, 0.54, 0.98, 0.18), mat(C.teal), [0, -0.18, 0]);
+      add(g, rbox(1.08, 0.46, 0.86, 0.16), mat(C.beyaz), [-0.08, 0.26, 0]);
+      add(g, rbox(0.96, 0.32, 0.9, 0.08), mat(C.mavi), [-0.08, 0.27, 0]);
+      for (const x of [-0.58, 0.58]) for (const z of [-0.48, 0.48]) {
+        add(g, cyl(0.24, 0.24, 0.16, 28), mat(C.koyu), [x, -0.46, z], [R90, 0, 0]);
+        add(g, cyl(0.11, 0.11, 0.18, 20), mat(C.gri), [x, -0.46, z], [R90, 0, 0]);
+      }
+      for (const z of [-0.3, 0.3]) add(g, sph(0.1), mat(C.sari), [0.97, -0.14, z], [0, 0, 0], [0.6, 1, 1]);
+    },
+    hobi(g) {
+      add(g, rbox(1.1, 1.1, 0.42, 0.18), mat(C.sari), [-0.22, -0.1, 0]);
+      add(g, sph(0.32), mat(C.sari), [-0.22, 0.52, 0], [0, 0, 0], [1, 1, 0.65]);
+      add(g, sph(0.32), mat(C.sari), [0.42, -0.1, 0], [0, 0, 0], [1, 1, 0.65]);
+      add(g, rbox(0.92, 0.92, 0.38, 0.16), mat(C.pembe), [0.42, 0.36, -0.22], [0, 0, 0.28]);
+      add(g, sph(0.24), mat(C.teal), [0.42, 0.36, 0.02]);
+    },
+    saglik(g) {
+      const k = new T.Group();
+      add(k, sph(0.55), mat(C.pembe), [-0.36, 0.22, 0], [0, 0, 0], [1, 1, 0.68]);
+      add(k, sph(0.55), mat(C.pembe), [0.36, 0.22, 0], [0, 0, 0], [1, 1, 0.68]);
+      add(k, new T.ConeGeometry(0.84, 1.05, 36), mat(C.pembe), [0, -0.36, 0], [0, 0, Math.PI], [1, 1, 0.5]);
+      g.add(k);
+      add(g, rbox(0.18, 0.52, 0.12, 0.04), mat(C.beyaz), [0, 0.04, 0.38]);
+      add(g, rbox(0.52, 0.18, 0.12, 0.04), mat(C.beyaz), [0, 0.04, 0.38]);
+    },
+    kultur(g) {
+      add(g, rbox(1.8, 0.22, 0.9, 0.06), mat(C.hamur), [0, -0.78, 0]);
+      add(g, rbox(1.75, 0.22, 0.85, 0.06), mat(C.hamur), [0, 0.56, 0]);
+      for (const x of [-0.62, 0, 0.62]) add(g, cyl(0.13, 0.15, 1.15, 24), mat(C.beyaz), [x, -0.11, 0]);
+      add(g, new T.ConeGeometry(1.06, 0.56, 4), mat(C.turuncu), [0, 0.92, 0], [0, Math.PI / 4, 0], [1.2, 1, 0.7]);
+    },
+    ev(g) {
+      add(g, rbox(1.42, 1.05, 1.2, 0.12), mat(C.beyaz), [0, -0.36, 0]);
+      add(g, new T.ConeGeometry(1.18, 0.82, 4), mat(C.turuncu), [0, 0.54, 0], [0, Math.PI / 4, 0], [1.05, 1, 0.95]);
+      add(g, rbox(0.24, 0.5, 0.24, 0.04), mat(C.kahve), [0.44, 0.64, -0.22]);
+      add(g, rbox(0.36, 0.58, 0.08, 0.05), mat(C.teal), [0, -0.58, 0.6]);
+      for (const x of [-0.42, 0.42]) add(g, rbox(0.28, 0.28, 0.08, 0.05), mat(C.sari), [x, -0.12, 0.6]);
+    },
+    gazete(g) {
+      add(g, rbox(1.5, 1.72, 0.18, 0.1), mat(C.beyaz), [-0.08, 0, 0]);
+      add(g, rbox(0.34, 1.66, 0.24, 0.08), mat(C.gri), [0.7, -0.02, -0.06]);
+      add(g, rbox(1.12, 0.26, 0.06, 0.04), mat(C.indigo), [-0.08, 0.56, 0.1]);
+      add(g, rbox(0.52, 0.52, 0.06, 0.05), mat(C.turuncu), [-0.38, 0.06, 0.1]);
+      for (const y of [0.22, 0.06, -0.1]) add(g, rbox(0.48, 0.08, 0.05, 0.02), mat(C.gri), [0.24, y, 0.1]);
+      for (const y of [-0.38, -0.56]) add(g, rbox(1.1, 0.08, 0.05, 0.02), mat(C.gri), [-0.08, y, 0.1]);
+    },
+    toplum(g) {
+      [[-0.58, -0.12, -0.12, C.teal, 0.88], [0.58, -0.12, -0.12, C.turuncu, 0.88], [0, 0.04, 0.14, C.indigo, 1.05]].forEach(([x, y, z, c, s]) => {
+        const u = new T.Group();
+        add(u, sph(0.28), mat(c), [0, 0.42, 0]);
+        add(u, cyl(0.22, 0.36, 0.62, 28), mat(c), [0, -0.12, 0]);
+        u.position.set(x, y, z); u.scale.setScalar(s); g.add(u);
+      });
+    },
+    terazi(g) {
+      add(g, cyl(0.48, 0.56, 0.14, 32), mat(C.koyu), [0, -0.82, 0]);
+      add(g, cyl(0.08, 0.1, 1.48, 24), mat(C.koyu), [0, -0.08, 0]);
+      add(g, rbox(1.68, 0.1, 0.1, 0.04), mat(C.sari), [0, 0.62, 0]);
+      add(g, sph(0.14), mat(C.sari), [0, 0.7, 0]);
+      for (const s of [-1, 1]) {
+        add(g, cyl(0.03, 0.03, 0.62, 12), mat(C.gri), [s * 0.72, 0.28, 0]);
+        add(g, cyl(0.36, 0.18, 0.16, 28), mat(C.teal), [s * 0.72, -0.06, 0]);
+      }
+    },
+    din(g) {
+      add(g, rbox(1.5, 0.24, 1.05, 0.06), mat(C.hamur), [0, -0.78, 0]);
+      add(g, rbox(1.32, 0.66, 0.9, 0.08), mat(C.beyaz), [0, -0.34, 0]);
+      add(g, sph(0.62), mat(C.teal), [0, 0.08, 0], [0, 0, 0], [1, 1.05, 0.85]);
+      add(g, cyl(0.04, 0.04, 0.34, 14), mat(C.sari), [0, 0.84, 0]);
+      add(g, sph(0.1), mat(C.sari), [0, 0.96, 0]);
+      add(g, rbox(0.34, 0.48, 0.08, 0.12), mat(C.koyu), [0, -0.44, 0.46]);
+    },
   };
   const poz = { donut: [-0.85, 0.35], kulaklik: [0.1, -0.45], gamepad: [0.2, -0.3], klaket: [0.1, -0.4], pano: [0.08, -0.45], buyutec: [0.1, -0.2],
     top: [0.3, -0.5], grafik: [0.22, -0.55], bavul: [0.12, -0.5], piyonlar: [0.3, -0.25], bloklar: [0.22, -0.5],
-    canta: [0.16, -0.42], palet: [0.14, -0.32], evrak: [0.18, -0.45], mikrofon: [0.14, -0.38], gezegen: [0.18, -0.35] };
+    canta: [0.16, -0.42], palet: [0.14, -0.32], evrak: [0.18, -0.45], mikrofon: [0.14, -0.38], gezegen: [0.18, -0.35],
+    kitap: [0.24, -0.46], pati: [0.12, -0.22], araba: [0.18, -0.52], hobi: [0.16, -0.34], saglik: [0.12, -0.26],
+    kultur: [0.16, -0.42], ev: [0.2, -0.48], gazete: [0.14, -0.36], toplum: [0.16, -0.3], terazi: [0.12, -0.35], din: [0.14, -0.38] };
 
   function olustur(ad) {
     const ic = new T.Group(); (kur[ad] || kur.top)(ic);
