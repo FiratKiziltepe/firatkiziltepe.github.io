@@ -55,7 +55,7 @@ window.ResearchJourneyV3 = (() => {
       <div class="research-copy">
         <div class="research-eyebrow"><span></span> MERAKTAN BİLGİYE, ADIM ADIM</div>
         <h1 id="research-title">Araştırma yöntemlerini <em>gerçek problemler</em> üzerinden öğren<span class="research-period">.</span></h1>
-        <p>Bir gözlemden yola çıkıp soruyu, planı, veriyi ve sonucu adım adım kur. Altı modül, kısa videolar ve kendi elinle yapacağın görevler.</p>
+        <p>Bir gözlemden yola çıkıp soruyu, planı, veriyi ve sonucu adım adım kur. Sekiz modül, kısa videolar ve kendi elinle yapacağın görevler.</p>
         <div class="research-cta"><a class="btn lg" href="#kayit">Hemen başla ${svg('ok')}</a><button class="btn lg ghost" data-act="kaydir" data-hedef="lp-moduller">Modülleri gör ${svg('kitap')}</button></div>
       </div>
       <div class="lab" data-faz="giris" aria-label="Bir araştırmanın altı basamağı">
