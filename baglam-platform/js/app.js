@@ -48,6 +48,8 @@
   const sayi = v => v.toLocaleString('tr-TR');
   const kelime = s => (s.trim().match(/\S+/g) || []).length;
   const modul = id => D.moduller.find(m => m.id === id);
+  /* Hazır slayt/görev/kontrol paketi olan modül mü? (M4 ve M6 henüz hazırlanıyor) */
+  const paketVar = id => !window.CanliDeney || !window.CanliDeney.hasModul || window.CanliDeney.hasModul(id);
   const noktalar = p => `<span class="nokta5" role="img" aria-label="5 üzerinden ${p}">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= p ? 'd' : ''}"></i>`).join('')}</span>`;
   function karistir(arr, tohum) {
     let h = 0; for (const ch of tohum) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -301,7 +303,7 @@
           <div>${obj('ampul', 0.3)}<b>3</b><h3>Öğrendiklerini uygula</h3><p>Örnek uygulamalar ve mikro görevlerle araştırma adımlarını deneyimle.</p></div>
         </div></div></section>
       <section class="lp-sec lp-gri" id="lp-moduller"><div class="wrap">
-        <div class="sec-bas"><h2>Altı modül, on sekiz video</h2><p>Her modül konu anlatım videolarıyla başlar, ardından örnek uygulama ve mikro görevle devam eder.</p></div>
+        <div class="sec-bas"><h2>Sekiz modül, yirmi dört video</h2><p>Her modül konu anlatım videolarıyla başlar, ardından örnek uygulama ve mikro görevle devam eder.</p></div>
         <div class="mod-izgara">${D.moduller.map(m => mkKart(m, false)).join('')}</div></div></section>
       <section class="lp-sec"><div class="wrap"><div class="cta">
         <div><h2>İlk sorudan ilk araştırmana</h2><p>Araştırma yöntemlerini keşfet, veriye dayalı düşünmeye ilk adımı at.</p><a class="btn lg beyaz" href="#kayit">Kayıt ol ${ic('sag')}</a></div>
@@ -572,7 +574,7 @@
   }
 
   function sModuller() {
-    return kabuk('moduller', `<div class="sayfa"><div class="sb"><div><h1>Modüller</h1><p>Altı modül, on sekiz konu anlatım videosu. Her modül bir örnek uygulama ve bir mikro görevle devam eder.</p></div></div>
+    return kabuk('moduller', `<div class="sayfa"><div class="sb"><div><h1>Modüller</h1><p>Sekiz modül, yirmi dört konu anlatım videosu. Her modül bir örnek uygulama ve bir mikro görevle devam eder.</p></div></div>
       ${D.moduller.map((m, i) => { const p = il(m.id), t = tamamSay(m); return `<a class="mod-satir" href="#modul-${m.id}" style="${stil(m)}">
         <div class="kapak ms-kapak${ac(m)}"><span>Modül ${i + 1}</span>${obj(m.obj, -0.3)}</div>
         <div class="ms-orta"><h2>${m.ad}</h2><p>${m.ozet}</p><ul class="ms-vid">${m.videolar.map((v, j) => `<li class="${p.v[j] ? 't' : ''}">${ic(p.v[j] ? 'check' : 'play')}${v.ad}</li>`).join('')}</ul></div>
@@ -1516,18 +1518,18 @@
           <p>Burada hazırlanan içerikler jüriye kişiselleştirme mekanizmasını göstermek amacıyla üretilmiş simülasyonlardır. Öğrenme konuları tez önerisinde belirtilen kapsamdan seçilmiştir. Nihai uygulamadan önce standart ve kişiselleştirilmiş sürümlerin metin uzunluğu, bilişsel talep, alan bilgisi gereksinimi, görsel kullanımı ve pedagojik eşdeğerliği uzmanlar tarafından değerlendirilmelidir.</p>
         </aside>
       </section>
-      <!-- 8. Alternatif sunum biçimi: Seslendirilmiş etkileşimli çözümlü örnek (6 Modül × Kontrol + 6 Deney Profili) -->
+      <!-- 8. Alternatif sunum biçimi: Seslendirilmiş etkileşimli çözümlü örnek (6 Hazır Modül × Kontrol + 6 Deney Profili) -->
       <section class="kart juri-bolum" id="juri-slayt">
         <div class="juri-bolum-bas">
           <span class="juri-adim-no">8</span>
           <div>
-            <h2>Konuya özgü çoklu ortam destekli çözümlü örnekler (6 Modül × 6 Deney Profili)</h2>
-            <p>Her modül (M1–M6) kendi konusunun pedagojik doğasına en uygun özel bir slayt tasarım şablonuna sahiptir; ancak <b>aynı modül içinde Kontrol grubu ile 6 farklı öğrenci ilgi profili (Deney grubu) birebir aynı şablonu kullanır</b>. Aşağıdan modülü ve öğrenci profilini değiştirerek hem konuya özgü şablon çeşitliliğini hem de modül içi tam deneysel eşdeğerliği inceleyebilirsiniz.</p>
+            <h2>Konuya özgü çoklu ortam destekli çözümlü örnekler (8 modülün 6'sı hazır × 6 Deney Profili)</h2>
+            <p>Her hazır modül (M1, M2, M3, M5, M7, M8) kendi konusunun pedagojik doğasına en uygun özel bir slayt tasarım şablonuna sahiptir; ancak <b>aynı modül içinde Kontrol grubu ile 6 farklı öğrenci ilgi profili (Deney grubu) birebir aynı şablonu kullanır</b>. Aşağıdan modülü ve öğrenci profilini değiştirerek hem konuya özgü şablon çeşitliliğini hem de modül içi tam deneysel eşdeğerliği inceleyebilirsiniz.</p>
           </div>
         </div>
 
         <div class="juri-slayt-seciciler" role="tablist" aria-label="Çözümlü örnek modülü seç">
-          ${D.moduller.map((md, idx) => `<button type="button" class="juri-slayt-tab${(UI.juriSlaytModul || 'm2') === md.id ? ' on' : ''}" data-act="juriSlaytModul" data-m="${md.id}" role="tab" aria-selected="${(UI.juriSlaytModul || 'm2') === md.id}">Modül ${idx + 1}: ${esc(md.ad)}</button>`).join('')}
+          ${D.moduller.map((md, idx) => paketVar(md.id) ? `<button type="button" class="juri-slayt-tab${(UI.juriSlaytModul || 'm2') === md.id ? ' on' : ''}" data-act="juriSlaytModul" data-m="${md.id}" role="tab" aria-selected="${(UI.juriSlaytModul || 'm2') === md.id}">Modül ${idx + 1}: ${esc(md.ad)}</button>` : `<button type="button" class="juri-slayt-tab" role="tab" aria-selected="false" disabled title="Bu modülün hazır paketi henüz yok">Modül ${idx + 1}: ${esc(md.ad)} · hazırlanıyor</button>`).join('')}
         </div>
 
         <div class="juri-slayt-seciciler" role="tablist" aria-label="Çözümlü örnek grubu ve öğrenci profili seç">
@@ -1540,7 +1542,7 @@
         <div class="juri-ctml-izgara">
           <div class="juri-ctml-kutu">
             <b>Modüller Arası Konuya Özgü Şablonlar</b>
-            <p><b>M1:</b> Görüş vs Sınanabilir Soru + 4 Adımlı Döngü + Etik İlkeler · <b>M2:</b> Soruyu Daraltma Hunisi + Bağımsız/Bağımlı/Kontrol · <b>M3:</b> Nicel/Nitel/Karma Matris + Müdahale Karar Ağacı · <b>M4:</b> Evren/Örneklem Kapsülü + Tabakalı Nokta Izgarası · <b>M5:</b> Ölçme Aracı Planı + 3'lü Hedef Tahtası + Hata Teşhisi · <b>M6:</b> Betimsel Veri Tablosu + İlişki vs Nedensellik + Sınırlılıklar.</p>
+            <p><b>M1:</b> Görüş vs Sınanabilir Soru + 4 Adımlı Döngü + Etik İlkeler · <b>M2:</b> Soruyu Daraltma Hunisi + Bağımsız/Bağımlı/Kontrol · <b>M3:</b> Nicel/Nitel/Karma Matris + Müdahale Karar Ağacı · <b>M5:</b> Evren/Örneklem Kapsülü + Tabakalı Nokta Izgarası · <b>M7:</b> Ölçme Aracı Planı + 3'lü Hedef Tahtası + Hata Teşhisi · <b>M8:</b> Betimsel Veri Tablosu + İlişki vs Nedensellik + Sınırlılıklar.</p>
           </div>
           <div class="juri-ctml-kutu">
             <b>Modül İçi Tam Deneysel Eşdeğerlik</b>
@@ -1549,12 +1551,12 @@
         </div>
       </section>
 
-      <!-- 9. Etkileşimli Mikro-Görev Prototipi (6 Modül × Kontrol + 6 Deney Profili) ve 6 Şablon Kütüphanesi -->
+      <!-- 9. Etkileşimli Mikro-Görev Prototipi (6 Hazır Modül × Kontrol + 6 Deney Profili) ve 6 Şablon Kütüphanesi -->
       <section class="kart juri-bolum" id="juri-gorev">
         <div class="juri-bolum-bas">
           <span class="juri-adim-no">9</span>
           <div>
-            <h2>Konuya özgü etkileşimli mikro-görevler (6 Modül × 6 Deney Profili) ve şablon kütüphanesi</h2>
+            <h2>Konuya özgü etkileşimli mikro-görevler (8 modülün 6'sı hazır × 6 Deney Profili) ve şablon kütüphanesi</h2>
             <p>Çözümlü örnekten mikro-göreve geçildiğinde öğrenci aynı ilgi alanı içinde <b>yeni bir transfer senaryosu</b> üzerinde aktif uygulama yapar. Her modül kendi konusuna en uygun etkileşim şablonunu (Sıralama, Değişken Eşleştirme, Desen Sınıflandırma, Tabakalı Örneklem Seçimi, Geçerlik/Güvenirlik Teşhisi, Grafik/Sınırlılık Yorumlama) hem Kontrol hem Deney grubunda birebir aynı yapıda çalıştırır.</p>
           </div>
         </div>
@@ -1567,7 +1569,7 @@
         </div>
 
         <div class="juri-slayt-seciciler" role="tablist" aria-label="Mikro-görev modülü seç">
-          ${D.moduller.map((md, idx) => `<button type="button" class="juri-slayt-tab${(UI.juriGorevModul || 'm2') === md.id ? ' on' : ''}" data-act="juriGorevModul" data-m="${md.id}" role="tab" aria-selected="${(UI.juriGorevModul || 'm2') === md.id}">Modül ${idx + 1}: ${esc(md.ad)}</button>`).join('')}
+          ${D.moduller.map((md, idx) => paketVar(md.id) ? `<button type="button" class="juri-slayt-tab${(UI.juriGorevModul || 'm2') === md.id ? ' on' : ''}" data-act="juriGorevModul" data-m="${md.id}" role="tab" aria-selected="${(UI.juriGorevModul || 'm2') === md.id}">Modül ${idx + 1}: ${esc(md.ad)}</button>` : `<button type="button" class="juri-slayt-tab" role="tab" aria-selected="false" disabled title="Bu modülün hazır paketi henüz yok">Modül ${idx + 1}: ${esc(md.ad)} · hazırlanıyor</button>`).join('')}
         </div>
 
         <div class="juri-slayt-seciciler" role="tablist" aria-label="Mikro-görev grubu ve öğrenci profili seç">
@@ -1621,7 +1623,7 @@
           <div class="vp-cubuk" id="vpCubuk" role="slider" aria-label="Video konumu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span><i id="vpIlerle"></i></span></div>
           <button id="vpHiz" aria-label="Oynatma hızı">1×</button><button id="vpTam" aria-label="Tam ekran">${ic('tam')}</button></div></div>
       <div class="v-alt"><div class="v-bilgi"><h1>${v.ad}</h1><p>${v.ozet}</p></div>
-        <div class="v-bolum"><h3>Bölümler</h3>${v.bolumler.map(([t, a]) => `<button data-act="bolum" data-t="${sn(t)}"><time>${t}</time>${a}</button>`).join('')}</div></div>
+        ${v.bolumler.length ? `<div class="v-bolum"><h3>Bölümler</h3>${v.bolumler.map(([t, a]) => `<button data-act="bolum" data-t="${sn(t)}"><time>${t}</time>${a}</button>`).join('')}</div>` : ''}</div>
       ${ileri(m, 'v' + (j + 1), 'videoTamam')}`;
   }
 
@@ -1711,7 +1713,7 @@
   function dOrnek(m) {
     const p = il(m.id), b = baglamAl(m), c = b.c, adim = D.ornekler[m.id](c);
     const canliAktif = UI.canliSonuc && UI.canliSonuc.modulId === m.id && ogrenciGorebilirMi(UI.canliSonuc);
-    if ((UI.ornekMod === 'slayt' || canliAktif) && window.SlaytSunum) {
+    if ((UI.ornekMod === 'slayt' || canliAktif) && window.SlaytSunum && paketVar(m.id)) {
       return `<div class="ic-bas"><div><h1>${m.ornek.ad}</h1><p>Seslendirilmiş ve adım adım ilerleyen etkileşimli çözümlü örnek · ${esc(canliAktif ? UI.canliSonuc.profil.altKategori : b.ilgi.ad)} bağlamı.</p></div>${bagSecici(m, b)}</div>
         ${dersDenetimDurumBanner(m)}
         ${arastirmaNotu(m, b)}
@@ -1779,7 +1781,7 @@
   function dGorev(m) {
     const b = baglamAl(m);
     const canliAktif = UI.canliSonuc && UI.canliSonuc.modulId === m.id && ogrenciGorebilirMi(UI.canliSonuc);
-    if ((UI.gorevMod === 'etkilesimli' || canliAktif) && window.GorevPrototip) {
+    if ((UI.gorevMod === 'etkilesimli' || canliAktif) && window.GorevPrototip && paketVar(m.id)) {
       return `<div class="ic-bas"><div><h1>${m.gorev.ad}</h1><p>${canliAktif ? esc(UI.canliSonuc.gorev.baslik) : b.c.tema} · görsel ve ipucu destekli etkileşimli mikro-görev.</p></div>${bagSecici(m, b)}</div>
         ${dersDenetimDurumBanner(m)}
         ${arastirmaNotu(m, b)}
@@ -1799,9 +1801,9 @@
   /* ---------- Ölçekler ---------- */
   function dDuygu(m) {
     const p = il(m.id), n = Object.keys(p.duygu).length;
-    return `<div class="ic-bas"><div><h1>Bu modülde neler hissettin?</h1><p>Her duyguyu ne kadar yaşadığını seç. Küçük daire “hiç”, büyük daire “çok yoğun” demek.</p></div></div>
-      <div class="olcek"><div class="ol-ust"><span></span><div><span>Hiç</span><span>Çok yoğun</span></div></div>
-        ${D.duygular.map((d, i) => `<div class="du"><b>${d}</b><div class="du-sec" role="radiogroup" aria-label="${d}">${[1, 2, 3, 4, 5].map(v => `<button class="b${v}${p.duygu[i] === v ? ' on' : ''}" role="radio" aria-checked="${p.duygu[i] === v}" aria-label="${d}: ${v}" data-act="olcek" data-tur="duygu" data-m="${m.id}" data-i="${i}" data-v="${v}"></button>`).join('')}</div></div>`).join('')}</div>
+    return `<div class="ic-bas"><div><h1>Bu modülde neler hissettin?</h1><p>Bu modülü çalışırken aşağıdaki duyguların her birini ne kadar yoğun hissettin? En küçük daire 1 (hiç hissetmedim), en büyük daire 5 (çok yoğun hissettim) demek.</p></div></div>
+      <div class="olcek"><div class="ol-ust"><span></span><div><span>Hiç hissetmedim</span><span>Çok yoğun hissettim</span></div></div>
+        ${D.duygular.map((d, i) => `<div class="du"><b>${d}</b><div class="du-sec" role="radiogroup" aria-label="${d}">${[1, 2, 3, 4, 5].map(v => `<button class="b${v}${p.duygu[i] === v ? ' on' : ''}" role="radio" aria-checked="${p.duygu[i] === v}" aria-label="${d}: ${v} / 5" data-act="olcek" data-tur="duygu" data-m="${m.id}" data-i="${i}" data-v="${v}"></button>`).join('')}</div></div>`).join('')}</div>
       ${olcekAlt(m, 'duygu', n, D.duygular.length)}`;
   }
   function dIlgi(m) {
@@ -2390,9 +2392,9 @@
       <section class="canli-panel">
         <div class="canli-secim-izgara">
           <div class="canli-alan">
-            <label for="canliModul">Modül seçimi (6 modül · hazır Kontrol içeriği)</label>
+            <label for="canliModul">Modül seçimi (8 modül · 6'sında hazır Kontrol içeriği)</label>
             <select id="canliModul">
-              ${D.moduller.map((md, idx) => `<option value="${md.id}"${md.id === m.id ? ' selected' : ''}>Modül ${idx + 1} — ${esc(md.ad)}</option>`).join('')}
+              ${D.moduller.map((md, idx) => `<option value="${md.id}"${md.id === m.id ? ' selected' : ''}${paketVar(md.id) ? '' : ' disabled'}>Modül ${idx + 1} — ${esc(md.ad)}${paketVar(md.id) ? '' : ' (hazırlanıyor)'}</option>`).join('')}
             </select>
           </div>
           <div class="canli-alan">
@@ -2541,11 +2543,11 @@
   let journey = null, sonRota = null;
   function rota() {
     const h = decodeURIComponent(location.hash.slice(1));
-    let r = /^modul-(m[1-6])$/.exec(h);
+    let r = /^modul-(m[1-8])$/.exec(h);
     if (r) return { ad: 'modul', m: modul(r[1]) };
-    r = /^ders-(m[1-6])-(v[1-3]|ornek|gorev|duygu|ilgi|son)$/.exec(h);
+    r = /^ders-(m[1-8])-(v[1-3]|ornek|gorev|duygu|ilgi|son)$/.exec(h);
     if (r) return { ad: 'ders', m: modul(r[1]), k: r[2] };
-    r = /^ders-(m[1-6])/.exec(h);
+    r = /^ders-(m[1-8])/.exec(h);
     if (r) return { ad: 'ders', m: modul(r[1]), k: 'v1' };
     if (h === 'acilis-1' || h === 'acilis-2' || h === 'acilis-3') {
       UI.hero = h === 'acilis-3' ? 'v3' : h === 'acilis-2' ? 'v2' : 'v1';
@@ -3239,7 +3241,7 @@
     ${[
     ['acilis-1', 'Açılış sayfası (1. versiyon)'], ['acilis-2', 'Açılış sayfası (2. versiyon · 3B)'], ['acilis-3', 'Açılış sayfası (3. versiyon · Adım adım)'], ['giris', 'Giriş'], ['kayit', 'Kayıt'], ['ilgi', 'İlgi alanları (24 tema)'], ['alt-ilgi-sade', 'Alt alanlar · 1. Sade (Etkileşimsiz)'], ['alt-ilgi-satir', 'Alt alanlar · 2. Satır içi (+Etkileşim)'], ['alt-ilgi-kart', 'Alt alanlar · 3. Kompakt kart (+Etkileşim)'],
     ['panel', 'Öğrenci ana sayfası'], ['moduller', 'Modüller'], ['modul-m2', 'Modül sayfası'], ['ders-m2-v1', 'Konu anlatım videosu'],
-    ['ders-m2-ornek', 'Örnek uygulama'], ['ders-m2-gorev', 'Mikro görev'], ['ders-m4-gorev', 'Mikro görev (etkileşimli)'],
+    ['ders-m2-ornek', 'Örnek uygulama'], ['ders-m2-gorev', 'Mikro görev'], ['ders-m5-gorev', 'Mikro görev (etkileşimli)'],
     ['ders-m2-duygu', 'Epistemik duygular'], ['ders-m2-ilgi', 'Durumsal ilgi'], ['ders-m2-son', 'Modül sonu'], ['profil', 'İlgi profili'], ['juri', 'Jüri sunumu (Kişiselleştirme)'], ['juri-slayt', 'Jüri sunumu (Slayt + Ses)'], ['juri-gorev', 'Jüri sunumu (Mikro-görev)'], ['yonetici', 'Yönetici paneli'], ['canli', 'Canlı Deney (Kontrol vs API)'],
   ].map(([r, a]) => `<a href="#${r}">${a}</a>`).join('')}<button class="proto-not" id="notDugme" data-act="notlar"></button><button data-act="sifirla">Verileri sıfırla</button></div>
   <div class="proto-alt-satir">

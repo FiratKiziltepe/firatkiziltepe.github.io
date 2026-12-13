@@ -1,18 +1,18 @@
 /* Canlı Deney Laboratuvarı:
-   1) Kontrol grubu için 6 modülün tamamında standart içerik (5 slayt + etkileşimli mikro-görev)
+   1) Kontrol grubu için 8 modülün 6'sında (M1, M2, M3, M5, M7, M8) standart içerik; M4 ve M6 hazırlanıyor (5 slayt + etkileşimli mikro-görev)
    2) Deney grubu için Claude / Gemini / Google TTS API'leri üzerinden canlı kişiselleştirilmiş üretim
    3) Üretilen görsellerin (images/) ve seslerin (audio/) IndexedDB önbelleğinde saklanması ve klasöre indirilebilmesi */
 window.CanliDeney = (() => {
   'use strict';
 
-  /* ---------- 1. Tüm Modüller (m1..m6) için Konuya Özgü Standart Kontrol Grubu İçerikleri ----------
+  /* ---------- 1. Hazır Modüller (m1, m2, m3, m5, m7, m8) için Konuya Özgü Standart Kontrol Grubu İçerikleri ----------
      ÖNEMLİ METODOLOJİK İLKE:
-     - Her modül (m1..m6), kendi konusunun pedagojik doğasına en uygun ÖZEL bir slayt ve mikro-görev şablonuna sahiptir.
+     - Her hazır modül (m1, m2, m3, m5, m7, m8), kendi konusunun pedagojik doğasına en uygun ÖZEL bir slayt ve mikro-görev şablonuna sahiptir.
      - Ancak AYNI MODÜL İÇİNDE Kontrol Grubu ile Deney Grubu BİREBİR AYNI tasarım ve etkileşim şablonunu kullanır; gruplar arasındaki tek fark kişiselleştirilmiş bağlamdır. */
   const KONTROL_ICERIK = {
     m1: {
       modulId: 'm1',
-      modulAd: 'Bilimsel araştırmanın temelleri',
+      modulAd: 'Bilimsel araştırmanın temelleri ve paradigmalar',
       sablonAd: 'Gözlemden Bilimsel Döngüye & Etiğe (Sıralama + Etik)',
       kazanim: 'Bilimsel bilgiyi gündelik görüşten ayırır, araştırmanın temel adımlarını sıralar ve etik ilkeleri uygular.',
       slayt: {
@@ -112,7 +112,7 @@ window.CanliDeney = (() => {
     },
     m2: {
       modulId: 'm2',
-      modulAd: 'Araştırma problemi ve sorusu',
+      modulAd: 'Araştırma problemi, alanyazın taraması ve hipotezler',
       sablonAd: 'Soruyu Daraltma Hunisi & Değişkenler (Değişken Rolü Eşleştirme)',
       kazanim: 'Geniş bir soruyu daraltır; araştırma senaryosunda bağımsız, bağımlı ve kontrol değişkenlerini belirler.',
       slayt: {
@@ -213,7 +213,7 @@ window.CanliDeney = (() => {
     },
     m3: {
       modulId: 'm3',
-      modulAd: 'Araştırma desenleri',
+      modulAd: 'Nicel araştırma desenleri ve tasarım geçerliği',
       sablonAd: 'Desen Karşılaştırma Matrisi & Müdahale Karar Ağacı (Desen Sınıflandırma)',
       kazanim: 'Araştırma sorusuna göre nicel (deneysel/ilişkisel), nitel ve karma desenleri ayırt eder.',
       slayt: {
@@ -301,13 +301,13 @@ window.CanliDeney = (() => {
         aciklamaDogru: 'Doğru! Üç çalışmayı da desenlerine doğru sınıflandırdın ve müdahalesiz nicel incelemenin ilişkisel desen olduğunu belirledin.',
       },
     },
-    m4: {
-      modulId: 'm4',
-      modulAd: 'Evren ve örneklem',
+    m5: {
+      modulId: 'm5',
+      modulAd: 'Evren, örneklem ve örnekleme yöntemleri',
       sablonAd: 'Evren-Örneklem Kapsülü & Tabakalı Nokta Izgarası (Etkileşimli Tabakalı Seçim)',
       kazanim: 'Araştırmada evren, örneklem ve tabakalı örnekleme mantığını ayırt eder ve uygular.',
       slayt: {
-        id: 'kontrol-m4', etiket: 'Kontrol grubu — Standart içerik (M4)', kisa: 'Standart (Kontrol)',
+        id: 'kontrol-m5', etiket: 'Kontrol grubu — Standart içerik (M5)', kisa: 'Standart (Kontrol)',
         altBaslik: 'Fakülte öğrencilerinden tabakalı örneklem seçimi', sureToplam: '75 sn', temaTip: 'calisma',
         slaytlar: [
           {
@@ -367,7 +367,7 @@ window.CanliDeney = (() => {
         ],
       },
       gorev: {
-        id: 'kontrol-m4', gorevTipi: 'm4_tabakali_orneklem', eyebrow: 'MODÜL 04 · MİKRO-GÖREV',
+        id: 'kontrol-m5', gorevTipi: 'm4_tabakali_orneklem', eyebrow: 'MODÜL 04 · MİKRO-GÖREV',
         altYazi: 'Evrendeki 3 alt tabakadan eşit temsil sağlayacak şekilde tabakalı örneklem seç ve evren/örneklemi belirle.',
         baslik: '300 hazırlık öğrencisinden dengeli örneklem seçimi',
         metin: 'Bir araştırmacı, bir üniversitedeki 3 farklı kurda (Başlangıç, Orta, İleri) eğitim gören toplam 300 hazırlık sınıfı öğrencisinin kütüphane kullanım alışkanlıklarını incelemektedir. Her kurda 100 öğrenci vardır ve araştırmacı toplam 60 öğrenci seçecektir.',
@@ -395,13 +395,13 @@ window.CanliDeney = (() => {
         aciklamaDogru: 'Doğru! Her kur tabakasından eşit sayıda birim seçerek tabakalı örneklemi oluşturdun; araştırmanın evreninin 300, örnekleminin 60 öğrenci olduğunu doğru belirledin.',
       },
     },
-    m5: {
-      modulId: 'm5',
-      modulAd: 'Veri toplama',
+    m7: {
+      modulId: 'm7',
+      modulAd: 'Ölçme araçlarının nitelikleri: geçerlik, güvenirlik ve çeşitleme',
       sablonAd: 'Ölçme Aracı Planı & 3’lü Hedef Tahtası (Geçerlik/Güvenirlik Hata Teşhisi)',
       kazanim: 'Ölçme aracında geçerlik ve güvenirlik kavramlarını ayırt eder ve ölçüm hatalarını teşhis eder.',
       slayt: {
-        id: 'kontrol-m5', etiket: 'Kontrol grubu — Standart içerik (M5)', kisa: 'Standart (Kontrol)',
+        id: 'kontrol-m7', etiket: 'Kontrol grubu — Standart içerik (M7)', kisa: 'Standart (Kontrol)',
         altBaslik: 'Ölçme aracının geçerliği ve güvenirliği', sureToplam: '75 sn', temaTip: 'calisma',
         slaytlar: [
           {
@@ -459,7 +459,7 @@ window.CanliDeney = (() => {
         ],
       },
       gorev: {
-        id: 'kontrol-m5', gorevTipi: 'm5_gecerlik_guvenirlik', eyebrow: 'MODÜL 05 · MİKRO-GÖREV',
+        id: 'kontrol-m7', gorevTipi: 'm5_gecerlik_guvenirlik', eyebrow: 'MODÜL 05 · MİKRO-GÖREV',
         altYazi: 'Ölçme senaryosundaki 4 durumu Geçerlik Sorunu veya Güvenirlik Sorunu olarak sınıflandır.',
         baslik: 'Stres ölçeğinde geçerlik mi, güvenirlik mi zedelendi?',
         metin: 'Bir araştırmacı, üniversite öğrencilerinin sınav stresi düzeyini ölçmek için yeni bir ölçek uygulamaktadır. Uygulama sırasında aşağıdaki dört sorun tespit edilmiştir.',
@@ -491,13 +491,13 @@ window.CanliDeney = (() => {
         aciklamaDogru: 'Doğru! Stres yerine uyku süresini ölçmenin geçerliği, iki gün arayla tutarsız puanlar almanın ise güvenirliği zedelediğini eksiksiz sınıflandırdın.',
       },
     },
-    m6: {
-      modulId: 'm6',
-      modulAd: 'Analiz ve raporlama',
+    m8: {
+      modulId: 'm8',
+      modulAd: 'Veri analizi, raporlama ve yayın etiği',
       sablonAd: 'Betimsel Veri Tablosu, İlişki vs Nedensellik & Sınırlılık Raporu',
       kazanim: 'Tablo/grafik verilerini doğru yorumlar, ilişki ile nedenselliği ayırır ve araştırmanın sınırlılıklarını raporlar.',
       slayt: {
-        id: 'kontrol-m6', etiket: 'Kontrol grubu — Standart içerik (M6)', kisa: 'Standart (Kontrol)',
+        id: 'kontrol-m8', etiket: 'Kontrol grubu — Standart içerik (M8)', kisa: 'Standart (Kontrol)',
         altBaslik: 'Veriden bulguya ve sınırlılık raporuna', sureToplam: '76 sn', temaTip: 'calisma',
         slaytlar: [
           {
@@ -561,7 +561,7 @@ window.CanliDeney = (() => {
         ],
       },
       gorev: {
-        id: 'kontrol-m6', gorevTipi: 'm6_analiz_rapor', eyebrow: 'MODÜL 06 · MİKRO-GÖREV',
+        id: 'kontrol-m8', gorevTipi: 'm6_analiz_rapor', eyebrow: 'MODÜL 06 · MİKRO-GÖREV',
         altYazi: 'Grafik verilerini incele, doğru bulgu cümlesini ve araştırmanın sınırlılığını belirle.',
         baslik: 'Grafikten hangi bilimsel sonuca ulaşılabilir?',
         metin: 'Bir fakültede 150 öğrencinin günlük çalışma süresi ile proje puanı arasındaki ilişki incelenmiştir. Günde 3 saat ve üzeri çalışanların ortalaması 86, 1–3 saat çalışanların 76, 1 saatten az çalışanların ortalaması ise 64 olarak bulunmuştur. Gruplar rastgele atanmamıştır.',
@@ -602,7 +602,12 @@ window.CanliDeney = (() => {
     return KONTROL_ICERIK[modulId] || KONTROL_ICERIK.m2;
   }
 
-  /* ---------- 1c. Jüri Sunumu ve Canlı Laboratuvar İçin 6 Modül × 6 Öğrenci Profili (36 Paket) Hazır Deneysel İçerik & Appendix B Denetim İzi ---------- */
+  /* 8 modüllü yapıda M4 (nitel ve karma) ve M6 (veri toplama araçları) için hazır paket henüz yok. */
+  function hasModul(modulId) {
+    return Object.prototype.hasOwnProperty.call(KONTROL_ICERIK, modulId);
+  }
+
+  /* ---------- 1c. Jüri Sunumu ve Canlı Laboratuvar İçin 6 Hazır Modül × 6 Öğrenci Profili (36 Paket) Hazır Deneysel İçerik & Appendix B Denetim İzi ---------- */
   function getHazirDeneyPaketi(modulId = 'm2', profilObj = null, uretimAyar = {}) {
     const kontrol = getKontrol(modulId);
     const pId = (profilObj && profilObj.id && /^o[1-6]$/.test(profilObj.id)) ? profilObj.id : 'o1';
@@ -1480,8 +1485,8 @@ KONTROL GRUBU REFERANS JSON ŞABLONU (Deney grubu için BİREBİR AYNI JSON anah
 ${kontrolSablonJSON}
 
 ÖNEMLİ KURALLAR:
-1. "slaytlar" dizisindeki 5 slaytın her birinin "slide_type", "kisaAd", "ikon" ve şablona özgü alt alanlarını (ör. M1 için claim_vs_testable/process_timeline/ethics_pillars; M2 için question_funnel/independent_var/dependent_var; M3 için design_matrix/decision_tree/mixed_sequence; M4 için population_vs_sample/sampling_bias_comparison/stratified_grid; M5 için instrument_blueprint/bullseye_targets/threat_diagnosis; M6 için data_cleaning_table/correlation_vs_causation/limitations_report) BİREBİR KORU ve öğrencinin ilgi profiline göre doldur.
-2. "gorev" nesnesindeki "gorevTipi" ("${kontrol.gorev.gorevTipi || 'ikili_secim'}") ve etkileşim alanlarını (ör. M1'de "siralaAdimlar" [4 adım doğru sırada]; M2'de "eslestirOgeler" [Bağımsız, Bağımlı, Kontrol sırasıyla 3 öğe] ve "eslestirRoller"; M3 ve M5'te "sinifKategoriler" ve "sinifOgeler"; M4'te "tabakalar" [3 tabaka], "birim", "hedefAdet": 2; M6'da "kosullar", "soru1", "soru2") BİREBİR KORU.
+1. "slaytlar" dizisindeki 5 slaytın her birinin "slide_type", "kisaAd", "ikon" ve şablona özgü alt alanlarını (ör. M1 için claim_vs_testable/process_timeline/ethics_pillars; M2 için question_funnel/independent_var/dependent_var; M3 için design_matrix/decision_tree/mixed_sequence; M5 için population_vs_sample/sampling_bias_comparison/stratified_grid; M7 için instrument_blueprint/bullseye_targets/threat_diagnosis; M8 için data_cleaning_table/correlation_vs_causation/limitations_report) BİREBİR KORU ve öğrencinin ilgi profiline göre doldur.
+2. "gorev" nesnesindeki "gorevTipi" ("${kontrol.gorev.gorevTipi || 'ikili_secim'}") ve etkileşim alanlarını (ör. M1'de "siralaAdimlar" [4 adım doğru sırada]; M2'de "eslestirOgeler" [Bağımsız, Bağımlı, Kontrol sırasıyla 3 öğe] ve "eslestirRoller"; M3 ve M7'de "sinifKategoriler" ve "sinifOgeler"; M5'te "tabakalar" [3 tabaka], "birim", "hedefAdet": 2; M8'de "kosullar", "soru1", "soru2") BİREBİR KORU.
 3. Çoktan seçmeli sorularda doğru cevabın indeksini kontrol grubuyla aynı tut ("bagimsizDogru": ${kontrol.gorev.bagimsizDogru ?? 0}${kontrol.gorev.bagimliDogru !== undefined ? `, "bagimliDogru": ${kontrol.gorev.bagimliDogru}` : ''}).`;
 
     const usr1 = akademisyenNotu && mevcutSonuc && mevcutSonuc.hamUretilen
@@ -1944,6 +1949,7 @@ GÖREV: Yukarıdaki pedagojik ve deneysel eşdeğerlik eleştirilerinin tamamın
     varsayilanRubrikDegerlendirme,
     hesaplaDenetimSkor,
     getKontrol,
+    hasModul,
     getHazirDeneyPaketi,
     cacheGet,
     cacheSet,

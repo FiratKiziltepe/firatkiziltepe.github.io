@@ -458,7 +458,7 @@ window.GorevPrototip = (() => {
       };
     }
 
-    if (modulId === 'm4') {
+    if (modulId === 'm5') {
       const tablar = (c.tabakalar || et).slice(0, 3);
       return {
         ...baz,
@@ -483,7 +483,7 @@ window.GorevPrototip = (() => {
       };
     }
 
-    if (modulId === 'm5') {
+    if (modulId === 'm7') {
       return {
         ...baz,
         gorevTipi: 'm5_gecerlik_guvenirlik',
@@ -511,7 +511,7 @@ window.GorevPrototip = (() => {
       };
     }
 
-    if (modulId === 'm6') {
+    if (modulId === 'm8') {
       return {
         ...baz,
         gorevTipi: 'm6_analiz_rapor',
@@ -605,10 +605,10 @@ window.GorevPrototip = (() => {
     // M2 eşleştirme:
     let esSec = null;
     let esYer = {};
-    // M3 & M5 sınıflandırma:
+    // M3 & M7 sınıflandırma:
     let sinifSec = null;
     let sinifYer = {};
-    // M4 tabakalı örneklem seçimi:
+    // M5 tabakalı örneklem seçimi:
     let tabakaSec = [[], [], []];
 
     const durdurSes = () => {
@@ -899,7 +899,7 @@ window.GorevPrototip = (() => {
         draw();
         return;
       }
-      // M3 & M5 Sınıflandırma çipleri ve kutuları
+      // M3 & M7 Sınıflandırma çipleri ve kutuları
       const snCip = ev.target.closest('[data-mg-sncip]');
       if (snCip) {
         const i = +snCip.dataset.mgSncip;
@@ -927,7 +927,7 @@ window.GorevPrototip = (() => {
         }
         return;
       }
-      // M4 Tabakalı örneklem noktaları
+      // M5 Tabakalı örneklem noktaları
       const tbBtn = ev.target.closest('[data-mg-tb]');
       if (tbBtn) {
         const ti = +tbBtn.dataset.mgTb;

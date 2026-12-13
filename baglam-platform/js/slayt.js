@@ -267,7 +267,7 @@ window.SlaytSunum = (() => {
     },
   ];
 
-  /* 6 Simüle Edilmiş Öğrenci İlgi Profili (o1..o6) için Tüm Modüllerde (m1..m6) Kullanılan Hazır Deneysel Bağlamlar */
+  /* 6 Simüle Edilmiş Öğrenci İlgi Profili (o1..o6) için Tüm Modüllerde (m1, m2, m3, m5, m7, m8) Kullanılan Hazır Deneysel Bağlamlar */
   const JURI_DENEY_BAGLAMLAR = {
     o1: {
       id: 'o1',
@@ -447,7 +447,7 @@ window.SlaytSunum = (() => {
     return uret;
   }
   /* Öğrenci ders ekranında (#ders-mX-ornek) veya modül geçişlerinde
-     modülün konusuna (m1..m6) ve öğrencinin ilgi bağlamına (b) özgü 5 slaytlık farklı şablonlar üretir. */
+     modülün konusuna (m1, m2, m3, m5, m7, m8) ve öğrencinin ilgi bağlamına (b) özgü 5 slaytlık farklı şablonlar üretir. */
   function baglamdanUret(b, modulId = 'm2') {
     if (modulId === 'm2' && b.alt && b.alt.id === 'spor.basketbol') return PROFILLER[1];
     if (modulId === 'm2' && b.alt && b.alt.id === 'yemek.kahve') return PROFILLER[2];
@@ -589,7 +589,7 @@ window.SlaytSunum = (() => {
       };
     }
 
-    if (modulId === 'm4') {
+    if (modulId === 'm5') {
       return {
         ...baz,
         sablonAd: 'Evrenden Temsili ve Tabakalı Örnekleme',
@@ -652,7 +652,7 @@ window.SlaytSunum = (() => {
       };
     }
 
-    if (modulId === 'm5') {
+    if (modulId === 'm7') {
       return {
         ...baz,
         sablonAd: 'Ölçme Aracı, Geçerlik & Güvenirlik Hedef Analizi',
@@ -712,7 +712,7 @@ window.SlaytSunum = (() => {
       };
     }
 
-    if (modulId === 'm6') {
+    if (modulId === 'm8') {
       return {
         ...baz,
         sablonAd: 'Ham Veriden Grafiğe, Nesnel Bulguya ve Sınırlılıklara',

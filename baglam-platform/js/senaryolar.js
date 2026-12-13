@@ -1,5 +1,5 @@
 /* Bağlam — alt alan düzeyinde araştırma senaryoları.
-   Her alt alan için tek senaryo; altı modülün örnek uygulaması ve mikro görevi bu alanlardan beslenir.
+   Her alt alan için tek senaryo; sekiz modülün örnek uygulaması ve mikro görevi bu alanlardan beslenir.
    Bütün senaryolar ilişkisel (deneysel olmayan) desendedir; sayılar gerçekçi ama temsilîdir.
    derinlik: senaryonun o ilgi alanındaki hangi gerçek uygulamaya dayandığını araştırmacı için açıklar. */
 window.SENARYOLAR = {
