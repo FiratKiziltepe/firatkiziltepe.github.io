@@ -267,7 +267,7 @@ window.SlaytSunum = (() => {
     },
   ];
 
-  /* 6 Simüle Edilmiş Öğrenci İlgi Profili (o1..o6) için Tüm Modüllerde (m1, m2, m3, m5, m7, m8) Kullanılan Hazır Deneysel Bağlamlar */
+  /* 6 Simüle Edilmiş Öğrenci İlgi Profili (o1..o6) için Tüm Modüllerde (m1–m8) Kullanılan Hazır Deneysel Bağlamlar */
   const JURI_DENEY_BAGLAMLAR = {
     o1: {
       id: 'o1',
@@ -447,11 +447,13 @@ window.SlaytSunum = (() => {
     return uret;
   }
   /* Öğrenci ders ekranında (#ders-mX-ornek) veya modül geçişlerinde
-     modülün konusuna (m1, m2, m3, m5, m7, m8) ve öğrencinin ilgi bağlamına (b) özgü 5 slaytlık farklı şablonlar üretir. */
+     modülün konusuna (m1–m8) ve öğrencinin ilgi bağlamına (b) özgü 5 slaytlık farklı şablonlar üretir. */
   function baglamdanUret(b, modulId = 'm2') {
     if (modulId === 'm2' && b.alt && b.alt.id === 'spor.basketbol') return PROFILLER[1];
     if (modulId === 'm2' && b.alt && b.alt.id === 'yemek.kahve') return PROFILLER[2];
     const c = b.c, et = c.veri.etiket, dg = c.veri.deger;
+    // İlk harfi küçültür ("Galibiyet oranı" → "galibiyet oranı"); "NBA ..." gibi kısaltmalara dokunmaz.
+    const kucuk = t => { const x = String(t || ''); const ilk = x.split(/\s/)[0]; return /^\p{Lu}[\p{Ll}]+$/u.test(ilk) ? x[0].toLocaleLowerCase('tr') + x.slice(1) : x; };
     const slugId = b.alt ? b.alt.id.replace(/\./g, '-') : 'genel';
     const temaTip = b.ilgi ? b.ilgi.id : 'genel';
     const baz = {
@@ -583,6 +585,143 @@ window.SlaytSunum = (() => {
             ozetNot: 'Yöntem seçiminde altın kural: Araştırma desenini araştırmacının alışkanlığı değil, araştırma sorusunun amacı belirler.',
             audio_path: `audio/m3-${slugId}-s5.mp3`,
             narration: 'Özetle araştırma sorusu müdahaleli etkiyi soruyorsa deneysel, doğal ilişkiyi soruyorsa ilişkisel, deneyimi soruyorsa nitel desen seçilir.',
+            estimated_duration_seconds: 14,
+          },
+        ],
+      };
+    }
+
+    if (modulId === 'm4') {
+      const birim = c.birim || 'örnek';
+      return {
+        ...baz,
+        sablonAd: 'Nitel Desen Kartları, Eylem Araştırması Döngüsü & Karma Akışlar',
+        slaytlar: [
+          {
+            slide_id: 1, slide_type: 'scenario_scene', kisaAd: '1. Senaryo', ikon: 'odul',
+            ustBaslik: 'Sayıların anlatamadığı deneyimler', altBaslik: c.tema,
+            soru: `“${c.tema}” konusu görüşme, gözlem ve belgelerle nasıl araştırılır?`,
+            image_path: `images/m4-${slugId}-s1.png`, audio_path: `audio/m4-${slugId}-s1.mp3`,
+            narration: `${c.gozlem} Bu kez merak edilen bir oran değil; insanların bu süreci nasıl yaşadığı ve anlamlandırdığı. Bu yüzden nitel desenlere yöneliyoruz.`,
+            estimated_duration_seconds: 15,
+          },
+          {
+            slide_id: 2, slide_type: 'qual_design_cards', kisaAd: '2. Nitel Desenler', ikon: 'izgara',
+            ustBaslik: 'Aynı konuya dört nitel bakış', altBaslik: 'Her desenin amacı, veri kaynağı ve çıktısı farklıdır',
+            desenler: [
+              { desen: 'Durum çalışması', odak: 'Sınırları belli tek bir durum', soru: c.durum || `Seçilen tek bir ${birim} örneğinde ‘${c.tema}’ süreci nasıl işliyor?`, veri: `${c.arac}, gözlem ve görüşme (veri çeşitlemesi)`, cikti: 'Durumun bütüncül betimlemesi' },
+              { desen: 'Olgubilim', odak: 'Ortak bir yaşantının özü', soru: c.nitel, veri: 'Bu yaşantıyı deneyimlemiş 8–10 kişiyle derinlemesine görüşme', cikti: 'Yaşantının ortak anlamı' },
+              { desen: 'Gömülü teori', odak: 'Veriden kuram üretmek', soru: c.gomulu || `‘${c.tema}’ konusundaki kararlar hangi aşamalardan geçerek veriliyor?`, veri: 'Görüşmelerin sürekli karşılaştırmalı analizi', cikti: 'Süreci açıklayan bir model' },
+              { desen: 'Etnografi', odak: 'Bir grubun kültürü', soru: c.etnografi || `‘${c.tema}’ etrafında oluşan topluluğun ortak kuralları ve alışkanlıkları neler?`, veri: 'Uzun süreli katılımcı gözlem ve alan notları', cikti: 'Kültürün ayrıntılı betimlemesi' },
+            ],
+            audio_path: `audio/m4-${slugId}-s2.mp3`,
+            narration: 'Tek bir örneği bütünüyle incelemek durum çalışmasıdır. Bir yaşantının ortak anlamını aramak olgubilim, veriden bir model üretmek gömülü teori, bir topluluğun kültürünü sahada anlamak ise etnografidir.',
+            estimated_duration_seconds: 18,
+          },
+          {
+            slide_id: 3, slide_type: 'action_cycle', kisaAd: '3. Eylem Araştırması', ikon: 'dal',
+            ustBaslik: 'Eylem araştırması döngüsü', altBaslik: 'Uygulayıcı kendi uygulamasını iyileştirir',
+            sorun: c.eylemSorun || `Bir uygulayıcı, kendi ortamında “${c.tema}” ile ilgili bir sorunu iyileştirmek istiyor.`,
+            adimlar: [
+              { baslik: 'Planla', aciklama: `Sorunu tanımlar ve ${kucuk(c.bagimsiz)} üzerinde küçük bir değişiklik planlar.` },
+              { baslik: 'Uygula', aciklama: 'Değişikliği birkaç hafta boyunca kendi ortamında uygular.' },
+              { baslik: 'Gözle', aciklama: `Değişikliğin ${kucuk(c.bagimli)} üzerindeki etkisini izler. Veri kaynağı: ${c.arac}; ayrıca katılımcı geri bildirimleri.` },
+              { baslik: 'Yansıt', aciklama: 'Sonuçları değerlendirir; gerekirse planı değiştirip yeni bir döngü başlatır.' },
+            ],
+            donguNotu: 'Döngü sorun çözülene kadar yeniden başlar; araştırmacı aynı zamanda uygulayıcıdır.',
+            audio_path: `audio/m4-${slugId}-s3.mp3`,
+            narration: 'Eylem araştırmasında uygulayıcı kendi ortamındaki bir sorunu planla, uygula, gözle ve yansıt adımlarıyla iyileştirir. Yansıtma yeni bir planın başlangıcıdır.',
+            estimated_duration_seconds: 16,
+          },
+          {
+            slide_id: 4, slide_type: 'mixed_flows', kisaAd: '4. Karma Desenler', ikon: 'grafik',
+            ustBaslik: 'Üç temel karma desen', altBaslik: 'Verinin sırası ve amacı deseni belirler',
+            akislar: [
+              { ad: 'Açıklayıcı sıralı', sema: ['NİCEL', 'nitel'], ornek: c.karma },
+              { ad: 'Keşfedici sıralı', sema: ['NİTEL', 'nicel'], ornek: c.kesfedici || `Önce görüşmelerle “${c.tema}” konusundaki temalar çıkarılır; bu temalardan bir anket geliştirilip daha geniş bir gruba (${c.evren}) uygulanır.` },
+              { ad: 'Eş zamanlı (yakınsayan)', sema: ['NİCEL', 'NİTEL'], eszamanli: true, ornek: c.eszamanli || `${c.arac} ile sayısal veri ve görüşmeler aynı dönemde toplanır; iki sonuç karşılaştırılıp birleştirilir.` },
+            ],
+            gerekce: 'Nicel sonucu açıklamak için açıklayıcı, nicel araç geliştirmek için keşfedici, iki bakışı aynı anda doğrulamak için eş zamanlı desen seçilir.',
+            audio_path: `audio/m4-${slugId}-s4.mp3`,
+            narration: 'Karma desenlerde fark verinin sırasındadır. Önce sayılar, sonra görüşmeler gelirse açıklayıcı; önce görüşmeler, sonra anket gelirse keşfedici; ikisi aynı anda toplanırsa eş zamanlı desen kullanılır.',
+            estimated_duration_seconds: 16,
+          },
+          {
+            slide_id: 5, slide_type: 'summary_relation', kisaAd: '5. Özet', ikon: 'tik',
+            ustBaslik: 'Sorudan uygun nitel ya da karma desene', altBaslik: 'Çözümün özeti',
+            solEtiket: 'Araştırma Sorusunun Amacı', bagimsiz: 'Durum / Yaşantı / Süreç / Kültür / Uygulama sorunu',
+            sagEtiket: 'Seçilen Desen', bagimli: 'Durum çalışması · Olgubilim · Gömülü teori · Etnografi · Eylem araştırması · Karma',
+            ozetNot: 'Nitel desenler “nasıl” ve “neden” sorularını derinlemesine yanıtlar; karma desenler sayılarla deneyimi planlı bir sırayla bütünleştirir.',
+            audio_path: `audio/m4-${slugId}-s5.mp3`,
+            narration: 'Özetle desen, sorunun amacına göre seçilir: bir durum için durum çalışması, bir yaşantı için olgubilim, bir süreç modeli için gömülü teori, bir kültür için etnografi, kendi uygulamanı iyileştirmek için eylem araştırması.',
+            estimated_duration_seconds: 14,
+          },
+        ],
+      };
+    }
+
+    if (modulId === 'm6') {
+      return {
+        ...baz,
+        sablonAd: 'Araç Seçici, Madde Onarımı & Görüşme Protokolü',
+        slaytlar: [
+          {
+            slide_id: 1, slide_type: 'scenario_scene', kisaAd: '1. Senaryo', ikon: 'odul',
+            ustBaslik: 'Hangi veri, hangi araçla toplanır?', altBaslik: c.tema,
+            soru: `${c.bagimsiz}, ${kucuk(c.bagimli)} ve katılımcıların deneyimi hangi araçlarla toplanır?`,
+            image_path: `images/m6-${slugId}-s1.png`, audio_path: `audio/m6-${slugId}-s1.mp3`,
+            narration: `${c.gozlem} Bu araştırmada sayısal ölçümler, tutumlar ve kişisel deneyimler farklı türde verilerdir; her biri için farklı bir araç gerekir.`,
+            estimated_duration_seconds: 15,
+          },
+          {
+            slide_id: 2, slide_type: 'tool_selector', kisaAd: '2. Araç Seçimi', ikon: 'izgara',
+            ustBaslik: 'Veri ihtiyacından araca', altBaslik: 'Aracı ölçülecek şeyin türü belirler',
+            araclar: [
+              { arac: 'Anket', ihtiyac: 'Olgu ve davranış sıklığı', ornek: `${c.bagimsiz} → ${et.join(' / ')}`, duzey: 'Kategoriler: sınıflama ya da sıralama düzeyi' },
+              { arac: 'Likert tipi ölçek', ihtiyac: 'Tutum ve algı', ornek: `“${c.tema} benim için önemlidir.” (1 Hiç katılmıyorum – 5 Tamamen katılıyorum)`, duzey: 'Sıralama düzeyi; toplam puan çoğu zaman eşit aralıklı kabul edilir' },
+              { arac: 'Test / ölçüm aracı', ihtiyac: 'Bilgi, beceri ya da performans', ornek: `${c.arac} → ${c.veri.olcu}`, duzey: 'Sayısal ölçüm (eşit aralıklı ya da oran)' },
+              { arac: 'Gözlem formu', ihtiyac: 'Doğal ortamdaki davranış', ornek: `Doğal ortamda “${c.tema}” ile ilgili belirlenen davranışların sıklığını kodlamak`, duzey: 'Sınıflama (sıklık sayımı)' },
+            ],
+            audio_path: `audio/m6-${slugId}-s2.mp3`,
+            narration: 'Olgusal bilgi ve sıklık için anket, tutum için Likert tipi ölçek, bilgi ya da performans için test veya ölçüm aracı, doğal ortamdaki davranış için gözlem formu kullanılır. Her aracın ürettiği verinin ölçme düzeyi de farklıdır.',
+            estimated_duration_seconds: 17,
+          },
+          {
+            slide_id: 3, slide_type: 'item_repair', kisaAd: '3. Madde & Tanım', ikon: 'dal',
+            ustBaslik: 'İşevuruk tanım ve madde yazımı', altBaslik: 'Soyut kavramı ölçülebilir kılmak',
+            kavram: c.bagimli,
+            isevuruk: `${c.arac} üzerinden kaydedilen “${c.veri.olcu}” değeri`,
+            hataliMadde: `“${c.bagimsiz} hem önemlidir hem de ${kucuk(c.bagimli)} üzerinde etkilidir.”`,
+            hataTuru: 'Çift namlulu madde: tek maddede iki ayrı yargı var; “katılıyorum” diyen hangisine katıldığını belirtemez.',
+            duzeltilmis: [`“${c.bagimsiz} önemlidir.”`, `“${c.bagimsiz}, ${kucuk(c.bagimli)} üzerinde etkilidir.”`],
+            gelistirmeAdimlari: ['Alanyazın', 'Madde havuzu', 'Uzman görüşü', 'Ön uygulama', 'Geçerlik ve güvenirlik'],
+            audio_path: `audio/m6-${slugId}-s3.mp3`,
+            narration: `“${c.bagimli}” gibi bir kavram, nasıl kaydedileceği açıkça yazılınca ölçülebilir hale gelir. Madde yazarken her maddede tek bir yargı sorulur; iki yargıyı birleştiren çift namlulu madde ikiye bölünür.`,
+            estimated_duration_seconds: 17,
+          },
+          {
+            slide_id: 4, slide_type: 'interview_protocol', kisaAd: '4. Görüşme & Onam', ikon: 'grafik',
+            ustBaslik: 'Görüşme protokolü ve etik koşullar', altBaslik: 'Yarı yapılandırılmış görüşme ve bilgilendirilmiş onam',
+            anaSoru: c.nitel,
+            sondalar: ['Bunu yaşadığın bir anı anlatır mısın?', 'O anda neyi farklı yapmayı düşündün?'],
+            kacinilacak: `“${c.gorus || `${c.bagimsiz} çok önemli`}” — sen de katılıyorsun, değil mi? (yönlendirici, evet/hayır sorusu)`,
+            yapilandirma: 'Yarı yapılandırılmış: sorular hazırdır, sıra ve sondalar görüşmenin akışına göre esnetilir. Odak grupta ise 6–8 kişi birbirinin yanıtına tepki verir.',
+            onamOgeleri: ['Çalışmanın amacı ve süresi', 'Gönüllülük ve istediği an ayrılma hakkı', 'Ses kaydı izni', 'Verilerin saklanması ve imhası'],
+            gizlilik: 'Gizlilik: araştırmacı kimin ne söylediğini bilir ama paylaşmaz. Anonimlik: yanıtın kime ait olduğunu araştırmacı dahil kimse bilemez.',
+            senaryoKurali: c.etik,
+            izinler: 'İnsan katılımcıdan veri toplandığı için etik kurul onayı, uygulama yapılacak kurumdan da izin alınır.',
+            audio_path: `audio/m6-${slugId}-s4.mp3`,
+            narration: 'İyi bir görüşme sorusu açık uçludur ve katılımcıyı yönlendirmez; sonda sorularla ayrıntı istenir. Görüşmeden önce onam alınır, etik kurul ve kurum izinleri tamamlanır.',
+            estimated_duration_seconds: 17,
+          },
+          {
+            slide_id: 5, slide_type: 'summary_relation', kisaAd: '5. Özet', ikon: 'tik',
+            ustBaslik: 'Veri türünden uygun araca', altBaslik: 'Çözümün özeti',
+            solEtiket: 'Toplanacak Verinin Türü', bagimsiz: 'Olgu · Tutum · Performans · Davranış · Deneyim',
+            sagEtiket: 'Uygun Araç', bagimli: 'Anket · Likert ölçek · Test · Gözlem formu · Görüşme',
+            ozetNot: 'Araç, ölçülecek değişkenin türüne göre seçilir; her araç işevuruk tanımla başlar ve etik izinler alınmadan uygulanmaz.',
+            audio_path: `audio/m6-${slugId}-s5.mp3`,
+            narration: 'Özetle önce neyi ölçeceğini tanımla, sonra veri türüne uygun aracı seç, maddeleri tek yargılı ve yansız yaz, onam ve izinleri almadan veri toplama.',
             estimated_duration_seconds: 14,
           },
         ],
@@ -1208,7 +1347,103 @@ window.SlaytSunum = (() => {
       ${s.sentez ? `<div class="slayt-ref-serit"><b>Karma Bütünleştirme:</b> ${esc(s.sentez)}</div>` : ''}`;
     }
 
-    /* MODÜL 4 ŞABLONLARI: population_vs_sample, sampling_bias_comparison, stratified_grid */
+    /* MODÜL 4 ŞABLONLARI (Nitel ve karma desenler): qual_design_cards, action_cycle, mixed_flows */
+    if (s.slide_type === 'qual_design_cards') {
+      const desenler = Array.isArray(s.desenler) ? s.desenler : [];
+      return `<div class="slayt-nitel-izgara">
+        ${desenler.map((d, i) => `<div class="slayt-nitel-kart n-${i % 4}">
+          <div class="slayt-nitel-ust"><b>${esc(d.desen)}</b><span>${esc(d.odak || '')}</span></div>
+          <p class="slayt-nitel-soru">“${esc(d.soru)}”</p>
+          <dl class="slayt-nitel-dl">
+            <div><dt>Veri</dt><dd>${esc(d.veri || '')}</dd></div>
+            <div><dt>Çıktı</dt><dd>${esc(d.cikti || '')}</dd></div>
+          </dl>
+        </div>`).join('')}
+      </div>`;
+    }
+    if (s.slide_type === 'action_cycle') {
+      const adimlar = Array.isArray(s.adimlar) ? s.adimlar : [];
+      return `<div class="slayt-eylem">
+        <div class="slayt-eylem-sorun"><small>Uygulama sorunu</small><b>${esc(s.sorun)}</b></div>
+        <ol class="slayt-eylem-dongu">
+          ${adimlar.map((a, i) => `<li class="e-${i % 4}"><span class="slayt-eylem-no">${i + 1}</span><b>${esc(a.baslik)}</b><p>${esc(a.aciklama)}</p></li>`).join('')}
+        </ol>
+      </div>
+      ${s.donguNotu ? `<div class="slayt-ref-serit"><b>↻ Döngü:</b> ${esc(s.donguNotu)}</div>` : ''}`;
+    }
+    if (s.slide_type === 'mixed_flows') {
+      const akislar = Array.isArray(s.akislar) ? s.akislar : [];
+      const kutu = t => `<span class="akis-kutu ${/nicel/i.test(t) ? 'nicel' : 'nitel'}${t === t.toLocaleUpperCase('tr') ? ' baskin' : ''}">${esc(t)}</span>`;
+      return `<div class="slayt-karma-akislar">
+        ${akislar.map(a => {
+          const sema = Array.isArray(a.sema) ? a.sema : [];
+          return `<div class="slayt-akis-satir">
+            <div class="akis-ad"><b>${esc(a.ad)}</b></div>
+            <div class="akis-sema" aria-hidden="true">${a.eszamanli
+              ? `<span class="akis-paralel">${sema.map(kutu).join('')}</span><span class="akis-ok">→</span><span class="akis-kutu birlesik">Birleştir</span>`
+              : sema.map(kutu).join('<span class="akis-ok">→</span>')}</div>
+            <p class="akis-ornek">${esc(a.ornek)}</p>
+          </div>`;
+        }).join('')}
+      </div>
+      ${s.gerekce ? `<div class="slayt-ref-serit"><b>Seçim ölçütü:</b> ${esc(s.gerekce)}</div>` : ''}`;
+    }
+
+    /* MODÜL 6 ŞABLONLARI (Veri toplama araçları): tool_selector, item_repair, interview_protocol */
+    if (s.slide_type === 'tool_selector') {
+      const araclar = Array.isArray(s.araclar) ? s.araclar : [];
+      return `<div class="slayt-arac-secici">
+        ${araclar.map((a, i) => `<div class="slayt-arac-kart a-${i % 4}">
+          <small>${esc(a.ihtiyac)}</small>
+          <b>${esc(a.arac)}</b>
+          <p>${esc(a.ornek)}</p>
+          <span class="arac-duzey">${esc(a.duzey || '')}</span>
+        </div>`).join('')}
+      </div>`;
+    }
+    if (s.slide_type === 'item_repair') {
+      const duz = Array.isArray(s.duzeltilmis) ? s.duzeltilmis : [];
+      const adim = Array.isArray(s.gelistirmeAdimlari) ? s.gelistirmeAdimlari : [];
+      return `<div class="slayt-isevuruk">
+        <span class="isevuruk-kavram"><small>Kavram</small><b>${esc(s.kavram)}</b></span>
+        <span class="isevuruk-ok" aria-hidden="true">→</span>
+        <span class="isevuruk-tanim"><small>İşevuruk tanım</small><b>${esc(s.isevuruk)}</b></span>
+      </div>
+      <div class="slayt-ikili-kars">
+        <div class="slayt-kars-kart yanlis">
+          <span class="slayt-kars-etiket">✕ Kusurlu madde</span>
+          <b>${esc(s.hataliMadde)}</b>
+          <p>${esc(s.hataTuru)}</p>
+        </div>
+        <div class="slayt-kars-kart dogru">
+          <span class="slayt-kars-etiket">✓ Düzeltilmiş maddeler</span>
+          ${duz.map(d => `<b>${esc(d)}</b>`).join('')}
+        </div>
+      </div>
+      ${adim.length ? `<div class="slayt-kontrol-serit"><b>Ölçek geliştirme:</b> ${adim.map((a, i) => `<span>${i + 1}. ${esc(a)}</span>`).join('')}</div>` : ''}`;
+    }
+    if (s.slide_type === 'interview_protocol') {
+      const sondalar = Array.isArray(s.sondalar) ? s.sondalar : [];
+      const onam = Array.isArray(s.onamOgeleri) ? s.onamOgeleri : [];
+      return `<div class="slayt-gorusme-izgara">
+        <div class="slayt-gorusme-kart">
+          <span class="slayt-kars-etiket">Görüşme protokolü</span>
+          <p class="gorusme-ana"><small>Ana soru</small>“${esc(s.anaSoru)}”</p>
+          ${sondalar.length ? `<ul class="gorusme-sonda">${sondalar.map(x => `<li><small>Sonda</small>${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${s.kacinilacak ? `<p class="gorusme-kacin"><b>Kaçın:</b> ${esc(s.kacinilacak)}</p>` : ''}
+          ${s.yapilandirma ? `<p class="gorusme-not">${esc(s.yapilandirma)}</p>` : ''}
+        </div>
+        <div class="slayt-gorusme-kart etik">
+          <span class="slayt-kars-etiket">Onam ve izinler</span>
+          ${onam.length ? `<ul class="gorusme-onam">${onam.map(x => `<li>✓ ${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${s.gizlilik ? `<p>${esc(s.gizlilik)}</p>` : ''}
+          ${s.senaryoKurali ? `<p><b>Bu araştırmada:</b> ${esc(s.senaryoKurali)}</p>` : ''}
+          ${s.izinler ? `<p class="gorusme-not">${esc(s.izinler)}</p>` : ''}
+        </div>
+      </div>`;
+    }
+
+    /* MODÜL 5 ŞABLONLARI: population_vs_sample, sampling_bias_comparison, stratified_grid */
     if (s.slide_type === 'population_vs_sample') {
       return `<div class="slayt-evren-kapsul">
         <div class="evren-halka dis">
@@ -1252,7 +1487,7 @@ window.SlaytSunum = (() => {
       ${s.toplamNot ? `<div class="slayt-ref-serit">${esc(s.toplamNot)}</div>` : ''}`;
     }
 
-    /* MODÜL 5 ŞABLONLARI: instrument_blueprint, bullseye_targets, threat_diagnosis */
+    /* MODÜL 7 ŞABLONLARI: instrument_blueprint, bullseye_targets, threat_diagnosis */
     if (s.slide_type === 'instrument_blueprint') {
       return `<div class="slayt-arac-sema">
         <div class="arac-sol">
@@ -1293,7 +1528,7 @@ window.SlaytSunum = (() => {
       </div>`;
     }
 
-    /* MODÜL 6 ŞABLONLARI: data_cleaning_table, correlation_vs_causation, limitations_report */
+    /* MODÜL 8 ŞABLONLARI: data_cleaning_table, correlation_vs_causation, limitations_report */
     if (s.slide_type === 'data_cleaning_table') {
       const satirlar = Array.isArray(s.satirlar) ? s.satirlar : [];
       return `<div class="slayt-veri-tablo-sarici">

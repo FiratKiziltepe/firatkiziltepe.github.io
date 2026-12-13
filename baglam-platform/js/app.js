@@ -48,7 +48,7 @@
   const sayi = v => v.toLocaleString('tr-TR');
   const kelime = s => (s.trim().match(/\S+/g) || []).length;
   const modul = id => D.moduller.find(m => m.id === id);
-  /* Hazır slayt/görev/kontrol paketi olan modül mü? (M4 ve M6 henüz hazırlanıyor) */
+  /* Hazır slayt/görev/kontrol paketi olan modül mü? (13 Aralık 2026 itibarıyla M1–M8'in hepsinde var) */
   const paketVar = id => !window.CanliDeney || !window.CanliDeney.hasModul || window.CanliDeney.hasModul(id);
   const noktalar = p => `<span class="nokta5" role="img" aria-label="5 üzerinden ${p}">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= p ? 'd' : ''}"></i>`).join('')}</span>`;
   function karistir(arr, tohum) {
@@ -1523,8 +1523,8 @@
         <div class="juri-bolum-bas">
           <span class="juri-adim-no">8</span>
           <div>
-            <h2>Konuya özgü çoklu ortam destekli çözümlü örnekler (8 modülün 6'sı hazır × 6 Deney Profili)</h2>
-            <p>Her hazır modül (M1, M2, M3, M5, M7, M8) kendi konusunun pedagojik doğasına en uygun özel bir slayt tasarım şablonuna sahiptir; ancak <b>aynı modül içinde Kontrol grubu ile 6 farklı öğrenci ilgi profili (Deney grubu) birebir aynı şablonu kullanır</b>. Aşağıdan modülü ve öğrenci profilini değiştirerek hem konuya özgü şablon çeşitliliğini hem de modül içi tam deneysel eşdeğerliği inceleyebilirsiniz.</p>
+            <h2>Konuya özgü çoklu ortam destekli çözümlü örnekler (8 modül × 6 Deney Profili)</h2>
+            <p>Her modül (M1–M8) kendi konusunun pedagojik doğasına en uygun özel bir slayt tasarım şablonuna sahiptir; ancak <b>aynı modül içinde Kontrol grubu ile 6 farklı öğrenci ilgi profili (Deney grubu) birebir aynı şablonu kullanır</b>. Aşağıdan modülü ve öğrenci profilini değiştirerek hem konuya özgü şablon çeşitliliğini hem de modül içi tam deneysel eşdeğerliği inceleyebilirsiniz.</p>
           </div>
         </div>
 
@@ -1556,7 +1556,7 @@
         <div class="juri-bolum-bas">
           <span class="juri-adim-no">9</span>
           <div>
-            <h2>Konuya özgü etkileşimli mikro-görevler (8 modülün 6'sı hazır × 6 Deney Profili) ve şablon kütüphanesi</h2>
+            <h2>Konuya özgü etkileşimli mikro-görevler (8 modül × 6 Deney Profili) ve şablon kütüphanesi</h2>
             <p>Çözümlü örnekten mikro-göreve geçildiğinde öğrenci aynı ilgi alanı içinde <b>yeni bir transfer senaryosu</b> üzerinde aktif uygulama yapar. Her modül kendi konusuna en uygun etkileşim şablonunu (Sıralama, Değişken Eşleştirme, Desen Sınıflandırma, Tabakalı Örneklem Seçimi, Geçerlik/Güvenirlik Teşhisi, Grafik/Sınırlılık Yorumlama) hem Kontrol hem Deney grubunda birebir aynı yapıda çalıştırır.</p>
           </div>
         </div>
@@ -2392,7 +2392,7 @@
       <section class="canli-panel">
         <div class="canli-secim-izgara">
           <div class="canli-alan">
-            <label for="canliModul">Modül seçimi (8 modül · 6'sında hazır Kontrol içeriği)</label>
+            <label for="canliModul">Modül seçimi (8 modülün tamamında hazır Kontrol içeriği)</label>
             <select id="canliModul">
               ${D.moduller.map((md, idx) => `<option value="${md.id}"${md.id === m.id ? ' selected' : ''}${paketVar(md.id) ? '' : ' disabled'}>Modül ${idx + 1} — ${esc(md.ad)}${paketVar(md.id) ? '' : ' (hazırlanıyor)'}</option>`).join('')}
             </select>

@@ -62,6 +62,7 @@
 
 /* Eşleştirme */
 .es-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.es-izgara:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .es-slot { background: var(--yuzey); border: 1.5px dashed var(--cizgi); border-radius: 15px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-height: 98px; text-align: left; cursor: pointer; }
 .es-slot:hover { border-color: var(--ana); }
 .es-slot small { font-size: 12.5px; font-weight: 700; color: var(--soluk); text-transform: uppercase; letter-spacing: .04em; }

@@ -392,6 +392,7 @@ window.GorevPrototip = (() => {
     if (modulId === 'm2' && b.alt && b.alt.id === 'spor.basketbol') return SENARYOLAR[1];
     if (modulId === 'm2' && b.alt && b.alt.id === 'yemek.kahve') return SENARYOLAR[2];
     const c = b.c, et = c.veri.etiket, dg = c.veri.deger;
+    const kucuk = t => { const x = String(t || ''); const ilk = x.split(/\s/)[0]; return /^\p{Lu}[\p{Ll}]+$/u.test(ilk) ? x[0].toLocaleLowerCase('tr') + x.slice(1) : x; };
     const temaTip = b.ilgi && b.ilgi.id === 'spor' ? 'basketbol' : b.ilgi && b.ilgi.id === 'yemek' ? 'kahve' : 'standart';
     const baz = {
       id: `${modulId}-${b.alt ? b.alt.id : 'genel'}`,
@@ -455,6 +456,68 @@ window.GorevPrototip = (() => {
         ipucuBagimsiz: 'Sayısal ölçüm yapan kurguyu Nicel, deneyimi soranı Nitel, ikisini sıralı birleştireni Karma kutusuna yerleştir.',
         ipucuBagimli: 'Değişkene müdahale (manipülasyon) yoksa deneysel değil ilişkisel tarama deseni söz konusudur.',
         aciklamaDogru: 'Tebrikler! Üç araştırma kurgusunu da amacına göre doğru desene yerleştirdin ve müdahalesiz nicel incelemenin ilişkisel desen olduğunu doğru belirledin.',
+      };
+    }
+
+    if (modulId === 'm4') {
+      return {
+        ...baz,
+        gorevTipi: 'm4_nitel_desen_eslestir',
+        altYazi: 'Dört nitel araştırma kurgusunu uygun desenle eşleştir ve karma desen türünü belirle.',
+        soruBaslik: '1. Bölüm: Araştırma kurgularını nitel desenlerle eşleştir',
+        soruAlt: 'Yukarıdaki kurgulardan birine dokun, ardından aşağıdaki uygun desen yuvasına yerleştir',
+        slotIpucu: 'Yukarıdan bir kurgu seçip buraya dokun',
+        eslestirOgeler: [
+          c.durum || `Seçilen tek bir ${c.birim || 'örnek'} üzerinde “${c.tema}” sürecini gözlem, görüşme ve belgelerle bütüncül biçimde incelemek`,
+          `${c.nitel} (yaşantıyı deneyimleyenlerle derinlemesine görüşme)`,
+          c.gomulu || `“${c.tema}” konusundaki kararları açıklayan bir model geliştirmek için görüşmeleri sürekli karşılaştırarak analiz etmek`,
+          c.eylemSorun ? `${c.eylemSorun} Uygulayıcı değişikliği planlar, uygular, sonucu gözler ve yeni döngüyü planlar.` : `Bir uygulayıcının kendi ortamında ${kucuk(c.bagimsiz)} üzerinde değişiklik planlayıp uygulaması, sonucu gözleyip yeni döngüyü planlaması`,
+        ],
+        eslestirRoller: [
+          'Durum çalışması (Sınırlı tek bir durum)',
+          'Olgubilim (Ortak yaşantının özü)',
+          'Gömülü teori (Veriden model)',
+          'Eylem araştırması (Uygulamayı iyileştirme döngüsü)',
+        ],
+        soru1: `2. Bölüm: Bir araştırmacı önce görüşmelerle “${c.tema}” konusundaki temaları çıkarıyor, ardından bu temalardan bir anket geliştirip geniş bir gruba uyguluyor. Hangi karma desen kullanılmıştır?`,
+        bagimsizSecenekler: [
+          'Keşfedici sıralı karma desen',
+          'Açıklayıcı sıralı karma desen',
+          'Eş zamanlı (yakınsayan) karma desen',
+          'İlişkisel tarama deseni',
+        ],
+        bagimsizDogru: 0,
+        ipucuBagimsiz: 'Tek bir örneğin bütününe bakan durum çalışması, yaşantının anlamını soran olgubilim, model geliştiren gömülü teori, kendi uygulamasını döngüyle iyileştiren eylem araştırmasıdır.',
+        ipucuBagimli: 'Nitel aşama önce gelip nicel aracı geliştirmek için kullanılıyorsa desen keşfedicidir.',
+        aciklamaDogru: 'Doğru! Dört çalışmayı amaçlarına göre nitel desenlerle eşleştirdin ve nitelden nicele ilerleyen akışın keşfedici sıralı karma desen olduğunu belirledin.',
+      };
+    }
+
+    if (modulId === 'm6') {
+      return {
+        ...baz,
+        gorevTipi: 'm6_arac_siniflandir',
+        altYazi: 'Dört veri ihtiyacını uygun veri toplama aracıyla sınıflandır ve kusurlu anket maddesini teşhis et.',
+        soruBaslik: '1. Bölüm: Veri ihtiyaçlarını uygun araca sınıflandır',
+        soruAlt: 'Bir veri ihtiyacına dokun, ardından onu toplayacak aracın kutusunu seç',
+        sinifKategoriler: ['Anket (olgu / sıklık)', 'Likert tipi ölçek (tutum)', 'Görüşme (deneyim)', 'Gözlem formu (doğal davranış)'],
+        sinifOgeler: [
+          { metin: `Katılımcıların yaşını, deneyim süresini ve ${kucuk(c.bagimsiz)} bilgisini kısa sorularla öğrenmek`, kategori: 0 },
+          { metin: `Katılımcıların “${c.tema}” konusundaki tutumlarını 1–5 arası katılım düzeyiyle ölçmek`, kategori: 1 },
+          { metin: `“${c.nitel}” sorusunu birebir ve derinlemesine yanıtlamak`, kategori: 2 },
+          { metin: `Doğal ortamda “${c.tema}” ile ilgili belirlenen davranışların sıklığını bir kodlama formuyla kaydetmek`, kategori: 3 },
+        ],
+        soru1: `2. Bölüm: Ankete eklenmek istenen “${c.bagimsiz} hem önemli hem de ${kucuk(c.bagimli)} üzerinde etkili mi?” maddesinin temel sorunu nedir?`,
+        bagimsizSecenekler: [
+          'Çift namlulu madde: tek maddede iki ayrı yargı soruluyor',
+          'Oran düzeyinde veri ürettiği için ankette kullanılamaz',
+          'Gözlem formuna ait olduğu için ankette yer alamaz',
+          'Bilgilendirilmiş onam gerektirmediği için geçersizdir',
+        ],
+        bagimsizDogru: 0,
+        ipucuBagimsiz: 'Olgu ve sıklık sorusu anket, katılım derecesi Likert, “nasıl ve neden” deneyimi görüşme, doğal ortamda davranış kaydı gözlem formudur.',
+        ipucuBagimli: '“Hem … hem …” yapısı iki ayrı yargıyı tek maddede birleştirir; yanıtlayan hangisine katıldığını belirtemez.',
+        aciklamaDogru: 'Doğru! Dört veri ihtiyacını uygun araçlarla eşleştirdin ve iki yargıyı birleştiren maddenin çift namlulu olduğunu belirledin.',
       };
     }
 
@@ -594,6 +657,10 @@ window.GorevPrototip = (() => {
   function createTaskPlayer(host, senaryo, opts = {}) {
     if (!host) return { destroy() {} };
     const gorevTipi = senaryo.gorevTipi || 'ikili_secim';
+    // M4 ve M6 kendi görev tiplerini taşır ama eşleştirme (M2) ve sınıflandırma (M3/M7) oynatıcılarını kullanır.
+    const etkilesim = ({ m4_nitel_desen_eslestir: 'm2_degisken_eslestir', m6_arac_siniflandir: 'm3_desen_siniflandir' })[gorevTipi] || gorevTipi;
+    // Seçenekler cevap kutularıyla aynı sırada listelenmesin diye sabit bir gösterim sırası (iki grupta da aynı).
+    const gosterimSirasi = n => n === 4 ? [2, 0, 3, 1] : n === 3 ? [2, 0, 1] : n === 2 ? [1, 0] : Array.from({ length: n }, (_, i) => n - 1 - i);
     let sec1 = null, sec2 = null, kontrol = false, ipucu = false, metin = false, caliyor = false, audioEl = null, destroyed = false;
 
     // Modül-spesifik etkileşim durumları:
@@ -627,23 +694,23 @@ window.GorevPrototip = (() => {
 
     function hesaplaDurum() {
       const dSoru1 = sec1 === (senaryo.bagimsizDogru ?? 0);
-      if (gorevTipi === 'm1_sirala_etik') {
+      if (etkilesim === 'm1_sirala_etik') {
         const siraTam = siraList.every((oi, pos) => oi === pos);
         return { hazir: sec1 != null, d1: siraTam, d2: dSoru1, tam: kontrol && siraTam && dSoru1 };
       }
-      if (gorevTipi === 'm2_degisken_eslestir') {
+      if (etkilesim === 'm2_degisken_eslestir') {
         const top = (senaryo.eslestirRoller || []).length || 3;
         const dolu = Object.keys(esYer).length === top;
         const esTam = dolu && Object.keys(esYer).every(ri => +esYer[ri] === +ri);
         return { hazir: dolu && sec1 != null, d1: esTam, d2: dSoru1, tam: kontrol && esTam && dSoru1 };
       }
-      if (gorevTipi === 'm3_desen_siniflandir' || gorevTipi === 'm5_gecerlik_guvenirlik') {
+      if (etkilesim === 'm3_desen_siniflandir' || etkilesim === 'm5_gecerlik_guvenirlik') {
         const ogeler = senaryo.sinifOgeler || [];
         const dolu = Object.keys(sinifYer).length === ogeler.length;
         const sinifTam = dolu && ogeler.every((o, idx) => sinifYer[idx] === o.kategori);
         return { hazir: dolu && sec1 != null, d1: sinifTam, d2: dSoru1, tam: kontrol && sinifTam && dSoru1 };
       }
-      if (gorevTipi === 'm4_tabakali_orneklem') {
+      if (etkilesim === 'm4_tabakali_orneklem') {
         const hedef = senaryo.hedefAdet || 2;
         const tabTam = tabakaSec.every(l => l.length === hedef);
         return { hazir: tabakaSec.some(l => l.length > 0) && sec1 != null, d1: tabTam, d2: dSoru1, tam: kontrol && tabTam && dSoru1 };
@@ -654,7 +721,7 @@ window.GorevPrototip = (() => {
     }
 
     function renderEtkilesimAlan() {
-      if (gorevTipi === 'm1_sirala_etik') {
+      if (etkilesim === 'm1_sirala_etik') {
         const adimlar = senaryo.siralaAdimlar || [];
         return `<div class="mg-etkilesim-blok">
           <ol class="sr mg-sr-liste">
@@ -670,12 +737,12 @@ window.GorevPrototip = (() => {
         </div>`;
       }
 
-      if (gorevTipi === 'm2_degisken_eslestir') {
+      if (etkilesim === 'm2_degisken_eslestir') {
         const ogeler = senaryo.eslestirOgeler || [];
         const roller = senaryo.eslestirRoller || ['Bağımsız Değişken', 'Bağımlı Değişken', 'Kontrol Değişkeni'];
         return `<div class="mg-etkilesim-blok">
           <div class="havuz" data-mg-eshavuz="1">
-            ${ogeler.map((ad, i) => Object.values(esYer).includes(i) ? '' : `<button type="button" class="cip${esSec === i ? ' sec' : ''}" data-mg-escip="${i}">${esc(ad)}</button>`).join('')}
+            ${gosterimSirasi(ogeler.length).map(i => Object.values(esYer).includes(i) ? '' : `<button type="button" class="cip${esSec === i ? ' sec' : ''}" data-mg-escip="${i}">${esc(ogeler[i])}</button>`).join('')}
           </div>
           <div class="es-izgara">
             ${roller.map((r, ri) => {
@@ -683,19 +750,19 @@ window.GorevPrototip = (() => {
               const cls = oi != null ? (kontrol ? (oi === ri ? ' dogru' : ' yanlis') : ' dolu') : '';
               return `<button type="button" class="es-slot${cls}" data-mg-esslot="${ri}">
                 <small>${esc(r)}</small>
-                ${oi != null ? `<b>${esc(ogeler[oi])}</b>` : '<span>Yukarıdan bir kavram seçip buraya dokun</span>'}
+                ${oi != null ? `<b>${esc(ogeler[oi])}</b>` : `<span>${esc(senaryo.slotIpucu || 'Yukarıdan bir kavram seçip buraya dokun')}</span>`}
               </button>`;
             }).join('')}
           </div>
         </div>`;
       }
 
-      if (gorevTipi === 'm3_desen_siniflandir' || gorevTipi === 'm5_gecerlik_guvenirlik') {
+      if (etkilesim === 'm3_desen_siniflandir' || etkilesim === 'm5_gecerlik_guvenirlik') {
         const kategoriler = senaryo.sinifKategoriler || ['Kategori 1', 'Kategori 2'];
         const ogeler = senaryo.sinifOgeler || [];
         return `<div class="mg-etkilesim-blok">
           <div class="havuz" data-mg-snhavuz="1">
-            ${ogeler.map((o, i) => sinifYer[i] == null ? `<button type="button" class="cip${sinifSec === i ? ' sec' : ''}" data-mg-sncip="${i}">${esc(o.metin)}</button>` : '').join('')}
+            ${gosterimSirasi(ogeler.length).map(i => sinifYer[i] == null ? `<button type="button" class="cip${sinifSec === i ? ' sec' : ''}" data-mg-sncip="${i}">${esc(ogeler[i].metin)}</button>` : '').join('')}
           </div>
           <div class="kutular">
             ${kategoriler.map((kt, ki) => `<div class="kutu" role="button" tabindex="0" data-mg-snkutu="${ki}">
@@ -706,7 +773,7 @@ window.GorevPrototip = (() => {
         </div>`;
       }
 
-      if (gorevTipi === 'm4_tabakali_orneklem') {
+      if (etkilesim === 'm4_tabakali_orneklem') {
         const tabakalar = (senaryo.tabakalar || ['1. Tabaka', '2. Tabaka', '3. Tabaka']).slice(0, 3);
         const hedef = senaryo.hedefAdet || 2;
         const birim = senaryo.birim || 'katılımcı';

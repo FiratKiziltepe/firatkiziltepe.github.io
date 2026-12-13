@@ -1,13 +1,13 @@
 /* Canlı Deney Laboratuvarı:
-   1) Kontrol grubu için 8 modülün 6'sında (M1, M2, M3, M5, M7, M8) standart içerik; M4 ve M6 hazırlanıyor (5 slayt + etkileşimli mikro-görev)
+   1) Kontrol grubu için 8 modülün tamamında (M1–M8) standart içerik (5 slayt + etkileşimli mikro-görev)
    2) Deney grubu için Claude / Gemini / Google TTS API'leri üzerinden canlı kişiselleştirilmiş üretim
    3) Üretilen görsellerin (images/) ve seslerin (audio/) IndexedDB önbelleğinde saklanması ve klasöre indirilebilmesi */
 window.CanliDeney = (() => {
   'use strict';
 
-  /* ---------- 1. Hazır Modüller (m1, m2, m3, m5, m7, m8) için Konuya Özgü Standart Kontrol Grubu İçerikleri ----------
+  /* ---------- 1. Sekiz modül (m1–m8) için Konuya Özgü Standart Kontrol Grubu İçerikleri ----------
      ÖNEMLİ METODOLOJİK İLKE:
-     - Her hazır modül (m1, m2, m3, m5, m7, m8), kendi konusunun pedagojik doğasına en uygun ÖZEL bir slayt ve mikro-görev şablonuna sahiptir.
+     - Her modül (m1–m8), kendi konusunun pedagojik doğasına en uygun ÖZEL bir slayt ve mikro-görev şablonuna sahiptir.
      - Ancak AYNI MODÜL İÇİNDE Kontrol Grubu ile Deney Grubu BİREBİR AYNI tasarım ve etkileşim şablonunu kullanır; gruplar arasındaki tek fark kişiselleştirilmiş bağlamdır. */
   const KONTROL_ICERIK = {
     m1: {
@@ -245,7 +245,7 @@ window.CanliDeney = (() => {
             ustBaslik: 'Deneysel mi, İlişkisel mi?', altBaslik: 'Araştırmacının değişkene müdahalesi var mı?',
             kokSoru: 'Araştırmacı öğrencilerin çalışma/katılım koşuluna kendisi müdahale edip gruplara atama yapıyor mu?',
             dallar: [
-              { kosul: 'EVET — Müdahale & Grup Ataması Var', desen: 'Deneysel Desen', ornek: 'Öğrencileri rastgele दो gruba ayırıp bir gruba etkileşimli kısa sınav uygulamak, diğerine uygulamamak.' },
+              { kosul: 'EVET — Müdahale & Grup Ataması Var', desen: 'Deneysel Desen', ornek: 'Öğrencileri rastgele iki gruba ayırıp bir gruba etkileşimli kısa sınav uygulamak, diğerine uygulamamak.' },
               { kosul: 'HAYIR — Müdahale Yok, Mevcut Durum Ölçülüyor', desen: 'İlişkisel Tarama Deseni', ornek: 'Öğrencilerin mevcut kütüphane/sistem kullanım süreleri ile not ortalamaları arasındaki ilişkiyi hesaplamak.' },
             ],
             audio_path: 'audio/m3-standart-s3.mp3',
@@ -299,6 +299,115 @@ window.CanliDeney = (() => {
         ipucuBagimsiz: 'Sayısal ilişkiyi Nicel, derinlemesine görüşmeyi Nitel, önce sayısal sonra görüşme yapanı Karma kutusuna yerleştir.',
         ipucuBagimli: 'Araştırmacının öğrencilerin çalışma süresini değiştirip değiştirmediğine (müdahale olup olmadığına) dikkat et.',
         aciklamaDogru: 'Doğru! Üç çalışmayı da desenlerine doğru sınıflandırdın ve müdahalesiz nicel incelemenin ilişkisel desen olduğunu belirledin.',
+      },
+    },
+    m4: {
+      modulId: 'm4',
+      modulAd: 'Nitel ve karma araştırma desenleri',
+      sablonAd: 'Nitel Desen Kartları, Eylem Araştırması Döngüsü & Karma Akışlar (Desen Eşleştirme)',
+      kazanim: 'Durum çalışması, olgubilim, gömülü teori, etnografi ve eylem araştırmasını amaç ve veri kaynağına göre ayırt eder; bir soruya uygun karma deseni gerekçelendirir.',
+      slayt: {
+        id: 'kontrol-m4', etiket: 'Kontrol grubu — Standart içerik (M4)', kisa: 'Standart (Kontrol)',
+        altBaslik: 'Üniversitenin ilk yılında kampüse uyum', sureToplam: '79 sn', temaTip: 'calisma',
+        slaytlar: [
+          {
+            slide_id: 1, slide_type: 'scenario_scene', kisaAd: '1. Senaryo', ikon: 'odul',
+            ustBaslik: 'Sayıların anlatamadığı deneyimler', altBaslik: 'Üniversitenin ilk yılında kampüse uyum',
+            soru: 'İlk yıl öğrencilerinin kampüse uyumu görüşme, gözlem ve belgelerle nasıl araştırılır?',
+            image_path: 'images/m4-standart-s1.png', audio_path: 'audio/m4-standart-s1.mp3',
+            narration: 'Bir araştırmacı üniversiteye yeni başlayan öğrencilerin kampüse uyum sürecini anlamak istiyor. Merak ettiği şey bir oran değil; öğrencilerin bu süreci nasıl yaşadığı ve anlamlandırdığı. Bu yüzden nitel desenlere yöneliyor.',
+            estimated_duration_seconds: 15,
+          },
+          {
+            slide_id: 2, slide_type: 'qual_design_cards', kisaAd: '2. Nitel Desenler', ikon: 'izgara',
+            ustBaslik: 'Aynı konuya dört nitel bakış', altBaslik: 'Her desenin amacı, veri kaynağı ve çıktısı farklıdır',
+            desenler: [
+              { desen: 'Durum çalışması', odak: 'Sınırları belli tek bir durum', soru: 'Bir fakültenin oryantasyon programı ilk yıl öğrencilerinin uyumunu nasıl destekliyor?', veri: 'Görüşme, gözlem ve program belgeleri (veri çeşitlemesi)', cikti: 'Durumun bütüncül betimlemesi' },
+              { desen: 'Olgubilim', odak: 'Ortak bir yaşantının özü', soru: 'Şehir dışından gelen öğrenciler ilk dönemde yalnızlığı nasıl deneyimliyor?', veri: 'Bu yaşantıyı yaşamış 8–10 öğrenciyle derinlemesine görüşme', cikti: 'Yaşantının ortak anlamı' },
+              { desen: 'Gömülü teori', odak: 'Veriden kuram üretmek', soru: 'Öğrencilerin kampüse uyum süreci hangi aşamalardan oluşuyor?', veri: 'Görüşmelerin sürekli karşılaştırmalı analizi', cikti: 'Süreci açıklayan bir model' },
+              { desen: 'Etnografi', odak: 'Bir grubun kültürü', soru: 'Yurtta yaşayan öğrenci topluluğunun ortak kuralları ve alışkanlıkları neler?', veri: 'Uzun süreli katılımcı gözlem ve alan notları', cikti: 'Kültürün ayrıntılı betimlemesi' },
+            ],
+            audio_path: 'audio/m4-standart-s2.mp3',
+            narration: 'Tek bir programı bütünüyle incelemek durum çalışmasıdır. Bir yaşantının ortak anlamını aramak olgubilim, veriden bir model üretmek gömülü teori, bir topluluğun kültürünü sahada anlamak ise etnografidir.',
+            estimated_duration_seconds: 18,
+          },
+          {
+            slide_id: 3, slide_type: 'action_cycle', kisaAd: '3. Eylem Araştırması', ikon: 'dal',
+            ustBaslik: 'Eylem araştırması döngüsü', altBaslik: 'Uygulayıcı kendi uygulamasını iyileştirir',
+            sorun: 'Bir danışman öğretim elemanı, ilk yıl öğrencilerinin danışmanlık saatlerine neredeyse hiç gelmediğini fark ediyor.',
+            adimlar: [
+              { baslik: 'Planla', aciklama: 'Danışmanlık saatini haftalık 15 dakikalık çevrim içi buluşmalara dönüştürmeyi planlar.' },
+              { baslik: 'Uygula', aciklama: 'Dört hafta boyunca bu buluşmaları kendi danışmanlık grubunda uygular.' },
+              { baslik: 'Gözle', aciklama: 'Katılım listelerini ve öğrencilerin kısa geri bildirimlerini toplar.' },
+              { baslik: 'Yansıt', aciklama: 'Katılım artmış ama sorular yüzeysel kalmıştır; ikinci döngüde küçük grup buluşmaları planlar.' },
+            ],
+            donguNotu: 'Döngü sorun çözülene kadar yeniden başlar; araştırmacı aynı zamanda uygulayıcıdır.',
+            audio_path: 'audio/m4-standart-s3.mp3',
+            narration: 'Eylem araştırmasında uygulayıcı kendi ortamındaki bir sorunu planla, uygula, gözle ve yansıt adımlarıyla iyileştirir. Yansıtma yeni bir planın başlangıcıdır.',
+            estimated_duration_seconds: 16,
+          },
+          {
+            slide_id: 4, slide_type: 'mixed_flows', kisaAd: '4. Karma Desenler', ikon: 'grafik',
+            ustBaslik: 'Üç temel karma desen', altBaslik: 'Verinin sırası ve amacı deseni belirler',
+            akislar: [
+              { ad: 'Açıklayıcı sıralı', sema: ['NİCEL', 'nitel'], ornek: 'Önce 300 öğrenciye uyum ölçeği uygulanır; puanı en düşük 8 öğrenciyle nedenler üzerine görüşülür.' },
+              { ad: 'Keşfedici sıralı', sema: ['NİTEL', 'nicel'], ornek: 'Önce 12 öğrenciyle görüşülüp uyum güçlükleri temalaştırılır; temalardan bir anket geliştirilip 300 öğrenciye uygulanır.' },
+              { ad: 'Eş zamanlı (yakınsayan)', sema: ['NİCEL', 'NİTEL'], eszamanli: true, ornek: 'Uyum anketi ve odak grup görüşmeleri aynı dönemde yapılır; iki sonuç karşılaştırılıp birleştirilir.' },
+            ],
+            gerekce: 'Nicel sonucu açıklamak için açıklayıcı, nicel araç geliştirmek için keşfedici, iki bakışı aynı anda doğrulamak için eş zamanlı desen seçilir.',
+            audio_path: 'audio/m4-standart-s4.mp3',
+            narration: 'Karma desenlerde fark verinin sırasındadır. Önce sayılar, sonra görüşmeler gelirse açıklayıcı; önce görüşmeler, sonra anket gelirse keşfedici; ikisi aynı anda toplanırsa eş zamanlı desen kullanılır.',
+            estimated_duration_seconds: 16,
+          },
+          {
+            slide_id: 5, slide_type: 'summary_relation', kisaAd: '5. Özet', ikon: 'tik',
+            ustBaslik: 'Sorudan uygun nitel ya da karma desene', altBaslik: 'Çözümün özeti',
+            solEtiket: 'Araştırma Sorusunun Amacı', bagimsiz: 'Durum / Yaşantı / Süreç / Kültür / Uygulama sorunu',
+            sagEtiket: 'Seçilen Desen', bagimli: 'Durum çalışması · Olgubilim · Gömülü teori · Etnografi · Eylem araştırması · Karma',
+            ozetNot: 'Nitel desenler “nasıl” ve “neden” sorularını derinlemesine yanıtlar; karma desenler sayılarla deneyimi planlı bir sırayla bütünleştirir.',
+            audio_path: 'audio/m4-standart-s5.mp3',
+            narration: 'Özetle desen, sorunun amacına göre seçilir: bir durum için durum çalışması, bir yaşantı için olgubilim, bir süreç modeli için gömülü teori, bir kültür için etnografi, kendi uygulamanı iyileştirmek için eylem araştırması.',
+            estimated_duration_seconds: 14,
+          },
+        ],
+      },
+      gorev: {
+        id: 'kontrol-m4', gorevTipi: 'm4_nitel_desen_eslestir', eyebrow: 'MODÜL 04 · MİKRO-GÖREV',
+        altYazi: 'Dört nitel araştırma kurgusunu uygun desenle eşleştir ve karma desen türünü belirle.',
+        baslik: 'Sınav dönemi nitel desenlerle nasıl araştırılır?',
+        metin: 'Dört araştırmacı üniversite öğrencilerinin sınav dönemlerini farklı amaçlarla incelemek istiyor. Her araştırmacının sorusunu ve veri toplama planını oku, uygun nitel desenle eşleştir.',
+        temaTip: 'standart',
+        kosullar: [
+          { ad: 'Görüşme', deger: '10 öğrenci', diyagram: 'saat1' },
+          { ad: 'Gözlem', deger: '6 hafta', diyagram: 'saat2' },
+          { ad: 'Belge', deger: '3 dönem', diyagram: 'saat3' },
+        ],
+        soruBaslik: '1. Bölüm: Araştırma kurgularını nitel desenlerle eşleştir',
+        soruAlt: 'Yukarıdaki kurgulardan birine dokun, ardından aşağıdaki uygun desen yuvasına yerleştir',
+        slotIpucu: 'Yukarıdan bir kurgu seçip buraya dokun',
+        eslestirOgeler: [
+          'Bir fakültenin yeni “sınav haftası destek programı”nı görüşme, gözlem ve program belgeleriyle bir dönem boyunca incelemek',
+          'Sınav kaygısını yoğun yaşayan 10 öğrencinin bu yaşantıyı nasıl anlamlandırdığını derinlemesine görüşmelerle ortaya koymak',
+          'Öğrencilerin sınava hazırlanma stratejilerini nasıl seçtiğini açıklayan bir model geliştirmek için görüşmeleri sürekli karşılaştırarak analiz etmek',
+          'Bir öğretim elemanının kendi dersinde sınav öncesi tekrar oturumlarını planlayıp uygulaması, sonuçları gözleyip bir sonraki döngüyü yeniden planlaması',
+        ],
+        eslestirRoller: [
+          'Durum çalışması (Sınırlı tek bir durum)',
+          'Olgubilim (Ortak yaşantının özü)',
+          'Gömülü teori (Veriden model)',
+          'Eylem araştırması (Uygulamayı iyileştirme döngüsü)',
+        ],
+        soru1: '2. Bölüm: Bir araştırmacı önce 12 öğrenciyle görüşüp sınav kaygısının kaynaklarını temalaştırıyor, ardından bu temalardan bir anket geliştirip 400 öğrenciye uyguluyor. Hangi karma desen kullanılmıştır?',
+        bagimsizSecenekler: [
+          'Keşfedici sıralı karma desen',
+          'Açıklayıcı sıralı karma desen',
+          'Eş zamanlı (yakınsayan) karma desen',
+          'İlişkisel tarama deseni',
+        ],
+        bagimsizDogru: 0,
+        ipucuBagimsiz: 'Tek bir programın bütününe bakan durum çalışması, yaşantının anlamını soran olgubilim, model geliştiren gömülü teori, kendi uygulamasını döngüyle iyileştiren eylem araştırmasıdır.',
+        ipucuBagimli: 'Nitel aşama önce gelip nicel aracı geliştirmek için kullanılıyorsa desen keşfedicidir.',
+        aciklamaDogru: 'Doğru! Dört çalışmayı amaçlarına göre nitel desenlerle eşleştirdin ve nitelden nicele ilerleyen akışın keşfedici sıralı karma desen olduğunu belirledin.',
       },
     },
     m5: {
@@ -367,7 +476,7 @@ window.CanliDeney = (() => {
         ],
       },
       gorev: {
-        id: 'kontrol-m5', gorevTipi: 'm4_tabakali_orneklem', eyebrow: 'MODÜL 04 · MİKRO-GÖREV',
+        id: 'kontrol-m5', gorevTipi: 'm4_tabakali_orneklem', eyebrow: 'MODÜL 05 · MİKRO-GÖREV',
         altYazi: 'Evrendeki 3 alt tabakadan eşit temsil sağlayacak şekilde tabakalı örneklem seç ve evren/örneklemi belirle.',
         baslik: '300 hazırlık öğrencisinden dengeli örneklem seçimi',
         metin: 'Bir araştırmacı, bir üniversitedeki 3 farklı kurda (Başlangıç, Orta, İleri) eğitim gören toplam 300 hazırlık sınıfı öğrencisinin kütüphane kullanım alışkanlıklarını incelemektedir. Her kurda 100 öğrenci vardır ve araştırmacı toplam 60 öğrenci seçecektir.',
@@ -393,6 +502,109 @@ window.CanliDeney = (() => {
         ipucuBagimsiz: 'Üç kur tabakasının her birinden tam 2 daire seçtiğinden emin ol.',
         ipucuBagimli: 'Evren sonuçların genelleneceği 300 kişilik bütünü, örneklem ise veri toplanan 60 kişilik alt grubu ifade eder.',
         aciklamaDogru: 'Doğru! Her kur tabakasından eşit sayıda birim seçerek tabakalı örneklemi oluşturdun; araştırmanın evreninin 300, örnekleminin 60 öğrenci olduğunu doğru belirledin.',
+      },
+    },
+    m6: {
+      modulId: 'm6',
+      modulAd: 'Veri toplama araçları',
+      sablonAd: 'Araç Seçici, Madde Onarımı & Görüşme Protokolü (Araç Sınıflandırma)',
+      kazanim: 'Veri ihtiyacına uygun aracı (anket, Likert tipi ölçek, test, görüşme, gözlem) seçer; kusurlu maddeyi düzeltir, işevuruk tanım yazar ve onam ile gizlilik koşullarını belirler.',
+      slayt: {
+        id: 'kontrol-m6', etiket: 'Kontrol grubu — Standart içerik (M6)', kisa: 'Standart (Kontrol)',
+        altBaslik: 'Uyku düzeni ve derse odaklanma', sureToplam: '80 sn', temaTip: 'calisma',
+        slaytlar: [
+          {
+            slide_id: 1, slide_type: 'scenario_scene', kisaAd: '1. Senaryo', ikon: 'odul',
+            ustBaslik: 'Hangi veri, hangi araçla toplanır?', altBaslik: 'Uyku düzeni ve derse odaklanma',
+            soru: 'Öğrencilerin uyku süresi, derse odaklanması ve bu konudaki deneyimleri hangi araçlarla toplanır?',
+            image_path: 'images/m6-standart-s1.png', audio_path: 'audio/m6-standart-s1.mp3',
+            narration: 'Bir araştırmacı uyku düzeninin derse odaklanmayla ilişkisini incelemek istiyor. Uyku süresi, odaklanma ve öğrencilerin deneyimi farklı türde verilerdir; her biri için farklı bir araç gerekir.',
+            estimated_duration_seconds: 15,
+          },
+          {
+            slide_id: 2, slide_type: 'tool_selector', kisaAd: '2. Araç Seçimi', ikon: 'izgara',
+            ustBaslik: 'Veri ihtiyacından araca', altBaslik: 'Aracı ölçülecek şeyin türü belirler',
+            araclar: [
+              { arac: 'Anket', ihtiyac: 'Olgu ve davranış sıklığı', ornek: '“Dün gece kaç saat uyudunuz?” (saat)', duzey: 'Oran düzeyi' },
+              { arac: 'Likert tipi ölçek', ihtiyac: 'Tutum ve algı', ornek: '“Derste dikkatimi uzun süre toplayabilirim.” (1 Hiç katılmıyorum – 5 Tamamen katılıyorum)', duzey: 'Sıralama düzeyi; toplam puan çoğu zaman eşit aralıklı kabul edilir' },
+              { arac: 'Test / ölçüm aracı', ihtiyac: 'Bilgi, beceri ya da performans', ornek: 'Ders sonunda 10 soruluk dikkat ve hatırlama testi', duzey: 'Eşit aralıklı puan' },
+              { arac: 'Gözlem formu', ihtiyac: 'Doğal ortamdaki davranış', ornek: 'Ders boyunca 5 dakikada bir “not alıyor / telefona bakıyor” kodlaması', duzey: 'Sınıflama (sıklık sayımı)' },
+            ],
+            audio_path: 'audio/m6-standart-s2.mp3',
+            narration: 'Olgusal bilgi ve sıklık için anket, tutum için Likert tipi ölçek, bilgi ya da performans için test, doğal ortamdaki davranış için gözlem formu kullanılır. Her aracın ürettiği verinin ölçme düzeyi de farklıdır.',
+            estimated_duration_seconds: 17,
+          },
+          {
+            slide_id: 3, slide_type: 'item_repair', kisaAd: '3. Madde & Tanım', ikon: 'dal',
+            ustBaslik: 'İşevuruk tanım ve madde yazımı', altBaslik: 'Soyut kavramı ölçülebilir kılmak',
+            kavram: 'Derse odaklanma',
+            isevuruk: '50 dakikalık derste öğrencinin not alma ya da konuşmacıya bakma davranışı gösterdiği gözlem aralığı sayısı',
+            hataliMadde: '“Derslerde hem dikkatimi toplayabiliyor hem de öğretim elemanını anlıyorum.”',
+            hataTuru: 'Çift namlulu madde: tek maddede iki ayrı yargı var; “katılıyorum” diyen hangisine katıldığını belirtemez.',
+            duzeltilmis: ['“Derste dikkatimi toplayabilirim.”', '“Derste öğretim elemanının anlattıklarını anlarım.”'],
+            gelistirmeAdimlari: ['Alanyazın', 'Madde havuzu', 'Uzman görüşü', 'Ön uygulama', 'Geçerlik ve güvenirlik'],
+            audio_path: 'audio/m6-standart-s3.mp3',
+            narration: 'Derse odaklanma gibi soyut bir kavram, gözlenebilir bir davranışla tanımlanınca ölçülebilir hale gelir. Madde yazarken her maddede tek bir yargı sorulur; iki yargıyı birleştiren çift namlulu madde ikiye bölünür.',
+            estimated_duration_seconds: 17,
+          },
+          {
+            slide_id: 4, slide_type: 'interview_protocol', kisaAd: '4. Görüşme & Onam', ikon: 'grafik',
+            ustBaslik: 'Görüşme protokolü ve etik koşullar', altBaslik: 'Yarı yapılandırılmış görüşme ve bilgilendirilmiş onam',
+            anaSoru: 'Uykusuz geçen bir gecenin ertesinde derste neler yaşadığını anlatır mısın?',
+            sondalar: ['Bu durum en çok hangi derslerde oluyor?', 'O anda neler hissettiğini biraz açar mısın?'],
+            kacinilacak: '“Uykusuzluk derslerini kötü etkiliyor, değil mi?” (yönlendirici, evet/hayır sorusu)',
+            yapilandirma: 'Yarı yapılandırılmış: sorular hazırdır, sıra ve sondalar görüşmenin akışına göre esnetilir. Odak grupta ise 6–8 kişi birbirinin yanıtına tepki verir.',
+            onamOgeleri: ['Çalışmanın amacı ve süresi', 'Gönüllülük ve istediği an ayrılma hakkı', 'Ses kaydı izni', 'Verilerin saklanması ve imhası'],
+            gizlilik: 'Gizlilik: araştırmacı kimin ne söylediğini bilir ama paylaşmaz. Anonimlik: yanıtın kime ait olduğunu araştırmacı dahil kimse bilemez.',
+            senaryoKurali: 'Görüşme kayıtları isim yerine kodla saklanır; alıntılarda öğrencinin bölümü bile belirtilmez.',
+            izinler: 'İnsan katılımcıdan veri toplandığı için etik kurul onayı, uygulama yapılacak kurumdan da izin alınır.',
+            audio_path: 'audio/m6-standart-s4.mp3',
+            narration: 'İyi bir görüşme sorusu açık uçludur ve katılımcıyı yönlendirmez; sonda sorularla ayrıntı istenir. Görüşmeden önce onam alınır, etik kurul ve kurum izinleri tamamlanır.',
+            estimated_duration_seconds: 17,
+          },
+          {
+            slide_id: 5, slide_type: 'summary_relation', kisaAd: '5. Özet', ikon: 'tik',
+            ustBaslik: 'Veri türünden uygun araca', altBaslik: 'Çözümün özeti',
+            solEtiket: 'Toplanacak Verinin Türü', bagimsiz: 'Olgu · Tutum · Performans · Davranış · Deneyim',
+            sagEtiket: 'Uygun Araç', bagimli: 'Anket · Likert ölçek · Test · Gözlem formu · Görüşme',
+            ozetNot: 'Araç, ölçülecek değişkenin türüne göre seçilir; her araç işevuruk tanımla başlar ve etik izinler alınmadan uygulanmaz.',
+            audio_path: 'audio/m6-standart-s5.mp3',
+            narration: 'Özetle önce neyi ölçeceğini tanımla, sonra veri türüne uygun aracı seç, maddeleri tek yargılı ve yansız yaz, onam ve izinleri almadan veri toplama.',
+            estimated_duration_seconds: 14,
+          },
+        ],
+      },
+      gorev: {
+        id: 'kontrol-m6', gorevTipi: 'm6_arac_siniflandir', eyebrow: 'MODÜL 06 · MİKRO-GÖREV',
+        altYazi: 'Dört veri ihtiyacını uygun veri toplama aracıyla sınıflandır ve kusurlu anket maddesini teşhis et.',
+        baslik: 'Kampüste bisiklet paylaşımı nasıl araştırılır?',
+        metin: 'Bir araştırma ekibi kampüsteki bisiklet paylaşım sisteminin kullanımını inceleyecek. Ekibin her veri ihtiyacını en uygun veri toplama aracıyla eşleştirmen gerekiyor.',
+        temaTip: 'standart',
+        kosullar: [
+          { ad: 'Anket', deger: '420 öğrenci', diyagram: 'saat1' },
+          { ad: 'Gözlem', deger: '5 gün', diyagram: 'saat2' },
+          { ad: 'Görüşme', deger: '8 öğrenci', diyagram: 'saat3' },
+        ],
+        soruBaslik: '1. Bölüm: Veri ihtiyaçlarını uygun araca sınıflandır',
+        soruAlt: 'Bir veri ihtiyacına dokun, ardından onu toplayacak aracın kutusunu seç',
+        sinifKategoriler: ['Anket (olgu / sıklık)', 'Likert tipi ölçek (tutum)', 'Görüşme (deneyim)', 'Gözlem formu (doğal davranış)'],
+        sinifOgeler: [
+          { metin: 'Öğrencilerin haftada kaç gün bisiklet kullandığını ve hangi fakültede okuduğunu öğrenmek', kategori: 0 },
+          { metin: 'Öğrencilerin bisiklet paylaşım sistemine yönelik tutumlarını 1–5 arası katılım düzeyiyle ölçmek', kategori: 1 },
+          { metin: 'Sistemi bırakan öğrencilerin bu kararı nasıl verdiklerini derinlemesine anlamak', kategori: 2 },
+          { metin: 'Kampüs girişinde bisikletlilerin kask takıp takmadığını bir hafta boyunca kodlamak', kategori: 3 },
+        ],
+        soru1: '2. Bölüm: Ankete eklenmek istenen “Bisiklet sistemi hem ucuz hem de güvenli mi?” maddesinin temel sorunu nedir?',
+        bagimsizSecenekler: [
+          'Çift namlulu madde: tek maddede iki ayrı yargı soruluyor',
+          'Oran düzeyinde veri ürettiği için ankette kullanılamaz',
+          'Gözlem formuna ait olduğu için ankette yer alamaz',
+          'Bilgilendirilmiş onam gerektirmediği için geçersizdir',
+        ],
+        bagimsizDogru: 0,
+        ipucuBagimsiz: 'Olgu ve sıklık sorusu anket, katılım derecesi Likert, “nasıl ve neden” deneyimi görüşme, doğal ortamda davranış kaydı gözlem formudur.',
+        ipucuBagimli: '“Hem … hem …” yapısı iki ayrı yargıyı tek maddede birleştirir; yanıtlayan hangisine katıldığını belirtemez.',
+        aciklamaDogru: 'Doğru! Dört veri ihtiyacını uygun araçlarla eşleştirdin ve iki yargıyı birleştiren maddenin çift namlulu olduğunu belirledin.',
       },
     },
     m7: {
@@ -459,7 +671,7 @@ window.CanliDeney = (() => {
         ],
       },
       gorev: {
-        id: 'kontrol-m7', gorevTipi: 'm5_gecerlik_guvenirlik', eyebrow: 'MODÜL 05 · MİKRO-GÖREV',
+        id: 'kontrol-m7', gorevTipi: 'm5_gecerlik_guvenirlik', eyebrow: 'MODÜL 07 · MİKRO-GÖREV',
         altYazi: 'Ölçme senaryosundaki 4 durumu Geçerlik Sorunu veya Güvenirlik Sorunu olarak sınıflandır.',
         baslik: 'Stres ölçeğinde geçerlik mi, güvenirlik mi zedelendi?',
         metin: 'Bir araştırmacı, üniversite öğrencilerinin sınav stresi düzeyini ölçmek için yeni bir ölçek uygulamaktadır. Uygulama sırasında aşağıdaki dört sorun tespit edilmiştir.',
@@ -561,7 +773,7 @@ window.CanliDeney = (() => {
         ],
       },
       gorev: {
-        id: 'kontrol-m8', gorevTipi: 'm6_analiz_rapor', eyebrow: 'MODÜL 06 · MİKRO-GÖREV',
+        id: 'kontrol-m8', gorevTipi: 'm6_analiz_rapor', eyebrow: 'MODÜL 08 · MİKRO-GÖREV',
         altYazi: 'Grafik verilerini incele, doğru bulgu cümlesini ve araştırmanın sınırlılığını belirle.',
         baslik: 'Grafikten hangi bilimsel sonuca ulaşılabilir?',
         metin: 'Bir fakültede 150 öğrencinin günlük çalışma süresi ile proje puanı arasındaki ilişki incelenmiştir. Günde 3 saat ve üzeri çalışanların ortalaması 86, 1–3 saat çalışanların 76, 1 saatten az çalışanların ortalaması ise 64 olarak bulunmuştur. Gruplar rastgele atanmamıştır.',
@@ -607,7 +819,7 @@ window.CanliDeney = (() => {
     return Object.prototype.hasOwnProperty.call(KONTROL_ICERIK, modulId);
   }
 
-  /* ---------- 1c. Jüri Sunumu ve Canlı Laboratuvar İçin 6 Hazır Modül × 6 Öğrenci Profili (36 Paket) Hazır Deneysel İçerik & Appendix B Denetim İzi ---------- */
+  /* ---------- 1c. Jüri Sunumu ve Canlı Laboratuvar İçin 8 Modül × 6 Öğrenci Profili (48 Paket) Hazır Deneysel İçerik & Appendix B Denetim İzi ---------- */
   function getHazirDeneyPaketi(modulId = 'm2', profilObj = null, uretimAyar = {}) {
     const kontrol = getKontrol(modulId);
     const pId = (profilObj && profilObj.id && /^o[1-6]$/.test(profilObj.id)) ? profilObj.id : 'o1';
@@ -1486,7 +1698,7 @@ ${kontrolSablonJSON}
 
 ÖNEMLİ KURALLAR:
 1. "slaytlar" dizisindeki 5 slaytın her birinin "slide_type", "kisaAd", "ikon" ve şablona özgü alt alanlarını (ör. M1 için claim_vs_testable/process_timeline/ethics_pillars; M2 için question_funnel/independent_var/dependent_var; M3 için design_matrix/decision_tree/mixed_sequence; M5 için population_vs_sample/sampling_bias_comparison/stratified_grid; M7 için instrument_blueprint/bullseye_targets/threat_diagnosis; M8 için data_cleaning_table/correlation_vs_causation/limitations_report) BİREBİR KORU ve öğrencinin ilgi profiline göre doldur.
-2. "gorev" nesnesindeki "gorevTipi" ("${kontrol.gorev.gorevTipi || 'ikili_secim'}") ve etkileşim alanlarını (ör. M1'de "siralaAdimlar" [4 adım doğru sırada]; M2'de "eslestirOgeler" [Bağımsız, Bağımlı, Kontrol sırasıyla 3 öğe] ve "eslestirRoller"; M3 ve M7'de "sinifKategoriler" ve "sinifOgeler"; M5'te "tabakalar" [3 tabaka], "birim", "hedefAdet": 2; M8'de "kosullar", "soru1", "soru2") BİREBİR KORU.
+2. "gorev" nesnesindeki "gorevTipi" ("${kontrol.gorev.gorevTipi || 'ikili_secim'}") ve etkileşim alanlarını (ör. M1'de "siralaAdimlar" [4 adım doğru sırada]; M2'de "eslestirOgeler" [Bağımsız, Bağımlı, Kontrol sırasıyla 3 öğe] ve "eslestirRoller"; M4'te "eslestirOgeler" [4 nitel kurgu, roller sırasıyla] ve "eslestirRoller"; M3, M6 ve M7'de "sinifKategoriler" ve "sinifOgeler"; M5'te "tabakalar" [3 tabaka], "birim", "hedefAdet": 2; M8'de "kosullar", "soru1", "soru2") BİREBİR KORU.
 3. Çoktan seçmeli sorularda doğru cevabın indeksini kontrol grubuyla aynı tut ("bagimsizDogru": ${kontrol.gorev.bagimsizDogru ?? 0}${kontrol.gorev.bagimliDogru !== undefined ? `, "bagimliDogru": ${kontrol.gorev.bagimliDogru}` : ''}).`;
 
     const usr1 = akademisyenNotu && mevcutSonuc && mevcutSonuc.hamUretilen
