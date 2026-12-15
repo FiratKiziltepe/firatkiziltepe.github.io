@@ -1809,8 +1809,8 @@
   function dIlgi(m) {
     const p = il(m.id), etiketler = ['Benim için kesinlikle doğru değil', 'Benim için doğru değil', 'Kararsızım', 'Benim için doğru', 'Benim için kesinlikle doğru'];
     const n = D.ilgiMaddeleri.filter((_, i) => p.ilgi[i] != null).length;
-    return `<div class="ic-bas"><div><h1>Bu modül hakkında ne düşünüyorsun?</h1><p>Her ifadenin senin için ne kadar doğru olduğunu seç. 1 benim için kesinlikle doğru değil, 5 benim için kesinlikle doğru.</p></div></div>
-      <div class="olcek"><div class="ol-ust"><span></span><div><span>Benim için kesinlikle doğru değil</span><span>Benim için kesinlikle doğru</span></div></div>
+    return `<div class="ic-bas"><div><h1>Bu modül hakkında ne düşünüyorsun?</h1><p>Aşağıdaki ifadelerin senin için ne kadar doğru olduğunu işaretle (Durumsal İlgi Ölçeği, Doğru ve Eren, 2016).</p></div></div>
+      <div class="olcek"><div class="ol-ust ol-ust5"><span></span><div>${etiketler.map(e => `<span>${e}</span>`).join('')}</div></div>
         ${D.ilgiMaddeleri.map((d, i) => `<div class="li"><p>${d}</p><div class="li-sec" role="radiogroup" aria-label="${esc(d)}">${[1, 2, 3, 4, 5].map(v => `<button class="${p.ilgi[i] === v ? 'on' : ''}" role="radio" aria-checked="${p.ilgi[i] === v}" aria-label="${esc(d)}: ${v} (${etiketler[v - 1]})" title="${etiketler[v - 1]}" data-act="olcek" data-tur="ilgi" data-m="${m.id}" data-i="${i}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}</div>
       ${olcekAlt(m, 'ilgi', n, D.ilgiMaddeleri.length)}`;
   }

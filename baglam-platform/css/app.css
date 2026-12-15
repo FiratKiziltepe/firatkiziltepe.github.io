@@ -516,6 +516,8 @@ a.mk:hover { transform: translateY(-3px); box-shadow: var(--golge); }
 .ol-ust { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: end; padding: 14px 0 12px; border-bottom: 1.5px solid var(--cizgi2); font-size: 14px; font-weight: 600; color: var(--soluk); }
 .ol-ust div { display: flex; justify-content: space-between; gap: 16px; }
 .ol-ust div span:last-child { text-align: right; }
+.ol-ust5 div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.25; text-align: center; }
+.ol-ust5 div span:last-child { text-align: center; }
 .du { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--cizgi2); }
 .du:last-child, .li:last-child { border-bottom: 0; }
 .du b { font: 600 20px/1.2 var(--baslik); }

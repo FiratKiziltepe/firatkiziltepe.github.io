@@ -528,6 +528,8 @@ a.mk:hover { transform: translateY(-3px); box-shadow: var(--golge); }
 .ol-ust { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: end; padding: 14px 0 12px; border-bottom: 1.5px solid var(--cizgi2); font-size: 14px; font-weight: 600; color: var(--soluk); }
 .ol-ust div { display: flex; justify-content: space-between; gap: 16px; }
 .ol-ust div span:last-child { text-align: right; }
+.ol-ust5 div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.25; text-align: center; }
+.ol-ust5 div span:last-child { text-align: center; }
 .du { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--cizgi2); }
 .du:last-child, .li:last-child { border-bottom: 0; }
 .du b { font: 600 20px/1.2 var(--baslik); }
@@ -10065,7 +10067,7 @@ window.CanliDeney = (() => {
       id: 'eq_transfer',
       kod: 'E5',
       ad: 'Çözümlü Örnek → Mikro-Görev Transfer Mesafesi',
-      tanim: 'Mikro-görevin çözümlü örneği birebir kopyalam 않고 aynı ilgi evreninde yeni bir senaryoya (kontrol grubundaki transfer mesafesiyle eşdeğer) taşıması.',
+      tanim: 'Mikro-görevin çözümlü örneği birebir kopyalamadan aynı ilgi evreninde yeni bir senaryoya (kontrol grubundaki transfer mesafesiyle eşdeğer) taşıması.',
     },
   ];
 
@@ -12885,8 +12887,8 @@ GÖREV: Yukarıdaki pedagojik ve deneysel eşdeğerlik eleştirilerinin tamamın
   function dIlgi(m) {
     const p = il(m.id), etiketler = ['Benim için kesinlikle doğru değil', 'Benim için doğru değil', 'Kararsızım', 'Benim için doğru', 'Benim için kesinlikle doğru'];
     const n = D.ilgiMaddeleri.filter((_, i) => p.ilgi[i] != null).length;
-    return `<div class="ic-bas"><div><h1>Bu modül hakkında ne düşünüyorsun?</h1><p>Her ifadenin senin için ne kadar doğru olduğunu seç. 1 benim için kesinlikle doğru değil, 5 benim için kesinlikle doğru.</p></div></div>
-      <div class="olcek"><div class="ol-ust"><span></span><div><span>Benim için kesinlikle doğru değil</span><span>Benim için kesinlikle doğru</span></div></div>
+    return `<div class="ic-bas"><div><h1>Bu modül hakkında ne düşünüyorsun?</h1><p>Aşağıdaki ifadelerin senin için ne kadar doğru olduğunu işaretle (Durumsal İlgi Ölçeği, Doğru ve Eren, 2016).</p></div></div>
+      <div class="olcek"><div class="ol-ust ol-ust5"><span></span><div>${etiketler.map(e => `<span>${e}</span>`).join('')}</div></div>
         ${D.ilgiMaddeleri.map((d, i) => `<div class="li"><p>${d}</p><div class="li-sec" role="radiogroup" aria-label="${esc(d)}">${[1, 2, 3, 4, 5].map(v => `<button class="${p.ilgi[i] === v ? 'on' : ''}" role="radio" aria-checked="${p.ilgi[i] === v}" aria-label="${esc(d)}: ${v} (${etiketler[v - 1]})" title="${etiketler[v - 1]}" data-act="olcek" data-tur="ilgi" data-m="${m.id}" data-i="${i}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}</div>
       ${olcekAlt(m, 'ilgi', n, D.ilgiMaddeleri.length)}`;
   }

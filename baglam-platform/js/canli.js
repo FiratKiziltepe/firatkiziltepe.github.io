@@ -1166,7 +1166,7 @@ window.CanliDeney = (() => {
       id: 'eq_transfer',
       kod: 'E5',
       ad: 'Çözümlü Örnek → Mikro-Görev Transfer Mesafesi',
-      tanim: 'Mikro-görevin çözümlü örneği birebir kopyalam 않고 aynı ilgi evreninde yeni bir senaryoya (kontrol grubundaki transfer mesafesiyle eşdeğer) taşıması.',
+      tanim: 'Mikro-görevin çözümlü örneği birebir kopyalamadan aynı ilgi evreninde yeni bir senaryoya (kontrol grubundaki transfer mesafesiyle eşdeğer) taşıması.',
     },
   ];
 
