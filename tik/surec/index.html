@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>İçerik üretim süreci</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="genel">
+<main id="sahne">
+  <canvas id="tuval" tabindex="0" aria-label="Üç boyutlu üretim hattı. Sürükleyerek çevirebilir, tekerlekle yakınlaşabilirsiniz."></canvas>
+  <div id="etiketler" aria-hidden="true"></div>
+  <div id="ustler"><button id="harita" type="button">Genel bakış</button><a href="../index.html#ek-2">Ana sayfa</a></div>
+  <section id="kapak"></section>
+</main>
+<aside id="panel" aria-live="polite"></aside>
+<footer id="ray"></footer>
+<dialog id="ayrinti" aria-labelledby="ayrinti-baslik"></dialog>
+<noscript>Bu anlatım JavaScript ile çalışır. Tarayıcınızda JavaScript’i açın.</noscript>
+<script src="kutuphane/three.min.js"></script>
+<script src="kutuphane/gsap.min.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/modeller.js"></script>
+<script src="js/dunya.js"></script>
+<script src="js/icerik.js"></script>
+<script src="js/uygulama.js"></script>
+</body>
+</html>
