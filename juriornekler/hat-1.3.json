@@ -1,0 +1,84 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Yanıltan sayı",
+   "satirlar": [
+    "Bir bölüm en heyecanlı yerde kesilince, izleyici “bir bölüm daha” der mi?",
+    "Diyelim ki izleme geçmişinde aynı akşam üç bölüm var. Hepsi öyle bitiyor. Demek ki diyor.",
+    "Oysa otomatik oynatma açıksa sonraki bölüm kendiliğinden başlar. İzleyici belki istedi, belki yalnızca durdurmadı.",
+    "Platformun araştırmacısı Derya'nın derdi başka: İzleyici devam etmek istiyor mu?",
+    "Bir gizem dizisinin ilk bölümünü, kurayla ayırdığı iki gruba izletiyor. Birinde olay yarım kalıyor, ötekinde çözülüyor. Değiştirdiği bu son, bağımsız değişken.",
+    "Ölçeceği sonuç, devam etme isteği: bağımlı değişken.",
+    "Otomatik oynatmayı kapatıyor. İkinci bölümü aynı akşam elle başlatanların oranına bakıyor. İsteğin nasıl ölçüleceğini söyleyen bu tarif, işevuruk tanım.",
+    "Kesilen bölüm kırk beş, çözülen elli dakika. Kesileni izleyenler ikinciyi daha çok açarsa, nedeni bölümün sonu mudur?",
+    "[düşün]",
+    "Bilinemez. Merak etmiş de olabilirler, erken bitince vakitleri kalmış da. İki etki ayrılamaz.",
+    "Kurgu ekibi kesilen bölüme, olayı çözmeyen beş dakika ekliyor. Eşitlenen süre, kontrol değişkeni."
+   ],
+   "ekran": "Önce aynı akşam art arda izlenmiş üç bölümlük bir izleme geçmişi ve otomatik oynatma düğmesi görünür. Ardından iki grup yan yana gelir: birinde olay yarım kalır, ötekinde çözülür. Sonda kırk beş ve elli dakikalık süre çubukları elli dakikada eşitlenir."
+  },
+  {
+   "baslik": "İki görüş, bir hipotez",
+   "satirlar": [
+    "Süreler eşitlendi. Hangi grup ikinci bölümü daha çok açar? Akla ilk gelen, heyecanlı yerde kesilen.",
+    "Derya önce şunu yazıyor: “İki grubun elle başlatma oranları arasında fark yoktur.” Veriyle sınayacağı bu cümle, sıfır hipotezi.",
+    "Beklediği farkı söyleyen cümle ise araştırma hipotezi. Ama iki izleyici anlaşamıyor. Biri yarım kalanı merak eder; öteki oyalandığını düşünüp soğur.",
+    "Önceki araştırmalar bir yönü desteklemiyorsa Derya “oranlar farklıdır” yazar; hipotez yönsüz olur.",
+    "Örneğin merakı destekliyorlarsa “kesilen grubun oranı daha yüksektir” yazar; hipotez yönlü olur.",
+    "Raporunda iki cümle var: “Bölümü katılımcının kendisinin başlattığı kabul edilmiştir.” “Araştırma, tek bir gizem dizisinin ilk bölümüyle sınırlıdır.”",
+    "Derya'nın sınamadan doğru saydığı şey, yani sayıltı hangisi? Sonucun kapsamını daraltan sınırlılık hangisi?",
+    "[düşün]",
+    "İlki sayıltı, çünkü kayıt düğmeye kimin bastığını göstermez. Evdeki başka biri bastıysa oran isteği yansıtmayabilir, sonuca güvenilemez.",
+    "İkincisi sınırlılık. Bu sonuca bakıp komedi dizisinde de aynısı olur denemez."
+   ],
+   "ekran": "Sıfır hipotezi cümlesi görünür; altında iki izleyicinin karşıt görüşü yan yana durur. Ardından yönsüz ve yönlü hipotez cümleleri sırayla açılır. Sonda rapordaki iki cümle belirir; düşünme arasından sonra sayıltı ve sınırlılık etiketleri yerlerine oturur."
+  }
+ ],
+ "itirazlar": [
+  {
+   "itiraz": "Dışarıdan bir iletişim araştırmacısı yayımlanmamış bir dizinin iki ayrı sonunu hazırlatamaz, izleyicilerin hesabında otomatik oynatmayı kapatamaz ve açılış kayıtlarını göremez.",
+   "neden": "Yayımlanmamış bölümler, oynatma ayarı ve izleme kaydı platformun elindedir.",
+   "duzeltme": "Araştırmayı platformun izleyici araştırmaları ekibinde çalışan bir araştırmacı yapar. Gönüllülerle kapalı bir ön gösterim düzenler, iki sonu dizinin kurgu ekibi hazırlar. Soruyu soran dizi izleyicisi yalnızca merak eden kişi olarak kalır."
+  },
+  {
+   "itiraz": "Platform, bölümün otomatik mi elle mi başladığını kendi kayıtlarında zaten ayırt edebilir. O zaman araştırmaya neden gerek var?",
+   "neden": "İzleyicinin gördüğü geçmiş listesi bu ayrımı çoğunlukla göstermez, ama platformun iç kaydı gösterebilir. Yöntemin gerekçesi yalnızca “kayıt belirsiz” olursa zayıf kalır.",
+   "duzeltme": "Gerekçe iki noktaya bağlanır. Otomatik oynatma açıkken bölüm, izleyici karar vermeden başlayabilir; kendi haline bırakılsa açıp açmayacağı bilinemez. Ayrıca yayındaki farklı bölümler yalnızca sonlarıyla değil, konu ve süreleriyle de ayrılır; eldeki kayıt etkinin bölüm sonundan geldiğini gösteremez."
+  },
+  {
+   "itiraz": "“Bir gecede altı bölüm açılmış, izleyici uyuyakalmış” anlatımı her platformda böyle işlemez.",
+   "neden": "Birçok platform, uzun süre hiçbir tuşa basılmazsa izleyicinin hâlâ izleyip izlemediğini sorar ve oynatmayı durdurur.",
+   "duzeltme": "Sayı “art arda üç bölüm”e indirilir. Neden, uyuyakalmaya değil, otomatik oynatmanın sonraki bölümü izleyici bir şey yapmadan başlatabilmesine dayandırılır."
+  },
+  {
+   "itiraz": "50 dakikalık bölümden 10 dakikalık ara sahne çıkarmak süreyi eşitler ama iki bölüm arasında yeni bir içerik farkı yaratır.",
+   "neden": "Bir grup ara sahneyi uzun, öteki kısa izler. Fark artık yalnızca bölüm sonunda değildir. On dakikalık tek bir çözüm sahnesi de alışılmadık ölçüde uzundur.",
+   "duzeltme": "Çözüm sahnesi 5 dakika olur; ilk kurguda bölümler 45 ve 50 dakikadır. Kurgu ekibi, kullanılmamış çekimlerden, soruyu yanıtsız bırakan 5 dakikalık bir son hazırlar ve bunu kesilen bölüme ekler. İki bölüm de 50 dakika olur, son 5 dakikaya kadar aynıdır."
+  },
+  {
+   "itiraz": "“İki gün içinde açma” ölçüsü, “bir bölüm daha” sözünün anlattığı şeyi tam karşılamaz ve süre farkının etkisini zayıflatır.",
+   "neden": "Bu söz aynı oturumda devam etmeyi anlatır. İki günlük sürede birkaç dakikalık farkın önemi azalır; aynı akşam ise erken biten bölüm yeni bölüme daha çok vakit bırakabilir.",
+   "duzeltme": "Ölçü, otomatik oynatma kapalıyken ikinci bölümün aynı akşam katılımcının hesabından elle başlatılması olur. Bütün hipotezler bu ölçüyle yazılır."
+  },
+  {
+   "itiraz": "“Sonraki bölümü izleyicinin kendisi açmıştır” cümlesi sayıltı değil, saptanmış bir bilgi gibi duruyor. Aynı koşul işevuruk tanımın içinde de geçiyor.",
+   "neden": "Sayıltı, sınanmadan doğru kabul edilen varsayımdır. Kayıt bölümün hangi hesaptan elle başlatıldığını gösterir, düğmeye kimin bastığını göstermez.",
+   "duzeltme": "İşevuruk tanım yalnızca kaydın gösterdiğini söyler: hesaptan elle başlatma. Rapor cümlesi “Sonraki bölümü katılımcının kendisinin başlattığı kabul edilmiştir” olur."
+  },
+  {
+   "itiraz": "Araştırma hipotezi, izleyicilerin iki görüşüyle karıştırılmış; yönlü hipotez de yalnızca birinci görüşe bağlanmış.",
+   "neden": "Görüşler hipotez değildir. Araştırma hipotezi beklenen farkı söyler; yönsüz ve yönlü onun iki biçimidir. Yönü hoşa giden görüş değil, araştırmalar belirler.",
+   "duzeltme": "Görüşler ayrı bir adımda kalır. Yönlü hipotezin yönü, önceki araştırmalar hangisini destekliyorsa ona göre kurulur; birinci görüş yalnızca koşullu bir örnek olarak verilir."
+  },
+  {
+   "itiraz": "Görevde yönlü H₁ isteniyor ama bir yönü destekleyen araştırmadan söz edilmiyor.",
+   "neden": "Yönlü hipotez ancak araştırmalar bir yönü destekliyorsa kurulur. Örnekteki koşul görevde kayboluyor.",
+   "duzeltme": "Görev yönergesine “Önceki araştırmaların, seçeceğiniz yönü desteklediğini varsayın” cümlesi eklenir. Beklenen yön söylenmez."
+  },
+  {
+   "itiraz": "“İzleme geçmişine bak” sözü dinleyiciye yöneltilirse ona bir izleme alışkanlığı yüklenmiş olur.",
+   "neden": "Profilde yalnızca alana ilgi var; platform kullanımı ya da art arda bölüm izleme bilgisi yok.",
+   "duzeltme": "Geçmiş listesi örnekteki adsız bir izleyiciye ait olur, dinleyiciye alışkanlık atfedilmez."
+  }
+ ]
+}

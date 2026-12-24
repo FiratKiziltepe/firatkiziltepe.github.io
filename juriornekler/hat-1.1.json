@@ -1,0 +1,80 @@
+{
+ "bolumler": [
+  {
+   "ekran": "Devrilmiş bir çöp kutusu, başını eğen bir köpek ve kenarda duran bir kedi görünür. Ardından problem durumu, genel meraktan araştırma boşluğuna daralan bir akış olarak belirir. Problem cümlesi, amaç cümlesi ve alt problem sırayla ekrana gelir.",
+   "baslik": "Köpek suç işlediğini biliyor mu?",
+   "satirlar": [
+    "Köpek suç işlediğini biliyor mu? Sahibi eve dönüyor, çöp devrilmiş. Köpeği azarlıyor, o başını eğiyor. Biliyor tabii, yüzünden belli.",
+    "Sonra kamera kaydına bakılıyor: Çöpü kedi devirmiş. Köpek belki azara tepki verdi.",
+    "Tek ev bunu kanıtlamaz. Kayıtları inceleyen araştırmacı için soru fazla geniş. Hangi köpekler, belli değil. Bilmek de görünmez.",
+    "İnsanlar köpeğin duygusunu yüzünden okur. Diyelim ki okunan çalışmalarda, azarlanan köpekler daha çok baş eğip geri çekiliyor. Yani kaçınıyor.",
+    "Ama kediyle yaşayan köpeklerde azarlama süresine bakan olmamış. Bakılmayan bu yer, araştırma boşluğudur.",
+    "Araştırmacı genel meraktan bu boşluğa daralan gerekçeli bir yazı yazar. Bu, problem durumudur.",
+    "Sonra dağınıklık bulunan dönüşler için tek soru sorar. Kediyle yaşayan yetişkin köpeklerde, azarlama süresi ile kaçınma davranışı sayısı ilişkili mi? Problem cümlesi budur.",
+    "Bir tanıdığı araştırmacıya, \"Suçunu bilen köpek neden başını eğer, diye sorsana,\" diyor. Burada sorun ne?",
+    "[düşün]",
+    "\"Suçunu bilen\" sözü yanıtı baştan veriyor. Hangi köpeklerde neye bakılacağı da belirsiz.",
+    "Araştırmacı sorusunu niyete çevirir: aynı köpeklerde bu ilişkiyi incelemek. Bu, amaç cümlesidir.",
+    "Sonra bir parçasını sorar: Dağınıklığı köpek yapmadıysa ilişki değişiyor mu? Bu da alt problemdir.",
+    "\"Yüzünden belli\" sözü böyle sınanır. Sonuç, köpeğin ne bildiğini değil, davranışının azarlamayla ilişkisini gösterir."
+   ]
+  }
+ ],
+ "itirazlar": [
+  {
+   "neden": "Bakış azarlamadan önce geliyorsa, azarlamaya verilen tepki olamaz. Sahne kendi açıklamasını çürütür.",
+   "itiraz": "Açılışta köpek, sahibi daha bir şey demeden başını eğmiş görünüyor; açıklama ise bu bakışı azarlamaya bağlıyor.",
+   "duzeltme": "Sıra netleştirildi: sahibi devrilmiş çöpü görür, köpeği azarlar, köpek başını eğip geri çekilir. Kedinin devirdiği kayıttan sonra anlaşılır."
+  },
+  {
+   "neden": "Suçlu bakış ile azarlama arasındaki bağ köpek davranışı alanında bilinen, araştırılmış bir konudur. Kesin bir \"bakan yok\" sözü itiraz çeker.",
+   "itiraz": "\"Azarlamanın köpeğin davranışıyla birlikte nasıl değiştiğine bakan yoktur\" sözü gerçek alan için doğru değil.",
+   "duzeltme": "Boşluk, araştırmacının okuduğu varsayımsal çalışmalarla sınırlandı ve daraltıldı: çalışmalar azarlanan ve azarlanmayan köpekleri karşılaştırmış, azarlamanın süresine bakmamıştır."
+  },
+  {
+   "neden": "Ev kaydı özeldir. Köpek sahibinin elinde de yalnızca kendi evinin kaydı vardır.",
+   "itiraz": "Araştırmacının başka evlerin kamera kayıtlarına nasıl ulaştığı belli değil.",
+   "duzeltme": "Araştıran kişi, gönüllü sahiplerin izin vererek paylaştığı kayıtları işi gereği inceleyen bir hayvan davranışı araştırmacısı oldu."
+  },
+  {
+   "neden": "Kayıt o evdeki olayı çözer, ama azarlama süresi ile davranışın başka köpeklerde birlikte değişip değişmediğini göstermez.",
+   "itiraz": "Sahibi, çöpü kimin devirdiğini kayıttan zaten öğreniyor; araştırmaya neden gerek olduğu yeterince açık değil.",
+   "duzeltme": "Gereklilik, tek olaydan çıkmayan bu ilişkiye bağlandı. Olay yalnızca kuşkunun kaynağı olarak kaldı."
+  },
+  {
+   "neden": "Evdeki tek hayvan köpekse dağınıklığı çoğu zaman o yapmıştır; karşılaştırılacak suçsuz köpek pek bulunmaz. Dağınıklık koşulu da problem cümlesinde yoktur.",
+   "itiraz": "Alt problem dağınıklığı kimin yaptığını soruyor, ama çalışma grubu evde yaşayan bütün yetişkin köpekler.",
+   "duzeltme": "Grup \"kediyle aynı evde yaşayan yetişkin köpekler\", an ise \"sahibin dağınıklık bulduğu eve dönüş\" oldu. Bu koşullar boşluk, problem cümlesi, amaç cümlesi ve alt problemde korundu."
+  },
+  {
+   "neden": "Bu durumda bulunan ilişki köpeğin tepkisinden değil, sayım biçiminden doğabilir.",
+   "itiraz": "Azarlama uzadıkça köpeği izleme süresi de uzarsa, davranış sayısı kendiliğinden artabilir.",
+   "duzeltme": "Davranışlar her kayıtta aynı sürede, sahibin eve girişinden sonraki ilk iki dakikada sayılır."
+  },
+  {
+   "neden": "Kamera çoğu zaman uzakta ya da yukarıdadır. Kulak duruşu da köpeğin kulak yapısına göre zor seçilebilir.",
+   "itiraz": "Göz kaçırma ve kulak yatırma ev kamerasından güvenle sayılamaz.",
+   "duzeltme": "Sayılan davranışlar başını eğme, başını çevirme ve geri çekilme oldu. Kusurlu soru da \"başını eğer\" diye değiştirildi."
+  },
+  {
+   "neden": "Soruda gözlenebilir bir davranış vardır. Eksik olan, hangi köpeklere ve davranışla birlikte neye bakılacağıdır.",
+   "itiraz": "Kusurlu soru için \"neyin ölçüleceği belli değildir\" demek tam doğru değil.",
+   "duzeltme": "Eksik böyle söylendi; \"suçunu bilen\" sözünün yanıtı baştan verdiği açıklaması korundu."
+  },
+  {
+   "neden": "Bunlar iki ayrı sorudur. İki grup farklı sayıda davranış gösterirken ilişki aynı kalabilir.",
+   "itiraz": "Alt problem ilişkinin değişip değişmediğini soruyor, açıklaması ise suçlu ve suçsuz köpeğin farklı davranıp davranmadığını.",
+   "duzeltme": "Alt problem aynı kaldı, açıklaması ilişkiye göre düzeltildi: azarlama süresi ile davranış sayısı, dağınıklığı yapan ve yapmayan köpeklerde benzer biçimde mi birlikte değişiyor?"
+  },
+  {
+   "neden": "Bilmek gözlenmez; ölçülen, davranışın azarlama süresiyle birlikte değişip değişmediğidir. İlişki bulunması da neden göstermez.",
+   "itiraz": "Bu araştırma \"köpek suçunu biliyor\" yanıtını doğrudan sınayamaz.",
+   "duzeltme": "Kapanış, hazır yanıtın gözlenebilir yanıyla sınırlandı: bakışın azarlamayla ilişkili olup olmadığı görülebilir, köpeğin ne bildiği kanıtlanmış sayılmaz."
+  },
+  {
+   "neden": "Profilde evcil hayvan beslediğine ilişkin bilgi yoktur.",
+   "itiraz": "\"Eve gelince çöpü devrilmiş buluyorsun\" anlatımı dinleyiciyi köpek sahibi yapıyor.",
+   "duzeltme": "Sahne üçüncü kişiyle, adı verilmeyen bir köpek sahibi üzerinden anlatılır; dinleyici merak eden biri olarak kalır."
+  }
+ ]
+}

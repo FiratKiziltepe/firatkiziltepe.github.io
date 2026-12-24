@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bağlam: aynı ders, iki örnek</title>
+<style>
+@font-face { font-family: Baslik; src: url(data:font/woff2;base64,{{font:baslik-latin.woff2}}) format('woff2'); font-weight: 400 800; }
+@font-face { font-family: Baslik; src: url(data:font/woff2;base64,{{font:baslik-latin-ext.woff2}}) format('woff2'); font-weight: 400 800; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Govde; src: url(data:font/woff2;base64,{{font:govde-latin.woff2}}) format('woff2'); font-weight: 300 900; }
+@font-face { font-family: Govde; src: url(data:font/woff2;base64,{{font:govde-latin-ext.woff2}}) format('woff2'); font-weight: 300 900; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+:root {
+  color-scheme: light;
+  --murekkep: #11211E; --soluk: #5C6C68; --zemin: #F1F5F4; --cizgi: #DFE7E5; --kart: #fff;
+  --yesil: #0E8C7F; --koyu: #0A6A60; --acik: #E1F3F0; --turuncu: #B54A17; --turuncu-acik: #FFEDE2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--murekkep); font: 400 18px/1.6 Govde, system-ui, sans-serif; }
+h1, h2, h3 { font-family: Baslik, Govde, sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--yesil); outline-offset: 2px; }
+.sayfa { max-width: 1360px; margin: 0 auto; padding: 36px 32px 72px; }
+.bas { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: end; justify-content: space-between; }
+.bas h1 { font-size: clamp(34px, 4.2vw, 56px); font-weight: 700; margin-bottom: 14px; }
+.bas p { max-width: 52ch; color: var(--soluk); }
+.ogrenci { max-width: 400px; font-size: 16px; color: var(--soluk); }
+.ogrenci b { color: var(--murekkep); }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 32px 0 36px; }
+nav button { text-align: left; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 16px; min-width: 0; }
+nav button span { display: block; font-size: 15px; color: var(--soluk); }
+nav button b { font-weight: 650; }
+nav button[aria-selected=true] { background: var(--koyu); border-color: var(--koyu); color: #fff; }
+nav button[aria-selected=true] span { color: #CFE8E3; }
+.surum { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; }
+.surum button, .kavram button, .birlikte [data-ses] { border: 1px solid var(--cizgi); background: var(--kart); border-radius: 10px; padding: 6px 14px; }
+.birlikte [data-ses]:disabled { color: var(--soluk); cursor: default; }
+.surum button[aria-pressed=true], .birlikte [data-ses][aria-pressed=true] { background: var(--acik); border-color: var(--yesil); color: var(--koyu); font-weight: 650; }
+.kavram { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 16px; }
+.kavram p { color: var(--soluk); margin-right: 6px; }
+.kavram button[aria-pressed=true] { background: var(--turuncu-acik); border-color: var(--turuncu); color: var(--turuncu); font-weight: 650; }
+.cift { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.kutu { background: var(--kart); padding: 26px 30px; border: 1px solid var(--cizgi); min-width: 0; }
+.kutu.ust { border-radius: 20px 20px 0 0; border-bottom: 0; padding-bottom: 6px; }
+.kutu.orta { border-top: 0; border-bottom: 0; padding-top: 14px; padding-bottom: 14px; }
+.kutu.son { border-radius: 0 0 20px 20px; border-top: 0; padding-top: 14px; }
+.kutu.d { border-color: #9FD3CB; }
+.grup { font-size: 16px; font-weight: 650; color: var(--soluk); }
+.d .grup { color: var(--koyu); }
+.kutu h2 { font-size: clamp(23px, 2.1vw, 30px); font-weight: 650; margin-top: 6px; }
+.kutu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.kutu h3 { font: 650 16px/1.4 Govde, sans-serif; color: var(--soluk); margin-bottom: 12px; padding-top: 14px; border-top: 1px solid var(--cizgi); }
+.dusun { background: var(--zemin); border-radius: 10px; padding: 7px 14px; color: var(--soluk); font-size: 16px; }
+.ust:has(video) { display: flex; flex-direction: column; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--cizgi); background: var(--zemin); margin-top: auto; }
+.ust h2:has(+ video) { margin-bottom: 16px; }
+.birlikte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
+.birlikte [data-birlikte] { min-width: 232px; background: var(--koyu); color: #fff; border: 0; border-radius: 12px; padding: 11px 22px; font-weight: 650; }
+.birlikte p { color: var(--soluk); font-size: 16px; }
+.serit { margin-bottom: 22px; }
+.serit .yol { display: flex; gap: 4px; }
+.serit button { min-width: 0; height: 46px; border: 0; border-radius: 8px; background: #CBD8D5; padding: 0 6px; font-size: 15px; white-space: nowrap; overflow: hidden; color: var(--murekkep); }
+.serit button.ornek { background: var(--turuncu); color: #fff; font-weight: 650; }
+.serit button[aria-current=true] { box-shadow: 0 0 0 3px var(--zemin), 0 0 0 6px var(--murekkep); }
+.serit p { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 12px; font-size: 16px; color: var(--soluk); }
+.serit p span::before { content: ''; display: inline-block; width: 13px; height: 13px; border-radius: 4px; background: #CBD8D5; margin-right: 8px; vertical-align: -1px; }
+.serit p span.ornek::before { background: var(--turuncu); }
+.serit p b { margin-left: auto; color: var(--murekkep); font-weight: 650; }
+.kutu.ust:has(video) { border-radius: 20px; border-bottom: 1px solid var(--cizgi); padding-bottom: 28px; }
+.kutu.d.ust:has(video) { border-color: #9FD3CB; }
+.cift .kavram { grid-column: 1 / -1; margin: 26px 0 18px; }
+.kutu.ilk { border-radius: 20px 20px 0 0; border-top: 1px solid var(--cizgi); padding-top: 26px; }
+.kutu.ilk.son { border-radius: 20px; }
+.kutu.d.ilk { border-color: #9FD3CB; }
+.kutu.ilk h3 { border-top: 0; padding-top: 0; }
+mark { background: none; color: inherit; font-weight: 650; border-bottom: 2px solid #9FD3CB; transition: background .15s; }
+.secili mark { font-weight: 400; border-color: transparent; }
+.secili mark.ac { background: var(--turuncu-acik); color: var(--turuncu); border-color: var(--turuncu); font-weight: 700; padding: 2px 3px; border-radius: 5px 5px 0 0; }
+.alt { display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; margin-top: 48px; }
+.alt h2 { font-size: 26px; font-weight: 650; margin-bottom: 14px; }
+.tablo { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 17px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-top: 1px solid var(--cizgi); font-variant-numeric: tabular-nums; }
+thead td { border-top: 0; }
+thead th { border-top: 0; color: var(--soluk); font-weight: 650; font-size: 16px; }
+tbody th { font-weight: 650; width: 25%; }
+.itiraz { display: grid; gap: 18px; }
+.itiraz p + p { color: var(--koyu); margin-top: 4px; }
+.aciklama { color: var(--soluk); margin-bottom: 16px; }
+footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--cizgi); color: var(--soluk); font-size: 16px; max-width: 90ch; }
+@media (max-width: 860px) {
+  .sayfa { padding: 24px 16px 48px; }
+  nav { grid-template-columns: 1fr 1fr; }
+  .cift { grid-template-columns: 1fr; gap: 0; }
+  .cift .k { order: 1 !important; }
+  .cift .d { order: 2 !important; }
+  .cift .d.ust { margin-top: 20px; }
+  .cift .kavram { order: 0 !important; }
+  .serit button { font-size: 0; }
+  .kutu { padding-left: 18px; padding-right: 18px; }
+  .alt { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="sayfa">
+  <header class="bas">
+    <div>
+      <h1>Aynı ders, iki örnek</h1>
+      <p>Konu anlatımı iki grupta aynıdır. Yalnızca videonun içindeki örnek değişir: kontrol grubunda herkese aynı okul olayı, deney grubunda öğrencinin kendi ilgisinden doğan bir örnek.</p>
+    </div>
+    <p class="ogrenci"><b>Zeynep</b>, kurgusal demo öğrencisi. Her konuda ilgilerinden bir başkası kullanıldı: kedi ve köpekler, pop müzik, diziler, kahve.</p>
+  </header>
+  <nav role="tablist" aria-label="Konular" id="konular"></nav>
+  <section id="konu" role="tabpanel"></section>
+  <footer>Örneklerdeki sayılar ve okunan çalışmalar varsayımsaldır. Kontrol metinleri yapay zekâ desteğiyle bir kez yazıldı ve araştırmacı okudu. Deney metinlerini uygulamanın üretim hattı yazdı; öğrenciye ancak akademisyen onayından sonra gider. Okuma süresi hece sayısından hesaplandı (saniyede 5,8 hece). Videolarda ses yapay zekâ seslendirmesidir. Örneklerin sahne düzeni bu gösterim için ayrıca hazırlandı; hat şimdilik yalnızca metni yazıyor.</footer>
+</main>
+<script>
+const VERI = {{veri}}
+const durum = { konu: 0, surum: 0, kavram: null }
+const $ = (s) => document.querySelector(s)
+const e = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const metin = (b) => `<ol>${b.map((l) => l === null ? '<li class="dusun">Video susar, öğrenci düşünür</li>' : `<li>${l}</li>`).join('')}</ol>`
+
+const video = (x, ad) => x.video ? `<video controls preload="metadata" playsinline src="videolar/${x.video}.mp4" poster="videolar/${x.video}.jpg" aria-label="${ad}"></video>` : ''
+
+const dk = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const okunur = (s) => `${Math.floor(Math.round(s) / 60)} dk ${Math.round(s) % 60} sn`
+/** Tam konu videosunun bölümleri: hangi kısım herkeste aynı, hangisi örnek. Tıklanınca iki video da oraya gider. */
+function serit(k, toplam) {
+  const son = (i) => k.bolumler[i + 1]?.start ?? toplam
+  let n = 0
+  const parca = k.bolumler.map((b, i) => {
+    const ad = b.common ? b.title : `${++n}. örnek`
+    return `<button data-git="${b.start}" class="${b.common ? 'sabit' : 'ornek'}" style="flex:${(son(i) - b.start).toFixed(2)} 1 0" title="${dk(b.start)} ${e(b.title)}" aria-label="${dk(b.start)}, ${e(ad)}, ${b.common ? 'herkeste aynı' : 'gruba göre değişir'}">${b.common ? '' : ad}</button>`
+  })
+  const degisen = k.bolumler.reduce((t, b, i) => t + (b.common ? 0 : son(i) - b.start), 0)
+  return `<div class="serit"><div class="yol" role="group" aria-label="Videonun bölümleri">${parca.join('')}</div><p><span>Konu anlatımı, herkeste aynı: ${okunur(toplam - degisen)}</span><span class="ornek">Örnek bölümü, öğrenciye göre değişir: ${okunur(degisen)}</span><b data-simdi></b></p></div>`
+}
+
+function ciz() {
+  const k = VERI[durum.konu], d = k.deney[durum.surum], n = k.kontrol.metin.length
+  $('#konular').innerHTML = VERI.map((v, i) => `<button role="tab" id="t${i}" aria-controls="konu" aria-selected="${i === durum.konu}" tabindex="${i === durum.konu ? 0 : -1}" data-konu="${i}"><b>${v.kod} ${e(v.baslik)}</b><span>${v.deney.map((x) => e(x.ilgi)).join(' · ')}${v.bolumler ? ' · tam video' : v.deney[0].video ? ' · örnek videosu' : ''}</span></button>`).join('')
+  $('#konu').setAttribute('aria-labelledby', `t${durum.konu}`)
+  const satir = (i) => {
+    const son = i === n - 1 ? 'son' : 'orta', bas = n > 1 ? `<h3>${i + 1}. örneğin metni</h3>` : ''
+    const ilk = i === 0 && d.video ? ' ilk' : ''
+    return `<div class="kutu k ${son}${ilk}" style="order:${i + 1}">${bas}${metin(k.kontrol.metin[i])}</div><div class="kutu d ${son}${ilk}" style="order:${i + 1}">${bas}${metin(d.metin[i])}</div>`
+  }
+  const olcu = (ad, a, b) => `<tr><th scope="row">${ad}</th><td>${a}</td><td>${b}</td></tr>`
+  const kavram = `<div class="kavram" style="order:0"><p>Kavramı seçin, iki metinde de işaretlensin:</p>${k.kavramlar.map((c, i) => `<button aria-pressed="${durum.kavram === i}" data-kavram="${i}">${e(c)}</button>`).join('')}</div>`
+  $('#konu').innerHTML = `
+    ${k.deney.length > 1 ? `<div class="surum"><p>Aynı konu, iki ayrı ilgi:</p>${k.deney.map((x, i) => `<button aria-pressed="${i === durum.surum}" data-surum="${i}">${e(x.ilgi)}</button>`).join('')}</div>` : ''}
+    ${d.video ? '<div class="birlikte"><button data-birlikte>İkisini birlikte oynat</button><p>Birlikte oynarken duyulan ses:</p><button data-ses="0" aria-pressed="false" disabled>Kontrol</button><button data-ses="1" aria-pressed="false" disabled>Deney</button></div>' : ''}
+    ${k.bolumler ? serit(k, d.videoSn) : ''}
+    ${d.video ? '' : kavram}
+    <div class="cift">
+      <div class="kutu k ust" style="order:0"><p class="grup">Kontrol grubu: okul örneği</p><h2>${e(k.kontrol.soru)}</h2>${video(k.kontrol, k.bolumler ? 'Kontrol grubunun videosu' : 'Kontrol grubunun örneği')}</div>
+      <div class="kutu d ust" style="order:0"><p class="grup">Deney grubu: ${e(d.ilgi.toLocaleLowerCase('tr-TR'))}</p><h2>${e(d.soru)}</h2>${video(d, k.bolumler ? 'Deney grubunun videosu' : 'Deney grubunun örneği')}</div>
+      ${d.video ? kavram : ''}
+      ${Array.from({ length: n }, (_, i) => satir(i)).join('')}
+    </div>
+    <div class="alt">
+      <div>
+        <h2>Ne aynı, ne farklı?</h2>
+        <div class="tablo"><table>
+          <thead><tr><td></td><th scope="col">Kontrol</th><th scope="col">Deney</th></tr></thead>
+          <tbody>
+            ${olcu('İlk akla gelen', e(k.kontrol.ilk), e(d.ilk))}
+            ${olcu('Neden yanıltıyor?', e(k.kontrol.neden), e(d.neden))}
+            <tr><th scope="row">Kavramlar</th><td colspan="2">Aynı ${k.kavramlar.length} kavram, aynı düşünme adımları</td></tr>
+            ${d.videoSn ? `<tr><th scope="row">Video süresi</th><td colspan="2">İkisi de ${k.bolumler ? okunur(d.videoSn) : `${String(d.videoSn).replace('.', ',')} sn`}</td></tr>` : olcu('Okuma süresi', `yaklaşık ${k.kontrol.sure.join(' + ')} sn`, `yaklaşık ${d.sure.join(' + ')} sn`)}
+            <tr><th scope="row">Sözcük örtüşmesi</th><td colspan="2">Deney metnindeki ardışık sözcük çiftlerinden kontrolde de geçenlerin oranı %${d.ortusme}; sınır %20</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h2>Yazılmadan önce gelen itirazlar</h2>
+        <p class="aciklama">Yapay zekâ önce alanı bilen biri gibi kendi fikrine itiraz etti, metni düzeltilmiş fikirden yazdı.</p>
+        <div class="itiraz">${d.itiraz.map((x) => `<div><p>${e(x.itiraz)}</p><p>Düzeltme: ${e(x.duzeltme)}</p></div>`).join('')}</div>
+        ${d.not ? `<p class="aciklama" style="margin-top:18px">${e(d.not)}</p>` : ''}
+      </div>
+    </div>`
+  isaretle()
+}
+function isaretle() {
+  const c = $('.cift')
+  c.classList.toggle('secili', durum.kavram !== null)
+  c.querySelectorAll('mark').forEach((m) => m.classList.toggle('ac', m.dataset.c === String(durum.kavram)))
+  document.querySelectorAll('[data-kavram]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.kavram) === durum.kavram)))
+}
+const videolar = () => [...document.querySelectorAll('.cift video')]
+/** Birlikte oynarken ses tek taraftan gelir; tek tek izlenirken ikisi de sesli kalır. */
+function sesi(taraf) {
+  videolar().forEach((v, i) => { v.muted = taraf !== null && i !== taraf })
+  document.querySelectorAll('[data-ses]').forEach((b) => { b.disabled = taraf === null; b.setAttribute('aria-pressed', String(Number(b.dataset.ses) === taraf)) })
+}
+function git(t) {
+  const v = videolar(), oynuyor = v.some((x) => !x.paused)
+  v.forEach((x) => { x.currentTime = Number(t) + .02 })
+  if (!oynuyor) simdi(Number(t) + .02)
+}
+/** Oynayan bölümü şeritte işaretler. */
+function simdi(t) {
+  const k = VERI[durum.konu], yazi = $('[data-simdi]')
+  if (!yazi) return
+  const i = k.bolumler.findLastIndex((b) => b.start <= t)
+  document.querySelectorAll('[data-git]').forEach((b, n) => b.setAttribute('aria-current', String(n === i)))
+  yazi.textContent = `${k.bolumler[i].title}: ${k.bolumler[i].common ? 'herkeste aynı' : 'öğrenciye göre değişen örnek'}`
+}
+document.addEventListener('timeupdate', (o) => { if (!o.target.paused) simdi(o.target.currentTime) }, true)
+function birlikte() {
+  const v = videolar()
+  if (v.some((x) => !x.paused)) return v.forEach((x) => x.pause())
+  if (v.some((x) => x.ended) || Math.abs(v[0].currentTime - v[1].currentTime) > .1) v.forEach((x) => { x.currentTime = 0 })
+  sesi(1)
+  v.forEach((x) => x.play())
+  const bas = $('.birlikte').getBoundingClientRect(), alt = $('.ust').getBoundingClientRect().bottom
+  if (alt > innerHeight) scrollBy({ top: Math.min(alt - innerHeight + 16, bas.top - 12), behavior: 'smooth' })
+}
+for (const olay of ['play', 'pause', 'ended']) document.addEventListener(olay, () => {
+  const b = $('[data-birlikte]')
+  if (!b) return
+  const oynuyor = videolar().filter((x) => !x.paused).length
+  b.textContent = oynuyor ? 'Durdur' : 'İkisini birlikte oynat'
+  if (!oynuyor) sesi(null)
+}, true)
+function konuya(i, odak) {
+  Object.assign(durum, { konu: (i + VERI.length) % VERI.length, surum: 0, kavram: null })
+  history.replaceState(null, '', `#${VERI[durum.konu].kod}`)
+  ciz()
+  if (odak) $(`#t${durum.konu}`).focus()
+}
+document.addEventListener('click', (o) => {
+  const b = o.target.closest('button')
+  if (!b) return
+  if ('birlikte' in b.dataset) return birlikte()
+  if (b.dataset.git) return git(b.dataset.git)
+  if (b.dataset.ses) return sesi(Number(b.dataset.ses))
+  if (b.dataset.konu) return konuya(Number(b.dataset.konu), true)
+  if (b.dataset.surum) { durum.surum = Number(b.dataset.surum); durum.kavram = null; ciz(); return $(`[data-surum="${durum.surum}"]`).focus() }
+  if (b.dataset.kavram) { const i = Number(b.dataset.kavram); durum.kavram = durum.kavram === i ? null : i; isaretle() }
+})
+document.addEventListener('keydown', (o) => {
+  if (o.target.closest?.('video')) return
+  if (o.key === 'ArrowRight' || o.key === 'ArrowLeft') { o.preventDefault(); konuya(durum.konu + (o.key === 'ArrowRight' ? 1 : -1), true) }
+  if (o.key === 'Escape') { durum.kavram = null; isaretle() }
+})
+// Adreste konu yoksa tam videosu olan konu açılır.
+const ilk = VERI.findIndex((v) => `#${v.kod}` === location.hash)
+konuya(ilk >= 0 ? ilk : Math.max(0, VERI.findIndex((v) => v.bolumler)))
+</script>
+</body>
+</html>

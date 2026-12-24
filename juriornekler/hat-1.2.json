@@ -1,0 +1,96 @@
+{
+ "bolumler": [
+  {
+   "ekran": "Önce günlük dille yapılan arama ve üç sonuç görünür. Ardından üç anahtar kavram, ayraç içinde VEYA ile çoğalan adlarıyla belirir ve VE ile bağlanarak arama dizesine dönüşür. Sonda seksen sonuç ile üç dahil etme ölçütü yer alır.",
+   "baslik": "Üç sonuç",
+   "satirlar": [
+    "Bir pop dinleyicisinin aklında eski bir nakarat dönüp duruyor. Nakaratı çok yinelenen şarkı, dile daha mı kolay takılıyor?",
+    "“Elbette,” dersin. Ama o şarkıyı yıllardır da duyuyor. Hangisi takıyor, belli değil.",
+    "Akademik bir dizine “nakaratın dile takılması” yazıyor. Diyelim ki üç sonuç geliyor. “Demek kimse araştırmamış,” diyor.",
+    "Bir araştırmacıya anlatıyor bunu. O, dile takılmanın başka adlarını biliyor: kulak kurdu, earworm.",
+    "Araştırmacı soruyu üçe bölüyor: nakarat yinelemesi, dile takılma, pop müzik. Aranacak her parça, bir anahtar kavramdır.",
+    "Sonra her parçanın Türkçe, İngilizce adlarını topluyor. Bu eş anlamlıları ayraç içinde VEYA ile bağlıyor. Biri geçse yeter.",
+    "Ayraçların arasına VE koyuyor; çünkü üçünü aynı çalışmada arıyor. Başkası da bu satırla aynı aramayı yapabilir. Adı, arama dizesi.",
+    "Araştırmacı, kulak kurdu ile earworm arasına da VE koysaydı, liste nasıl değişirdi?",
+    "[düşün]",
+    "Neredeyse boşalırdı. Çünkü iki adı birden kullanan çalışma azdır.",
+    "Doğru dizeyle, diyelim ki seksen sonuç çıkıyor. Araştırmacı okumadan kuralını koyuyor: son on beş yıl, yetişkinler, şarkı dinletilen çalışmalar. Bunlar dahil etme ölçütleridir.",
+    "Dizeyi de ölçütleri de kaydediyor. Meğer alan boş değilmiş; ilk aramanın sözcükleri eksikmiş."
+   ]
+  },
+  {
+   "ekran": "Derlemedeki özet cümle görünür, ardından yerini her satırı bir çalışma olan tabloya bırakır. “Ne bulunmuş” sütunu baştan sona aynıdır; sorudan sonra “hangi şarkılar dinletilmiş” sütunu vurgulanır. Sonda araştırma boşluğu cümlesi yazılı olarak belirir.",
+   "baslik": "Herkes aynı şeyi söylüyorsa",
+   "satirlar": [
+    "Sonuçlardan biri derleme. Diyelim ki şöyle diyor: “Nakaratı çok yinelenen şarkılar dile daha kolay takılıyor.” Soru kapandı sanırsın.",
+    "Ama derleme, başkalarının bulgularını aktarıyor. Hangi şarkılar dinletilmiş, söylemiyor. Böyle bir ikincil kaynak yol gösterir, çalışmaların yerine geçmez.",
+    "Araştırmacı, çalışmaları yapanların kendi raporlarını açıyor. Dinletilen şarkılar bu birincil kaynaklarda yazıyor.",
+    "Karşılaştırmak için bir tablo kuruyor; her satır bir çalışma. Sütunlar: kimler dinlemiş, hangi şarkılar dinletilmiş, ne bulunmuş. Bu, sentez matrisidir.",
+    "“Ne bulunmuş” sütunu baştan sona aynı. Araştırmacı başka hangi sütuna bakmalı, orada ne görebilir?",
+    "[düşün]",
+    "Dinletilen şarkılara bakmalı. Aynı sonuç, hep aynı tür şarkıdan gelebilir.",
+    "Diyelim ki hepsinde önceden bilinen şarkılar var. Kim ne kadar duymuş, yazılmamış. Nakaratın payı, yılların payından ayrılamıyor.",
+    "İlk kez duyulan bir pop şarkısında ne olur, hiçbiri söylemiyor. Çalışmalar yan yana gelince görünen bu soru, araştırma boşluğudur.",
+    "Araştırmacı yazıyor: “Bu çalışmalar, önceden bilinen pop şarkılarını kullanmıştır. Hiçbiri nakarat yinelemesini ilk kez duyulan şarkılarda incelememiştir.”",
+    "Dinleyicinin boşluğu eksik sözcüklerden doğmuştu. Bu, okunan çalışmalardan doğdu."
+   ]
+  }
+ ],
+ "itirazlar": [
+  {
+   "neden": "Bu olgu alanında bilinen bir konudur ve araştırmacı 'earworm' adını büyük olasılıkla zaten bilir. İlk yanılgı ona yüklenirse örnek inandırıcılığını yitirir.",
+   "itiraz": "Müzik psikolojisi çalışan biri 'dile takılma' yazıp üç sonuç görünce 'kimse araştırmamış' demez.",
+   "duzeltme": "İlk aramayı ve yanlış yorumu dinleyici yapar. Araştırmacı bundan sonra devreye girer, adların farklı olduğunu görür ve dizeyi kurar."
+  },
+  {
+   "neden": "Olgunun adını bilmek, nakarat yinelemesinin payının önceki dinlemelerden ayrılıp ayrılmadığını bilmek değildir. Fikir bu farkı söylemiyor.",
+   "itiraz": "Araştırmacı konuyu biliyorsa taramaya neden gerek duyduğu belli değil.",
+   "duzeltme": "Araştırmacı müzik psikolojisi çalışır ama dile takılma üzerine daha önce araştırma yapmamıştır. Yeni bir dinletme çalışması planladığı için neyin sınandığını, neyin sınanmadığını görmek zorundadır."
+  },
+  {
+   "neden": "Nakarat zaten şarkının yinelenen bölümüdür. Şarkıları birbirinden ayıran, nakaratın yinelenip yinelenmediği değil, ne kadar yinelendiğidir.",
+   "itiraz": "'Nakarat yinelendiği için mi takılıyor?' sorusu bu haliyle karşılaştırma içermiyor.",
+   "duzeltme": "Soru 'Nakaratı daha çok yinelenen pop şarkıları dile daha mı kolay takılıyor?' biçiminde kurulur."
+  },
+  {
+   "neden": "Alanyazın taraması tek bir şarkının tek bir kişideki etkisini açıklayamaz. Yineleme ile yıllarca duyma birlikte de etkili olabilir.",
+   "itiraz": "Soru tek bir şarkının neden takıldığını soruyor ve iki nedenden birini seçtiriyor.",
+   "duzeltme": "Merak tek şarkıdan doğar, araştırma sorusu pop şarkıları için sorulur. 'Ya o ya bu' yerine iki etkinin payının ayrılamadığı söylenir."
+  },
+  {
+   "neden": "Şarkıların hepsi eşit ölçüde bilinseydi nakarat yinelemesi yine karşılaştırılabilirdi. Sorun, her şarkının daha önce ne kadar duyulduğunun farklı olması ve bilinmemesidir.",
+   "itiraz": "Bütün şarkıların bilinen şarkılar olması tek başına karışma yaratmaz.",
+   "duzeltme": "Ortak eksik şöyle anlatılır: Dinletilen şarkıların hepsi önceden biliniyor, ama kimin hangisini ne kadar duyduğu belli değil. Bu yüzden iki etki ayrılamıyor."
+  },
+  {
+   "neden": "'Popular music' rock ve hip hop gibi türleri de kapsayan daha geniş bir addır. Eş anlamlı ise aynı kavramın başka adıdır.",
+   "itiraz": "'Popular music', 'pop müzik' ile eş anlamlı değildir.",
+   "duzeltme": "Üçüncü grup 'pop müzik VEYA pop music' olur."
+  },
+  {
+   "neden": "Nakarat yinelemesi, dile takılma ve pop müziğin aynı çalışmada buluşması dar bir kesişimdir. Ayrıca VE'nin sonucu daralttığı anlatılırken yüzlerce sonuç vermek çelişkili görünür.",
+   "itiraz": "Üç kavramı VE ile bağlayan bu kadar dar bir dizenin yüzlerce sonuç getirmesi inandırıcı değil.",
+   "duzeltme": "İlk arama 'diyelim ki üç', dize 'diyelim ki seksen' sonuç verir. Seksen, hepsini okumadan önce ölçüt koymayı gerektirecek kadar çoktur."
+  },
+  {
+   "neden": "Zihinde kendiliğinden çalan ezgi doğrudan gözlenemez. Çalışmalar çoğunlukla katılımcının kendi bildirimine dayanır.",
+   "itiraz": "Araştırmacılar hangi şarkının dile takıldığını dışarıdan 'kaydedemez'.",
+   "duzeltme": "Birincil kaynaklar, katılımcılara şarkı dinletip sonra hangisinin akıllarına takıldığını soran araştırmacıların raporları olarak anlatılır."
+  },
+  {
+   "neden": "Bu deyim isteyerek ve severek söylemeyi de anlatır. Araştırılan olguda ise ezgi istenmeden akla gelir.",
+   "itiraz": "'Nakaratını dilinden düşürememek' araştırılan olguyu tam karşılamıyor.",
+   "duzeltme": "Dinleyicinin durumu 'nakarat, istemediği halde kendiliğinden aklında dönüp duruyor' diye anlatılır."
+  },
+  {
+   "neden": "Araştırmacı yalnızca ölçütlerine uyan çalışmaları okumuştur. Gerçek alanyazında bilinmeyen şarkı kullanan çalışmalar bulunabilir.",
+   "itiraz": "Boşluk cümlesi bütün alan adına 'incelenmemiştir' diyor.",
+   "duzeltme": "Cümle 'incelenen çalışmaların hiçbiri' diye sınırlanır. Sayıların, bulguların ve boşluğun örnek için varsayıldığı 'diyelim ki' ile belirtilir."
+  },
+  {
+   "neden": "Derleme katılımcılara şarkı dinletmez, dolayısıyla ölçüte uymaz. İki bölüm arasında çelişki doğar.",
+   "itiraz": "Dahil etme ölçütü yalnızca şarkı dinletilen çalışmaları alıyorsa derlemenin Bölüm 2'de nereden çıktığı belirsiz.",
+   "duzeltme": "Derleme aynı aramanın sonuçları arasında çıkar. Araştırmacı onu yol göstersin diye okur ama tabloya satır olarak koymaz."
+  }
+ ]
+}
